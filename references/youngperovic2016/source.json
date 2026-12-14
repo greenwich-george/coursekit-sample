@@ -1,0 +1,64 @@
+{
+  "key": "youngperovic2016",
+  "kind": "article",
+  "title": "Rapid and Creative Course Design: As Easy as ABC?",
+  "authors": [
+    "Young, Clive",
+    "Perović, Nataša"
+  ],
+  "year": 2016,
+  "container": "Procedia - Social and Behavioral Sciences",
+  "volume": "228",
+  "issue": null,
+  "pages": "390-395",
+  "publisher": "Elsevier BV",
+  "isbn": null,
+  "doi": "10.1016/j.sbspro.2016.07.058",
+  "url": "https://doi.org/10.1016/j.sbspro.2016.07.058",
+  "terms": "https://www.elsevier.com/tdm/userlicense/1.0/",
+  "access": "open",
+  "free_url": "https://www.sciencedirect.com/science/article/pii/S1877042816309843",
+  "verified": {
+    "date": "2026-12-14",
+    "against": "crossref",
+    "record": "10.1016/j.sbspro.2016.07.058"
+  },
+  "files": [
+    {
+      "name": "youngperovic2016_rapid-creative-course-design-abc.pdf",
+      "role": "main",
+      "md5": "9416bfd71aec59a236fbe6a915e9f5b0",
+      "bytes": 252789,
+      "pages": 6,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader (reading-list zip), identified from its title and copyright pages"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from crossref (10.1016/j.sbspro.2016.07.058); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "open access, CC BY-NC-ND 4.0 (Crossref licence record); the publisher refuses automated downloads, so it is filed by hand"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "youngperovic2016_rapid-creative-course-design-abc.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claims checked",
+      "by": "agent, against the filed copy",
+      "note": "see notes.md"
+    }
+  ]
+}

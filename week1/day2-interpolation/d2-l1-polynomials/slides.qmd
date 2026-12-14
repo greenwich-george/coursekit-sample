@@ -1,0 +1,35 @@
+---
+title: "Polynomial interpolation"
+subtitle: "Day 2, lecture 1"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d2-l1-polynomials-slides
+  coursekit-pptx:
+    output-file: ex7001-d2-l1-polynomials-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** see why we interpolate: tables, measurements and cheap models
+- **Q2 · Acquisition:** build the Lagrange form of the interpolating polynomial
+- **Q3 · Practice:** interpolate three points by hand
+- **Q4 · Discussion:** predict what happens with more equally spaced points
+
+Each block is 15 minutes; the notes give each in full.
+
+## See why we interpolate: tables, measurements and cheap models
+
+- *To write:* an example of interpolation in your field
+
+## Build the Lagrange form of the interpolating polynomial
+
+- *To write:* the Lagrange basis for three points
+
+## Interpolate three points by hand
+
+- *To write:* a quadratic through three points
+
+## Predict what happens with more equally spaced points
+
+- *To write:* a prediction, to test in the lab

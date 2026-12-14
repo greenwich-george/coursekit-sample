@@ -1,0 +1,64 @@
+{
+  "key": "trefethenbau1997",
+  "kind": "book",
+  "title": "Numerical Linear Algebra",
+  "authors": [
+    "Trefethen, Lloyd N.",
+    "Bau, III, David"
+  ],
+  "year": 1997,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "isbn": "9780898713619",
+  "doi": "10.1137/1.9780898719574",
+  "url": "https://doi.org/10.1137/1.9780898719574",
+  "terms": null,
+  "access": "paywalled",
+  "free_url": null,
+  "verified": {
+    "date": "2026-12-14",
+    "against": "crossref",
+    "record": "10.1137/1.9780898719574"
+  },
+  "files": [
+    {
+      "name": "trefethenbau1997_numerical-linear-algebra.pdf",
+      "role": "main",
+      "md5": "079ea6c3fd8cdf23b0c2acd901ca9a26",
+      "bytes": 5166216,
+      "pages": 376,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader (reading-list zip), identified from its title and copyright pages"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from crossref (10.1137/1.9780898719574); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "SIAM book"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "trefethenbau1997_numerical-linear-algebra.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claims checked",
+      "by": "agent, against the filed copy",
+      "note": "see notes.md"
+    }
+  ]
+}

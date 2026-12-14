@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Day | Theme | Sessions |
+|---|---|---|
+| 1 | [Roots](week1/day1-roots/index.qmd) | an introduction, two lectures, two labs |
+| 2 | [Interpolation](week1/day2-interpolation/index.qmd) | two lectures, two labs |
+| 3 | [Linear systems](week1/day3-linear-systems/index.qmd) | two lectures, two labs |
+| 4 | [Performance](week1/day4-performance/index.qmd) | two lectures, two labs |
+| 5 | [Case studies](week1/day5-case-studies/index.qmd) | three case studies |

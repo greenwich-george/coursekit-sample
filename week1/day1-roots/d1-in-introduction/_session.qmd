@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 09:00 to 09:30. What you will be able to do, how the week runs, how you will learn and be assessed, and what to set up before lab 1.
+
+By the end, you can know what the module asks of you: its outcomes, the week, how you learn and are assessed, and what to set up.
+
+You will leave with questions asked and answered; a set-up to finish before lab 1.

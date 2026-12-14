@@ -1,0 +1,190 @@
+---
+title: "Heat in a plate, in parallel"
+subtitle: "Day 5, case study 1: brief"
+categories: [Case study]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d5-cs1-heat-brief.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d5-cs1-heat-brief.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../../../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d5-cs1-heat-brief
+  coursekit-docx:
+    output-file: ex7001-d5-cs1-heat-brief
+---
+
+A square metal plate has its top edge held at 100 °C and its other three
+edges at 0 °C. What is the temperature inside it, and how fast can we
+compute it on a fine grid? Day 3 solved this with Jacobi iteration in Python,
+and day 4 made it fast in Julia, with threads and with MPI. In this case
+study you measure how well each scales, explain what limits it, and decide
+how you would run it on a cluster. You work in groups of three, and end with
+a one-page account.
+
+{{< include _blocks.qmd >}}
+
+# The problem
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: brief · 09:00** · Read the brief and the code
+:::
+
+On an $n \times n$ grid of interior points, steady heat flow makes each
+point's temperature the mean of its four neighbours. Jacobi iteration sweeps
+the grid, replacing every point by that mean, until no point changes by more
+than a tolerance. Each sweep is independent across points, so it can be
+shared between workers:
+
+- threads share the grid in memory, and each takes some of its columns;
+- MPI processes each hold some columns, plus a copy of each neighbour's
+  edge column (the *halo*), which they swap at the start of every sweep.
+
+The threaded sweep, from `materials/heat.jl`, gives each thread some of the
+columns; `changes` keeps each column's largest change, so that threads never
+write to the same place:
+
+```{.julia include="materials/heat.jl" snippet="sweep-threaded"}
+```
+
+By symmetry, the temperature at the centre of the plate is exactly 25 °C:
+four plates, each with a different edge hot, add up to one held at 100 °C
+all round. The tests use this known answer.
+
+# What you have
+
+In `materials/`:
+
+| File | What it is |
+|---|---|
+| `heat.jl` | the serial and threaded solvers |
+| `test_heat.jl` | their tests: the centre at 25 °C, symmetry, and threads matching one thread |
+| `heat_mpi.jl` | the MPI solver: prints the time per sweep and a checksum |
+| `centre.jl` | solves plates of three sizes and prints their centres (task 1) |
+| `time_threads.jl` | times the threaded sweep |
+| `Project.toml` | the Julia packages needed (MPI.jl) |
+
+Set up once, from `materials/`:
+
+```bash
+$ julia --project=. -e "using Pkg; Pkg.instantiate()"
+```
+
+On Linux and macOS, also install MPI.jl's launcher, `mpiexecjl`:
+
+```bash
+$ julia --project=. -e "using MPI; MPI.install_mpiexecjl()"
+```
+
+On Windows, MPI.jl uses Microsoft MPI, whose launcher is `mpiexec`; install
+Microsoft MPI first if it is missing.
+
+# Tasks
+
+::: {.block custom-style="Block marker"}
+**Q2 · Practice: implement · 09:15** · Run the tests, serial and threaded
+:::
+
+*Task 1: the tests.* Run the tests on 4 threads:
+
+```bash
+$ julia --project=. -t 4 test_heat.jl
+```
+
+All four tests should pass. Then see the known answer for yourself:
+`julia centre.jl` solves plates of three sizes and prints their centres.
+Its output, saved from a run:
+
+```{.text include="materials/centre.out"}
+```
+
+The exact centre is 25 °C, by symmetry. Note two things. The number of
+sweeps grows about fourfold each time the grid doubles. And the error, 1 to 8
+millionths of a degree, is 100 to 800 times the tolerance of $10^{-8}$, and
+grows with the grid: the tolerance stops the iteration when a sweep changes
+little, which for slow Jacobi says little about the error. *For your group:*
+which lecture warned of this, and what stopping test would you use instead?
+
+::: {.block custom-style="Block marker"}
+**Q3–Q4 · Investigation: explore · 09:30–10:00** · Measure the threaded speed-up on two grid sizes
+:::
+
+*Task 2: threads.* Time the threaded sweep on 1, 2, 4 and 8 threads, for
+a grid that fits in your processor's cache ($n = 500$) and one that does not
+($n = 2000$):
+
+```bash
+$ julia -t 4 time_threads.jl 2000 100
+```
+
+It prints the time per sweep. Your times will differ from anyone else's: the
+example's, measured on one laptop by `figures/scaling.py`, are in
+`figures/timings.csv`:
+
+```{.text include="figures/timings.csv"}
+```
+
+Compute the speed-up, the time on 1 thread divided by the time on $N$.
+
+::: {.block custom-style="Block marker"}
+**Q5 · Practice: implement · 10:00** · Run the MPI solver on 1, 2 and 4 processes, and check its answer
+:::
+
+*Task 3: MPI.* Run the MPI solver on 1, 2 and 4 processes. On Linux and
+macOS:
+
+```bash
+$ mpiexecjl --project=. -n 4 julia heat_mpi.jl 2000 100
+```
+
+On Windows (PowerShell):
+
+```powershell
+$ mpiexec -n 4 julia --project=. heat_mpi.jl 2000 100
+```
+
+The checksum must be the same for every number of processes: if it is not,
+the halo exchange is wrong.
+
+::: {.block custom-style="Block marker"}
+**Q6 · Investigation: explore · 10:15** · Compare your speed-ups with the example, and find the limit
+:::
+
+*Task 4: explain.* @fig-scaling shows the speed-ups measured on one laptop
+(an 8-core Intel Core i7-11800H). Neither method comes close to the ideal.
+Compare your own measurements, and explain the gap. Hint: estimate how many
+bytes a sweep moves between memory and the processor, divide by the time per
+sweep, and compare the result with your machine's memory bandwidth.
+
+![Speed-up of the Jacobi sweep on a 2000 × 2000 grid, with threads and with MPI processes, measured on an 8-core laptop by `figures/scaling.py`. The dashed line is the ideal.](figures/scaling){#fig-scaling width="75%" fig-alt="Speed-up against 1, 2, 4 and 8 workers: threads reach about 1.6 and MPI about 1.4, far below the dashed ideal line, which reaches 8."}
+
+::: {.block custom-style="Block marker"}
+**Q7 · Collaboration: agree · 10:30** · Agree as a group how you would run it on a cluster
+:::
+
+*Task 5: plan.* On a cluster, each node has its own memory. As a group,
+decide how you would run a $20\,000 \times 20\,000$ grid there: how many
+nodes, threads or processes, and why. What would you measure first?
+
+# What you produce
+
+::: {.block custom-style="Block marker"}
+**Q8 · Production: write up · 10:45** · Write the one-page account
+:::
+
+A one-page account, as a group, with:
+
+- your speed-up table or plot, for both grid sizes and both methods;
+- your explanation of what limits the speed-up, with the estimate behind it;
+- your plan for the cluster, with its reasons;
+- one sentence on how far you trust your timings, and why.
+
+This is the format of the [assessment](../../../assessment/brief.qmd): there,
+you carry out a case study of your own.

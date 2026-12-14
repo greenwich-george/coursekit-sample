@@ -1,0 +1,89 @@
+---
+title: "Direct methods and conditioning"
+subtitle: "Day 3, lecture 1"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d3-l1-direct-methods-slides
+  coursekit-pptx:
+    output-file: ex7001-d3-l1-direct-methods-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** where linear systems come from
+- **Q2 · Acquisition:** Gaussian elimination as an LU factorisation
+- **Q3 · Practice:** the cost of elimination
+- **Q4 · Acquisition:** when a small residual hides a large error
+
+Each block is 15 minutes; the notes give each in full.
+
+# Where linear systems come from
+
+## Ax = b, everywhere
+
+- Circuits: one equation per node
+- Structures: one per joint and direction
+- Discretised equations: one per grid point
+  - $100 \times 100$ points: $10\,000$ unknowns
+  - $100^3$ points: a million
+
+# Elimination
+
+## Reduce to a triangle
+
+$$
+\begin{aligned}
+R_2 &\leftarrow R_2 - 2R_1, \\
+R_3 &\leftarrow R_3 - 4R_1, \\
+R_3 &\leftarrow R_3 - 3R_2
+\end{aligned}
+$$
+
+The multipliers 2, 4 and 3 are kept: they make $L$.
+
+## The factorisation
+
+$$
+\begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}
+=
+\begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}
+\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}
+$$
+
+Factorise once; solve $L\boldsymbol{y} = \boldsymbol{b}$, then $U\boldsymbol{x} = \boldsymbol{y}$, for each right-hand side.
+
+*Pivot:* a tiny pivot ruins the answer, so swap in the largest in absolute value.
+
+# The cost
+
+## About two-thirds of n cubed
+
+$$
+W(n) = \sum_{k=1}^{n-1} 2\,(n-k)^2 \approx \frac{2}{3}\, n^3
+$$
+
+- $n = 10^3$: a tenth of a second
+- $n = 10^4$: about a minute
+- $n = 10^5$: about 19 hours
+
+*Your turn:* how much longer if $n$ doubles?
+
+# Conditioning
+
+## A tiny residual, a large error
+
+Hilbert systems, with the answer known:
+
+```{.text include="materials/hilbert.out"}
+```
+
+## How far a residual can mislead
+
+$$
+\frac{\lVert \hat{\boldsymbol{x}} - \boldsymbol{x} \rVert}{\lVert \boldsymbol{x} \rVert}
+\le \kappa(A)\, \frac{\lVert \boldsymbol{r} \rVert}{\lVert \boldsymbol{b} \rVert}
+$$
+
+*Discuss:* the residual is below $10^{-15}$, the error about $10^{-4}$. What
+would you report?

@@ -1,0 +1,136 @@
+---
+title: "How to read these materials"
+subtitle: "A guide to the notes, slides, workbooks and briefs"
+categories: [Document]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-guide.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-guide.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-guide
+  coursekit-docx:
+    output-file: ex7001-guide
+---
+
+Every document in this course is written once and comes in several formats.
+This guide says what you will find in them, and how to use it.
+
+# The documents
+
+The course has five kinds of document, each with its own job:
+
+| Document | What it is for |
+|---|---|
+| Notes | each lecture in full, with exercises and solutions: read them after the lecture |
+| Slides | the lecture's summary, shown in the room; in its notes' Downloads |
+| Workbooks | each lab, step by step, each exercise followed by its solution |
+| Briefs | each case study, and the assessment: the problem, the tasks, what you produce |
+| Handbook | the module: its outcomes, the week, how you learn, how you are assessed |
+
+The web version is the one to work from: it links everything, it can be
+searched, and it runs Python. Under each page's title, a label says what it
+is: an *Overview*, which helps you find your way, or a *Document*, *Lecture*,
+*Lab* or *Case study*. Each of those has its *Downloads* in the margin: a PDF
+to print or read offline, a Word file, a lecture's slides (as web slides, PDF
+and PowerPoint), and the course's code where the page uses it. The content is
+the same in every format. The [downloads page](../downloads.qmd) lists every
+file in one place.
+
+# Moving around
+
+The website gives you several ways to find what you need:
+
+- The sidebar holds the whole course in teaching order: the home page,
+  the handbook, this guide, the reading list, the week, its days and their
+  sessions, the assessment, the downloads, and the module design.
+- Previous and next, at the foot of every page, take you to the session
+  before or after, in teaching order: lecture, then its lab, then the next
+  lecture.
+- Each day's page lists its sessions with their times, their documents,
+  and their plans block by block.
+
+# Agendas and learning types
+
+Each session is planned in blocks of 15 minutes. Its agenda, at the start of
+its document and on its day's page, gives for each block:
+
+- its number and time (Q1, 09:00);
+- its learning type and, after the colon, how you engage: for example
+  *Practice: apply*, or *Discussion: compare*;
+- what you do, and what you will have at the end of it.
+
+The learning types are the six of the ABC learning design
+[@youngperovic2016]:
+
+{{< include ../handbook/_learning-types.qmd >}}
+
+*Block markers.* In the notes and workbooks, each part opens with a short
+line naming its block, like this:
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 10:00** · Work out how many bisection steps reach a given tolerance
+:::
+
+The "what you will have" column is a check: if you do not have it at the end
+of the block, ask.
+
+# Boxes
+
+The notes set a few things apart in a box, whose title says what it is:
+
+- Key equation: an equation to know and use, numbered so that the text
+  can refer to it.
+- Pitfall: a mistake that is easy to make, and how to avoid it.
+- Checkpoint: what you should be able to do before the next session.
+  Check yourself against it.
+- Going further (optional): more than the module needs, for the curious.
+  You can skip it.
+
+The slides have no boxes: each slide is already one idea.
+
+# Exercises and solutions
+
+Exercises are numbered in the notes and workbooks: "Exercise 3 (Bisect by
+hand)". On slides they have no number, and are named by their title. In the
+lecture notes, the solutions are at the end; in the workbooks, each solution
+follows its exercise. Try each exercise before you read its solution.
+
+# Code
+
+Code in the notes and workbooks is taken from the files you run, in each
+session's `materials/` folder, so what you read is what you run. Where a
+document shows what a program prints, the output was produced by running the
+code, not typed; a terminal session may be shortened. Commands typed at a
+terminal start with a `$` prompt, which
+you do not type:
+
+```bash
+$ pytest
+```
+
+A line without the prompt is what the command prints.
+
+*Running code in the browser.* On the web, some code boxes have a *Run
+Code* button: the Python runs in your browser, with nothing to install, and
+you can change it and run it again. They are in the day 1 notes and labs,
+and in the lectures on linear systems and on threads and MPI. Python takes a
+few seconds to start the first time.
+
+*Julia is not run in the browser.* This course's browser cells run Python
+only. The Julia of day 4 and the case study, with its threads and
+MPI, runs on your own computer, or on a cluster: the documents show the code
+and the commands to run it.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,24 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Session | Teaching type | Assessment | Digital skills | Real-world problems | Inclusion and wellbeing | Employability |
+|---|---|---|:-:|:-:|:-:|:-:|
+| D1-IN | Lecture (introduction) | None |  |  | Yes |  |
+| D1-L1 | Lecture | Formative (in-class exercises) | Yes | Yes | Yes |  |
+| D1-B1 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D1-L2 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D1-B2 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D2-L1 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D2-B1 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D2-L2 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D2-B2 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D3-L1 | Lecture | Formative (in-class exercises) | Yes | Yes | Yes |  |
+| D3-B1 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D3-L2 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D3-B2 | Lab (individual) | Formative (committed work) | Yes | Yes |  | Yes |
+| D4-L1 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D4-B1 | Lab (individual) | Formative (committed work) | Yes |  |  | Yes |
+| D4-L2 | Lecture | Formative (in-class exercises) | Yes |  | Yes |  |
+| D4-B2 | Lab (individual) | Formative (committed work) | Yes | Yes |  | Yes |
+| D5-CS1 | Case study (groups of three) | Formative (group account) | Yes | Yes | Yes | Yes |
+| D5-CS2 | Case study (groups of three) | Formative (group account) | Yes | Yes | Yes | Yes |
+| D5-CS3 | Case study (groups of three) | Formative (group account) | Yes | Yes | Yes | Yes |

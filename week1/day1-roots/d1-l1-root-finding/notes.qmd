@@ -1,0 +1,410 @@
+---
+title: "Root finding: bisection and Newton's method"
+subtitle: "Day 1, lecture 1: notes"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d1-l1-root-finding-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d1-l1-root-finding-notes.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../../../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d1-l1-root-finding-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d1-l1-root-finding-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html:
+    ojs-engine: true            # Python run in the browser (quarto-live)
+    filters: [live]
+  coursekit-pdf:
+    output-file: ex7001-d1-l1-root-finding-notes
+  coursekit-docx:
+    output-file: ex7001-d1-l1-root-finding-notes
+---
+
+These notes follow the lecture, block by block, with more detail and
+exercises. Solutions are at the end.
+
+{{< include _blocks.qmd >}}
+
+# Why solve f(x) = 0?
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 09:30** · Meet problems that come down to finding a root
+:::
+
+Many questions in science and engineering come down to one equation in one
+unknown that cannot be rearranged to give the unknown on its own:
+
+- A square root. The number $\sqrt{2}$ is the positive solution of
+  $x^2 - 2 = 0$. Newton's method (@sec-newton) finds it to full precision in
+  a handful of steps.
+- An interest rate. A loan of $P$ repaid by $m$ equal payments of $A$
+  carries the interest rate $r$ per period that solves
+  $P = A\bigl(1 - (1+r)^{-m}\bigr)/r$. There is no formula for $r$.
+- An orbit. Where a planet is at a given time follows from Kepler's
+  equation, $M = E - \epsilon \sin E$, which gives the angle $E$ only
+  implicitly.
+- A balance point. Equilibria, break-even points and the intersections of
+  two curves, $g(x) = h(x)$, are all of this kind.
+
+Move everything to one side and each becomes the same problem: given a
+function $f$, find $x$ with $f(x) = 0$. Such an $x$ is a **root** of $f$.
+
+We write $x^*$ for the root we are looking for. The methods in this lecture
+are *iterative*: they produce a sequence of approximations
+$x_0, x_1, x_2, \dots$, where $x_n$ is the approximation after $n$ steps. Its
+error is $e_n = |x_n - x^*|$. Three questions matter for any such method:
+does the sequence converge to $x^*$; how fast does the error fall; and when
+can we stop? Their answers tell you how far to trust a computed root.
+
+::: {#exr-own-field}
+## Your own field
+
+Think of two problems in your own field that come down to finding a root.
+For each, what is $f$, and what is $x$?
+:::
+
+::: {#exr-find-a-bracket}
+## Find a bracket
+
+Write each equation in the form $f(x) = 0$. Then, by evaluating $f$ at whole
+numbers, find an interval of length one on which $f$ changes sign.
+
+1. $\cos x = x$
+2. $\mathrm{e}^x = 3x$ (there are two such intervals)
+3. the side $x$ of a cube whose volume is $10$
+:::
+
+# Bisection: halving a bracket
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 09:45** · Follow the bisection method and its error bound
+:::
+
+Suppose $f$ is continuous on an interval $[a, b]$, and that $f(a)$ and $f(b)$
+have opposite signs. The intermediate value theorem says that a continuous
+function cannot get from a negative value to a positive one without passing
+through zero, so $f$ has at least one root in $(a, b)$. Such an interval is a
+**bracket**.
+
+The method of **bisection** turns this into an algorithm. Evaluate $f$ at the
+midpoint of the bracket. Either $f$ is zero there, or it has the sign of one
+end, and the sign change (so a root) lies in the other half. Keep that half,
+and repeat:
+
+```
+bisection(f, a, b, eps):     f continuous, [a, b] a bracket, eps > 0
+  n <- 0
+  loop
+    x[n] <- (a + b) / 2
+    if (b - a) / 2 <= eps: return x[n]
+    if f(x[n]) has the same sign as f(a): a <- x[n]
+    else: b <- x[n]
+    n <- n + 1
+```
+
+Each step halves the bracket, and the root always stays inside it. Number the
+steps from zero, so that $x_0$ is the midpoint of the first bracket. After $n$
+halvings the bracket has length $(b - a)/2^n$, where $a$ and $b$ are the ends
+we started with. Its midpoint $x_n$ is at most half that length from any point
+in it, including the root:
+
+::: {.callout-note title="Key equation: the bisection error bound"}
+$$
+|x_n - x^*| \le \frac{b - a}{2^{n+1}}, \qquad n = 0, 1, 2, \dots
+$$ {#eq-bisection-bound}
+:::
+
+This is a guarantee, not an estimate: it holds for every continuous $f$, and
+we know it before we start. Bisection needs nothing but the sign of $f$.
+
+::: {.callout-warning title="Pitfall: a sign change needs continuity"}
+$f(x) = 1/x$ changes sign on $[-1, 1]$ but has no root there: it jumps
+through infinity, and bisection closes in on the jump. The other way round,
+no sign change does not mean no root: $x^2$ on $[-1, 1]$ touches zero without
+crossing it, and $(x - 0.2)(x - 0.8)$ on $[0, 1]$ has two roots and the same
+sign at both ends. Bisection finds one root in a bracket, never all of them.
+:::
+
+::: {#exr-bisect-by-hand}
+## Bisect by hand
+
+Apply bisection to $f(x) = x^2 - 2$ on $[1, 2]$. Find the midpoints $x_0$,
+$x_1$ and $x_2$, and check each one against the bound in
+@eq-bisection-bound. Does the error fall at every step?
+:::
+
+# How many steps for a tolerance?
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 10:00** · Work out how many bisection steps reach a given tolerance
+:::
+
+Because the bound in @eq-bisection-bound is known in advance, so is the cost.
+To be sure that $|x_n - x^*|$ is no more than a tolerance $\varepsilon$, it is
+enough that $(b - a)/2^{n+1} \le \varepsilon$. Rearranging,
+$2^{n+1} \ge (b - a)/\varepsilon$, and taking logarithms to base 2:
+
+::: {.callout-note title="Key equation: bisection steps for a tolerance"}
+$$
+n \ge \log_2 \frac{b - a}{\varepsilon} - 1
+$$ {#eq-bisection-steps}
+:::
+
+The smallest whole number $n$ that satisfies it is the number of halvings
+needed; by then the method has computed the $n + 1$ midpoints
+$x_0, \dots, x_n$. For example, on $[1, 2]$ with $\varepsilon = 10^{-6}$:
+$\log_2 10^6 - 1 \approx 18.93$, so $n = 19$.
+
+The step count depends only on the length of the bracket and the tolerance,
+never on $f$. Each halving gains one binary digit, so each extra decimal
+digit costs $\log_2 10 \approx 3.3$ steps. Bisection is slow, but completely
+predictable.
+
+::: {#exr-steps-for-tolerance}
+## Steps for a tolerance
+
+1. How many bisection steps on $[0, 1]$ guarantee the root of $\cos x = x$ to
+   within $\varepsilon = 10^{-8}$?
+2. How many steps does each extra correct decimal digit cost?
+3. If you halve the length of the starting bracket, how many steps do you
+   save?
+:::
+
+::: {#exr-floating-point-limit}
+## The limit of floating point (optional)
+
+@eq-bisection-steps says that bisection on $[1, 2]$ reaches
+$\varepsilon = 10^{-20}$ after $66$ halvings. But computers store numbers in
+double precision, where neighbouring numbers between $1$ and $2$ are
+$2^{-52} \approx 2.2 \times 10^{-16}$ apart. What actually happens, and what
+must a program do about it?
+:::
+
+# Newton's method: faster, but riskier {#sec-newton}
+
+::: {.block custom-style="Block marker"}
+**Q4 · Acquisition: explain · 10:15** · Follow Newton's method, compare it with bisection, and find where it fails
+:::
+
+Bisection uses only the sign of $f$. If we also know its derivative, we can do
+much better. Near $x_n$, the graph of $f$ is close to its tangent line,
+
+$$
+y = f(x_n) + f'(x_n)\,(x - x_n).
+$$
+
+The tangent is easy to solve: it crosses zero at the point below, which
+**Newton's method** takes as the next approximation (@fig-newton).
+
+::: {.callout-note title="Key equation: Newton's method"}
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \qquad n = 0, 1, 2, \dots
+$$ {#eq-newton}
+:::
+
+![Three steps of Newton's method on $f(x) = x^2 - 2$ from $x_0 = 3$. Each tangent (dashed) is followed down to where it crosses zero, which gives the next approximation.](figures/newton-tangents){#fig-newton width="80%" fig-alt="The parabola f(x) = x squared minus 2, with three dashed tangent lines from x0 = 3 down to the x axis, each landing closer to the root at the square root of 2."}
+
+*How fast?* Expand $f$ about $x_n$ and evaluate the expansion at the root,
+where $f(x^*) = 0$. If $f$ has a continuous second derivative,
+
+$$
+0 = f(x_n) + f'(x_n)(x^* - x_n) + \frac{1}{2} f''(\xi_n)(x^* - x_n)^2
+$$
+
+for some $\xi_n$ between $x_n$ and $x^*$. Divide by $f'(x_n)$, and use
+@eq-newton to replace $x_n - f(x_n)/f'(x_n)$ by $x_{n+1}$:
+
+$$
+x^* - x_{n+1} = -\frac{f''(\xi_n)}{2 f'(x_n)}\,(x^* - x_n)^2,
+\qquad\text{so}\qquad
+e_{n+1} \approx \left|\frac{f''(x^*)}{2 f'(x^*)}\right| e_n^2
+$$ {#eq-newton-error}
+
+once $x_n$ is close to $x^*$. Each error is roughly a constant times the
+*square* of the one before. A method whose errors satisfy
+$e_{n+1} \approx C e_n^p$ converges with **order** $p$; a root where
+$f'(x^*) \ne 0$ is a **simple root**.
+
+So Newton's method converges with order 2 (quadratically) to a simple root,
+provided it starts close enough: once the error is small, the number of
+correct digits roughly doubles at every step. Bisection, whose bound only
+halves, converges with order 1 (linearly). @tbl-newton shows Newton's method
+for $\sqrt{2}$. Its last column settles at $1/(2\sqrt{2}) \approx 0.354$, the
+constant that @eq-newton-error predicts with $f'' = 2$ and
+$f'(x^*) = 2\sqrt{2}$. @sulimayers2003 [Theorem 1.8] prove this, with the
+conditions under which it holds.
+
+{{< include figures/_newton-table.qmd >}}
+
+: Newton's method for $f(x) = x^2 - 2$ from $x_0 = 1$. After four steps the error is about $10^{-12}$; bisection on $[1, 2]$ needs 39 steps to guarantee as much. {#tbl-newton}
+
+::: {.content-visible when-format="html"}
+*Try it.* The code below runs in your browser. The first cell loads `newton`
+from lab 1's `roots.py`; in the second, change the start `x0` (try 0.5, 3, or
+0) and run it again. Watch the correct digits double, or the method fail.
+
+```{.python .pyodide include="../d1-b1-root-finder/materials/roots.py" autorun="true"}
+```
+
+```{.python .pyodide}
+import math
+x0 = 1.0
+for n, x in enumerate(newton(lambda x: x**2 - 2, lambda x: 2 * x, x0, 1e-12)):
+    print(f"x{n} = {x:.15f}   error {abs(x - math.sqrt(2)):.1e}")
+```
+:::
+
+*When it fails.* The analysis assumes a simple root and a start close
+enough to it. Without them, Newton's method can fail in several ways:
+
+- A flat tangent. If $f'(x_n) = 0$, the tangent never crosses zero, and
+  @eq-newton divides by zero.
+- Cycling. The iterates can return to where they started, and repeat for
+  ever.
+- Divergence. From a poor start the iterates can run away from the root,
+  each further than the last.
+
+In a program, this means: check for a zero derivative, and stop after a fixed
+number of steps, reporting failure, rather than looping for ever.
+
+::: {.callout-warning title="Pitfall: stopping on a small step"}
+Newton's method has no bracket, so there is no bound like
+@eq-bisection-bound. Programs usually stop when a step is small,
+$|x_{n+1} - x_n| \le \varepsilon$. Near a simple root that step is a good
+estimate of the error $e_n$, but it is not a guarantee: a method that has
+stalled also takes small steps.
+:::
+
+@tbl-compare sums up the two methods.
+
+| | Bisection | Newton's method |
+|---|---|---|
+| needs | a bracket | $f'$, and a start close to the root |
+| converges | always, to a root in the bracket | near a simple root, from a close enough start |
+| order | 1: the bound halves | 2: correct digits double |
+| cost per step | one value of $f$ | one value of $f$ and one of $f'$ |
+| error | bounded in advance | estimated from the step |
+
+: Bisection and Newton's method compared. {#tbl-compare}
+
+::: {#exr-newton-square-root}
+## Newton's method for a square root
+
+Show that Newton's method for $f(x) = x^2 - c$, with $c > 0$, is
+$x_{n+1} = \frac{1}{2}\bigl(x_n + c/x_n\bigr)$. For $c = 2$ and $x_0 = 1$,
+compute $x_1$ and $x_2$ as fractions, and compare them with @tbl-newton.
+:::
+
+::: {#exr-newton-failures}
+## When Newton's method fails
+
+Take two steps of Newton's method in each case, and say what goes wrong.
+
+1. $f(x) = x^2 - 2$ from $x_0 = 0$.
+2. $f(x) = x^3 - 2x + 2$ from $x_0 = 0$.
+3. $f(x) = \arctan x$ from $x_0 = 1.5$ (the root is $0$; use a calculator).
+
+Then discuss with your neighbour: which of these would bisection avoid, and
+what would it need from you instead?
+:::
+
+::: {.callout-tip title="Going further (optional): multiple roots, and the best of both"}
+At a root where $f'(x^*) = 0$ too, such as $x = 1$ for $f(x) = (x - 1)^2$,
+@eq-newton-error no longer applies. For this $f$, Newton's method gives
+$e_{n+1} = e_n/2$: linear convergence, no faster than bisection. In practice,
+library root finders combine the two methods: they keep a bracket, so that
+they cannot fail, and take fast steps when they can. Brent's method, behind
+SciPy's `scipy.optimize.brentq`, is one of them.
+:::
+
+::: {.callout-important title="Checkpoint: before the lab"}
+You can find a bracket for a root and bisect it by hand, say how many
+bisection steps a tolerance needs, derive Newton's method from the tangent
+line, and describe three ways in which it can fail. In
+[lab 1](../d1-b1-root-finder/workbook.qmd) you write and test both methods in
+Python.
+:::
+
+# Solutions {.unnumbered}
+
+::: {.solution}
+*@exr-own-field.* Answers vary. In heat transfer, for example: the
+temperature $x$ at which a body's heat loss $f$ balances its heat input.
+:::
+
+::: {.solution}
+*@exr-find-a-bracket.*
+
+1. $f(x) = \cos x - x$: $f(0) = 1 > 0$ and $f(1) = \cos 1 - 1 \approx -0.46 < 0$, so $[0, 1]$.
+2. $f(x) = \mathrm{e}^x - 3x$: $f(0) = 1$, $f(1) = \mathrm{e} - 3 \approx -0.28$ and $f(2) = \mathrm{e}^2 - 6 \approx 1.39$, so $[0, 1]$ and $[1, 2]$.
+3. $f(x) = x^3 - 10$: $f(2) = -2$ and $f(3) = 17$, so $[2, 3]$.
+
+Each $f$ is continuous, so each sign change brackets a root. Moving the terms
+the other way, as in $f(x) = x - \cos x$, is equally right.
+:::
+
+::: {.solution}
+*@exr-bisect-by-hand.* $f(1) = -1$ and $f(2) = 2$. Then $x_0 = 1.5$, with
+$f(x_0) = 0.25 > 0$, so the bracket becomes $[1, 1.5]$; $x_1 = 1.25$, with
+$f(x_1) = -0.4375 < 0$, so it becomes $[1.25, 1.5]$; and $x_2 = 1.375$. With
+$\sqrt{2} \approx 1.41421$, the errors are $0.086$, $0.164$ and $0.039$,
+within the bounds $0.5$, $0.25$ and $0.125$. The error does not fall at every
+step: $x_1$ is further from the root than $x_0$. Only the bound is sure to
+halve.
+:::
+
+::: {.solution}
+*@exr-steps-for-tolerance.*
+
+1. $\log_2 10^8 - 1 \approx 26.58 - 1 = 25.58$, so $n = 26$ halvings (the midpoints $x_0, \dots, x_{26}$).
+2. $\log_2 10 \approx 3.32$: between three and four steps per digit.
+3. Exactly one: halving the bracket is what one step does.
+:::
+
+::: {.solution}
+*@exr-floating-point-limit.* After $52$ halvings the ends of the bracket
+are neighbouring numbers, with nothing stored between them. The midpoint then
+rounds to one of the ends, and the bracket stops shrinking, while $(b - a)/2$
+stays far above $10^{-20}$. A loop that tests only the tolerance would never
+end. A program must also stop when the midpoint equals an end (the lab's code
+does), and the best it can promise is an error of about $10^{-16}$ for a root
+near $1$.
+:::
+
+::: {.solution}
+*@exr-newton-square-root.* With $f'(x) = 2x$, @eq-newton gives
+$x_{n+1} = x_n - (x_n^2 - c)/(2x_n) = \frac{1}{2}(x_n + c/x_n)$: the average
+of $x_n$ and $c/x_n$, which lie on either side of $\sqrt{c}$. From $x_0 = 1$:
+$x_1 = \frac{3}{2}$ and
+$x_2 = \frac{1}{2}\bigl(\frac{3}{2} + \frac{4}{3}\bigr) = \frac{17}{12} \approx 1.416667$,
+as in the table.
+:::
+
+::: {.solution}
+*@exr-newton-failures.*
+
+1. $f'(0) = 0$: the tangent at $x_0$ is flat and never crosses zero, so $x_1$ is not defined.
+2. $x_1 = 0 - 2/(-2) = 1$, then $x_2 = 1 - 1/1 = 0$: back at the start. The iterates cycle, $0, 1, 0, 1, \dots$, for ever, although $f$ has a root near $-1.77$.
+3. $x_1 \approx -1.69$ and $x_2 \approx 2.32$ (then $x_3 \approx -5.11$): each step overshoots further, alternating in sign, and the iterates diverge. Started closer to $0$ (nearer than about $1.39$), they would converge.
+
+Bisection avoids all three: given a bracket, it cannot fail. What it needs
+from you is the bracket, two points where $f$ has opposite signs, and many
+more steps.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

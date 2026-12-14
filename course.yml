@@ -1,0 +1,927 @@
+# The course's plan: written once, read everywhere.
+#
+# Pages read single values from it while Quarto builds, for example
+#   {{< meta course.hand-in >}}
+# and scripts/plan.py writes its tables and lists (the timetable, the session
+# map, each session's blocks, the day pages, the charts) as _*.qmd files:
+#   python scripts/plan.py            write them; commit what it writes
+#   python scripts/plan.py check      exit 1 if a written file is out of date
+# Times are "HH:MM", quoted. A session's blocks are 15 minutes each, in order
+# from its start; "blocks: 2" makes one block twice as long. Their numbers
+# (Q1, Q2...) and times are worked out, never typed.
+course:
+  code: EX7001
+  title: Numerical Methods
+  programme: MSc Applied Computing
+  level: 7
+  credits: 15
+  when: 'Term 1: one block week, then the assessment'
+  team: Dr A. Example (coordinator) and Dr B. Sample
+  hand-in: four weeks after day 5, by 16:00
+  programme-outcomes:
+  - id: PLO1
+    text: work effectively, alone and in teams, on complex technical problems
+  - id: PLO2
+    text: communicate technical work clearly to specialist and general audiences
+  - id: PLO3
+    text: select and apply numerical methods, and analyse their accuracy and cost
+  - id: PLO4
+    text: design, implement and test reliable scientific software
+  outcomes:
+  - id: MLO1
+    text: explain how standard numerical methods work, and when they fail
+  - id: MLO2
+    text: implement and test numerical methods, and measure their accuracy
+  - id: MLO3
+    text: run a numerical solver in parallel, with threads or MPI, and measure its speed-up
+  criteria:
+  - name: Problem and method
+    weight: 20
+    outcomes:
+    - MLO1
+  - name: Implementation and tests
+    weight: 25
+    outcomes:
+    - MLO2
+  - name: Accuracy and trust
+    weight: 25
+    outcomes:
+    - MLO1
+    - MLO2
+  - name: Performance
+    weight: 20
+    outcomes:
+    - MLO3
+  - name: Report
+    weight: 10
+    outcomes:
+    - PLO2
+  themes:
+  - Digital skills
+  - Real-world problems
+  - Inclusion and wellbeing
+  - Employability
+  documents:
+  - title: Handbook
+    page: handbook/handbook.qmd
+    file: handbook/ex7001-handbook
+  - title: Module design
+    page: design/module-design.qmd
+    file: design/ex7001-module-design
+  - title: How to read these materials
+    page: guide/guide.qmd
+    file: guide/ex7001-guide
+  - title: Assessment brief
+    page: assessment/brief.qmd
+    file: assessment/ex7001-assessment-brief
+  - title: Reading list
+    page: reading.qmd
+    file: ex7001-reading-list
+  - title: Glossary and notation
+    page: glossary/glossary.qmd
+    file: glossary/ex7001-glossary
+  days:
+  - day: 1
+    title: Roots
+    folder: week1/day1-roots
+    question: Solve f(x) = 0
+    goal: find the roots of nonlinear equations reliably, and know how accurate they are
+    sessions:
+    - id: D1-IN
+      folder: d1-in-introduction
+      title: The module and the week
+      timetable: 'Introduction: the module and the week'
+      start: "09:00"
+      end: "09:30"
+      summary: What you will be able to do, how the week runs, how you will learn and be assessed, and
+        what to set up before lab 1.
+      notes: handbook/handbook.qmd
+      achieve: 'Know what the module asks of you: its outcomes, the week, how you learn and are assessed,
+        and what to set up.'
+      evidence: Questions asked and answered; a set-up to finish before lab 1.
+      outcomes: []
+      prerequisite: The handbook, read beforehand if possible
+      risk: 'Too much at once: the handbook holds the detail, and the slides only the essentials'
+      teaching: Lecture (introduction)
+      assessment: None
+      themes:
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: 'Meet the module: what you will be able to do, and how the week runs'
+        have: The week's plan, and the module's three outcomes
+      - learning: 'Discussion: ask'
+        do: Hear how you will learn and be assessed, check your set-up, and ask your questions
+        have: Your questions answered, and a set-up to finish before lab 1
+    - id: D1-L1
+      folder: d1-l1-root-finding
+      title: 'Root finding: bisection and Newton''s method'
+      timetable: 'Lecture: bisection and Newton''s method'
+      start: "09:30"
+      end: "10:30"
+      summary: Bracketing and bisection, its error bound, and Newton's method.
+      browser: true
+      achieve: Explain bisection and Newton's method, and predict how many bisection steps a tolerance
+        needs.
+      evidence: A step count for a tolerance; two cases where Newton's method fails.
+      outcomes:
+      - MLO1
+      prerequisite: 'Calculus: continuity, derivatives, Taylor series'
+      risk: 'Students who have met Newton''s method may coast: the failures section is the new part'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: Meet problems that come down to finding a root
+        have: Two root-finding problems from your own field
+      - learning: 'Acquisition: explain'
+        do: Follow the bisection method and its error bound
+        have: The error bound, in your notes
+      - learning: 'Practice: apply'
+        do: Work out how many bisection steps reach a given tolerance
+        have: A step count, checked with a neighbour
+      - learning: 'Acquisition: explain'
+        do: Follow Newton's method, compare it with bisection, and find where it fails
+        have: Two cases where Newton's method fails
+    - id: D1-B1
+      folder: d1-b1-root-finder
+      title: Implement and test a root finder
+      timetable: 'Lab: implement and test a root finder'
+      start: "10:45"
+      end: "12:45"
+      summary: Write bisection and Newton's method in Python, test them, and compare their convergence.
+      browser: true
+      achieve: Implement and test bisection and Newton's method, and measure their convergence.
+      evidence: A tested root-finding module and a convergence plot, committed.
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lecture 1; Python and pytest set up
+      risk: 'Set-up problems: a prepared environment, and the browser warm-up as a fallback'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Open the lab's files in VS Code, and run the tests
+        have: The tests pass
+      - learning: 'Practice: implement'
+        do: Write `bisect(f, a, b, tol)`
+        have: A working `bisect` function
+      - learning: 'Practice: implement'
+        do: Test bisection on a known root
+        have: Three passing tests
+      - learning: 'Investigation: explore'
+        do: Count bisection steps for several tolerances, and compare with the bound
+        have: A table of tolerances and step counts
+      - learning: 'Practice: implement'
+        do: Write `newton(f, df, x0, tol)`, with a limit on the number of steps
+        have: A working, tested `newton` function
+      - learning: 'Investigation: explore'
+        do: Plot the error of both methods against the step number
+        have: A convergence plot, with a sentence on what it shows
+      - learning: 'Collaboration: review'
+        do: Swap tests with a partner, and add a case they missed
+        have: One new test in each other's file
+      - learning: 'Production: commit'
+        do: Commit the finished file, its tests and its plot
+        have: A commit with the code, the tests and the plot
+    - id: D1-L2
+      folder: d1-l2-convergence
+      title: Convergence and stopping
+      timetable: 'Lecture: convergence and stopping'
+      start: "13:45"
+      end: "14:45"
+      summary: Measuring the order of convergence, and stopping tests and how each can be fooled.
+      browser: true
+      achieve: Estimate a method's order of convergence, and choose a stopping test that cannot be fooled.
+      evidence: Order estimates from a table; a stopping rule, with reasons.
+      outcomes:
+      - MLO1
+      prerequisite: Lecture 1
+      risk: 'The floating-point limit can feel abstract: tie it to the lab''s measurements'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: See how the order of convergence is measured from the iterates
+        have: The order estimate, in your notes
+      - learning: 'Practice: apply'
+        do: Estimate the order from a table of errors
+        have: Three estimates, checked with a neighbour
+      - learning: 'Acquisition: explain'
+        do: Meet the stopping tests, and how each can be fooled
+        have: Three tests and a pitfall for each
+      - learning: 'Discussion: compare'
+        do: Which test would you trust, and when?
+        have: A stopping rule for this afternoon's lab
+    - id: D1-B2
+      folder: d1-b2-convergence
+      title: Measure convergence
+      timetable: 'Lab: measure convergence'
+      start: "15:00"
+      end: "17:00"
+      summary: Measure the orders of three methods, a double root, and stopping tests in Python.
+      browser: true
+      achieve: Measure orders of convergence, and test stopping rules on hard cases.
+      evidence: A table of orders and a stopping rule, with code and tests, committed.
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lab 1's code
+      risk: Students who did not finish lab 1 use its finished code
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Run the order estimate in the browser, on Newton's method
+        have: Newton's orders, measured
+      - learning: 'Practice: implement'
+        do: Write `orders(errors)` in your own file
+        have: A working, tested function
+      - learning: 'Investigation: explore'
+        do: Measure the orders of bisection, Newton and the secant method
+        have: A table of orders
+      - learning: 'Investigation: explore'
+        do: Run Newton's method on a double root, and watch the order
+        have: The order at a double root, explained
+      - learning: 'Practice: implement'
+        do: Write a combined stopping test
+        have: A tested `converged` function
+      - learning: 'Investigation: explore'
+        do: Compare the residual and the error near a flat root
+        have: A table showing where the residual misleads
+      - learning: 'Collaboration: review'
+        do: Agree with a partner which stopping test to trust, and when
+        have: A shared stopping rule
+      - learning: 'Production: commit'
+        do: Commit the code, the tests and a short note
+        have: A commit with all three
+  - day: 2
+    title: Interpolation
+    folder: week1/day2-interpolation
+    question: Fill in between data points
+    goal: build interpolating polynomials and splines, and estimate their error
+    sessions:
+    - id: D2-L1
+      folder: d2-l1-polynomials
+      title: Polynomial interpolation
+      timetable: 'Lecture: polynomial interpolation'
+      start: "09:00"
+      end: "10:00"
+      summary: Lagrange polynomials, the interpolation error, and why equally spaced points can fail.
+        *An outline in this sample.*
+      status: outline
+      achieve: Build an interpolating polynomial, and explain why equally spaced points can fail.
+      evidence: A quadratic through three points; a prediction to test in the lab.
+      outcomes:
+      - MLO1
+      prerequisite: Day 1
+      risk: 'The error formula can overwhelm: show the Runge plot before the formula'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: 'See why we interpolate: tables, measurements and cheap models'
+        have: An example of interpolation in your field
+      - learning: 'Acquisition: explain'
+        do: Build the Lagrange form of the interpolating polynomial
+        have: The Lagrange basis for three points
+      - learning: 'Practice: apply'
+        do: Interpolate three points by hand
+        have: A quadratic through three points
+      - learning: 'Discussion: compare'
+        do: Predict what happens with more equally spaced points
+        have: A prediction, to test in the lab
+    - id: D2-B1
+      folder: d2-b1-measured-data
+      title: Interpolate measured data
+      timetable: 'Lab: interpolate measured data'
+      start: "10:15"
+      end: "12:15"
+      summary: Interpolate a data set, estimate the error, and see the Runge phenomenon. *An outline in
+        this sample.*
+      status: outline
+      achieve: Implement and test polynomial interpolation, and compare equally spaced and Chebyshev points.
+      evidence: Error plots for both kinds of point, and a paragraph, committed.
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lecture 1
+      risk: 'The data set must load first time: provide it with the lab''s files'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Load the data set and plot it
+        have: A plot of the data
+      - learning: 'Practice: implement'
+        do: Write a function that evaluates the interpolating polynomial
+        have: A working interpolation function
+      - learning: 'Practice: implement'
+        do: Test it on a polynomial it should reproduce exactly
+        have: A passing test
+      - learning: 'Investigation: explore'
+        do: Increase the number of equally spaced points, and watch the error
+        have: An error plot showing the Runge phenomenon
+      - learning: 'Investigation: explore'
+        do: Repeat with Chebyshev points
+        have: The same plot with Chebyshev points
+      - learning: 'Collaboration: review'
+        do: Explain the difference to a partner
+        have: A shared explanation
+      - blocks: 2
+        learning: 'Production: commit'
+        do: Write a short paragraph with your plots, and commit them
+        have: A commit with the code, the plots and the paragraph
+    - id: D2-L2
+      folder: d2-l2-splines
+      title: Splines
+      timetable: 'Lecture: splines'
+      start: "13:15"
+      end: "14:15"
+      summary: Piecewise polynomials, cubic splines and their smoothness conditions. *An outline in this
+        sample.*
+      status: outline
+      achieve: Set up a cubic spline, and choose its end conditions.
+      evidence: The equations of a small spline.
+      outcomes:
+      - MLO1
+      prerequisite: Lecture 1
+      risk: 'Spline algebra is long: count unknowns and conditions, not every equation'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: See why one high-degree polynomial is the wrong tool
+        have: A reason to work piece by piece
+      - learning: 'Acquisition: explain'
+        do: Build a cubic spline from its smoothness conditions
+        have: The equations for a cubic spline
+      - learning: 'Practice: apply'
+        do: Count the unknowns and conditions for a small spline
+        have: A balanced count, with the two end conditions
+      - learning: 'Discussion: compare'
+        do: Compare natural and clamped end conditions
+        have: A choice of end condition, with a reason
+    - id: D2-B2
+      folder: d2-b2-sensor-splines
+      title: Fit splines to sensor data
+      timetable: 'Lab: fit splines to sensor data'
+      start: "14:30"
+      end: "16:30"
+      summary: Fit cubic splines to sensor data, and compare them with polynomials. *An outline in this
+        sample.*
+      status: outline
+      achieve: Fit splines with SciPy, and recommend a fit with evidence.
+      evidence: Plots and a short write-up, committed.
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lab 1
+      risk: 'SciPy''s spline interfaces differ by version: pin the course''s version'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Fit a cubic spline to the morning's data with SciPy
+        have: A spline through the data
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Compare the spline with the morning's polynomial
+        have: A plot of both, and their errors
+      - learning: 'Investigation: explore'
+        do: Try the end conditions on data with a steep end
+        have: A plot showing where they differ
+      - learning: 'Collaboration: review'
+        do: Agree with a partner which fit to trust, and why
+        have: A shared recommendation
+      - blocks: 3
+        learning: 'Production: commit'
+        do: Write up the comparison, and commit it
+        have: A commit with the code, the plots and the write-up
+  - day: 3
+    title: Linear systems
+    folder: week1/day3-linear-systems
+    question: Solve Ax = b, directly and iteratively
+    goal: solve linear systems directly and iteratively, and judge how far to trust the answer
+    sessions:
+    - id: D3-L1
+      folder: d3-l1-direct-methods
+      title: Direct methods and conditioning
+      timetable: 'Lecture: direct methods and conditioning'
+      start: "09:00"
+      end: "10:00"
+      summary: Gaussian elimination as an LU factorisation, its cost, and the condition number.
+      browser: true
+      achieve: Factorise a matrix by elimination, count its cost, and explain how conditioning limits
+        accuracy.
+      evidence: An LU factorisation by hand; the cost; the condition number in your own words.
+      outcomes:
+      - MLO1
+      prerequisite: Matrices and vectors
+      risk: 'The cost count can drag: keep it to the leading term'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: Meet linear systems from circuits, structures and discretised equations
+        have: Three sources of large linear systems
+      - learning: 'Acquisition: explain'
+        do: Follow Gaussian elimination as an LU factorisation
+        have: The factors of a 3 × 3 matrix
+      - learning: 'Practice: apply'
+        do: Count the operations elimination needs
+        have: The cost, about 2n³/3
+      - learning: 'Acquisition: explain'
+        do: 'Follow why a tiny residual can hide a large error: the condition number'
+        have: The condition number, in your own words
+    - id: D3-B1
+      folder: d3-b1-solve-check
+      title: Solve and check linear systems
+      timetable: 'Lab: solve and check linear systems'
+      start: "10:15"
+      end: "12:15"
+      summary: Solve systems with NumPy, check residuals, time the solver, and meet ill-conditioning.
+        *An outline in this sample.*
+      status: outline
+      achieve: Solve, check and time linear systems, and relate errors to the condition number.
+      evidence: Timing and error tables, and a note, committed.
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lecture 1
+      risk: 'Timings on shared lab machines vary: compare slopes, not times'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Solve systems with NumPy, and check the residual
+        have: A solver and a residual check
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Time the solver as the system grows
+        have: A plot of time against size, with its slope
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Solve with Hilbert matrices of growing size
+        have: A table of condition numbers and errors
+      - learning: 'Collaboration: review'
+        do: Explain to a partner why the error grew
+        have: A shared explanation
+      - blocks: 2
+        learning: 'Production: commit'
+        do: Commit the code, the plots and a short note
+        have: A commit with all three
+    - id: D3-L2
+      folder: d3-l2-iterative
+      title: Iterative methods
+      timetable: 'Lecture: iterative methods'
+      start: "13:15"
+      end: "14:15"
+      summary: Jacobi iteration, its convergence, and the residual as a stopping test. *An outline in
+        this sample.*
+      status: outline
+      achieve: Derive Jacobi iteration and state when it converges.
+      evidence: Two Jacobi steps by hand.
+      outcomes:
+      - MLO1
+      prerequisite: Lecture 1
+      risk: 'Convergence theory is deep: keep to the diagonally dominant case'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: See why large sparse systems are solved iteratively
+        have: A reason not to factorise
+      - learning: 'Acquisition: explain'
+        do: Derive Jacobi iteration by splitting the matrix
+        have: The Jacobi update
+      - learning: 'Practice: apply'
+        do: Take two Jacobi steps by hand
+        have: Two iterates, and their residuals
+      - learning: 'Discussion: compare'
+        do: When does Jacobi converge, and how would you know?
+        have: A condition and a stopping test
+    - id: D3-B2
+      folder: d3-b2-heat-jacobi
+      title: Jacobi for the heat equation
+      timetable: 'Lab: Jacobi for the heat equation'
+      start: "14:30"
+      end: "16:30"
+      summary: Discretise steady heat flow in a plate and solve it with Jacobi in Python. *An outline
+        in this sample.*
+      status: outline
+      achieve: Implement and test a Jacobi solver for the heat equation.
+      evidence: 'A tested solver, committed: day 4 makes it fast.'
+      outcomes:
+      - MLO1
+      - MLO2
+      prerequisite: Lecture 2
+      risk: 'Indexing errors at the boundary: test on a plate whose answer is known'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Discretise steady heat flow in a plate on a grid
+        have: The five-point equations
+      - blocks: 2
+        learning: 'Practice: implement'
+        do: Write Jacobi for the grid in Python
+        have: A working solver
+      - learning: 'Practice: implement'
+        do: Test it on a plate whose temperature is known
+        have: A passing test
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Measure the iterations and time as the grid grows
+        have: A table, and the slowest step in your code
+      - blocks: 2
+        learning: 'Production: commit'
+        do: 'Commit the solver: day 4 makes it fast'
+        have: A commit with the solver and its test
+  - day: 4
+    title: Performance
+    folder: week1/day4-performance
+    question: Julia, threads and MPI
+    goal: run a numerical solver in parallel in Julia, and measure its speed-up
+    sessions:
+    - id: D4-L1
+      folder: d4-l1-julia
+      title: Julia for numerical computing
+      timetable: 'Lecture: Julia for numerical computing'
+      start: "09:00"
+      end: "10:00"
+      summary: 'Why Julia is fast: types, compilation and multiple dispatch. *An outline in this sample.*'
+      status: outline
+      achieve: Explain what makes numerical code fast in Julia.
+      evidence: Three rules for fast Julia.
+      outcomes:
+      - MLO3
+      prerequisite: Day 3's solver
+      risk: 'Students who have not installed Julia lose the session: set it up the week before'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: See where yesterday's Python solver spends its time
+        have: A reason to change language
+      - learning: 'Acquisition: explain'
+        do: 'Meet Julia: arrays, loops, functions and types'
+        have: The Jacobi update, in Julia
+      - learning: 'Practice: apply'
+        do: Predict which of three loops is fastest, then time them
+        have: A timing, and a lesson on column order
+      - learning: 'Discussion: compare'
+        do: What makes code fast in Julia but slow in Python?
+        have: Three rules for fast Julia
+    - id: D4-B1
+      folder: d4-b1-port-julia
+      title: Port the solver to Julia
+      timetable: 'Lab: port the solver to Julia'
+      start: "10:15"
+      end: "12:15"
+      summary: Port day 3's Jacobi solver to Julia, test it and time it. *An outline in this sample.*
+      status: outline
+      achieve: Port and test a solver in Julia, and measure its speed-up over Python.
+      evidence: A tested Julia solver and a timing table, committed.
+      outcomes:
+      - MLO2
+      - MLO3
+      prerequisite: Lecture 1
+      risk: 'Julia installation: set up before the day'
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Employability
+      blocks:
+      - learning: 'Practice: set up'
+        do: Install the course's Julia environment, and run its test
+        have: A passing test
+      - blocks: 3
+        learning: 'Practice: implement'
+        do: Port day 3's Jacobi solver to Julia
+        have: A working Julia solver
+      - learning: 'Practice: implement'
+        do: Test it against the Python solver's answer
+        have: A passing comparison
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Time both solvers on the same grids
+        have: A table of times and the speed-up
+      - learning: 'Production: commit'
+        do: Commit the solver and the table
+        have: A commit with both
+    - id: D4-L2
+      folder: d4-l2-threads-mpi
+      title: Threads and MPI
+      timetable: 'Lecture: threads and MPI'
+      start: "13:15"
+      end: "14:15"
+      summary: Shared memory with threads, distributed memory with MPI, and how speed-up is measured and
+        limited.
+      browser: true
+      achieve: Split a grid between threads or processes, and predict the speed-up Amdahl's law allows.
+      evidence: A sketch of the split and its halo; a speed-up limit.
+      outcomes:
+      - MLO3
+      prerequisite: Lab 1's Julia solver
+      risk: 'MPI on students'' own machines: the lab gives a fallback of threads only'
+      teaching: Lecture
+      assessment: Formative (in-class exercises)
+      themes:
+      - Digital skills
+      - Inclusion and wellbeing
+      blocks:
+      - learning: 'Acquisition: engage'
+        do: Meet threads (shared memory) and MPI (separate processes)
+        have: When to use which
+      - learning: 'Acquisition: explain'
+        do: Split the Jacobi grid between workers, with halo columns
+        have: A picture of the split and the halo exchange
+      - learning: 'Practice: apply'
+        do: Work out the speed-up Amdahl's law allows
+        have: A limit for a part-serial program
+      - learning: 'Discussion: compare'
+        do: What will stop your solver scaling?
+        have: Two bottlenecks, to look for in the lab
+    - id: D4-B2
+      folder: d4-b2-parallel-jacobi
+      title: A parallel Jacobi solver
+      timetable: 'Lab: a parallel Jacobi solver'
+      start: "14:30"
+      end: "16:30"
+      summary: Thread the Jacobi update, run the MPI version, and measure both. *An outline in this sample.*
+      status: outline
+      achieve: Run a solver with threads and MPI, check its answer, and measure the speed-up.
+      evidence: Speed-up tables, committed for the case study.
+      outcomes:
+      - MLO3
+      prerequisite: Lecture 2
+      risk: MPI installation on Windows
+      teaching: Lab (individual)
+      assessment: Formative (committed work)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Employability
+      blocks:
+      - blocks: 2
+        learning: 'Practice: set up'
+        do: Thread the Jacobi update with `Threads.@threads`
+        have: A threaded solver
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Time it on 1, 2, 4 and 8 threads
+        have: A speed-up table
+      - blocks: 2
+        learning: 'Practice: implement'
+        do: Run the MPI version with `mpiexecjl`, and check its answer
+        have: The same answer from 4 processes
+      - learning: 'Collaboration: review'
+        do: Compare speed-ups with a partner's machine
+        have: An explanation of the difference
+      - learning: 'Production: commit'
+        do: Commit the timings for tomorrow's case study
+        have: A commit with the tables
+  - day: 5
+    title: Case studies
+    folder: week1/day5-case-studies
+    question: The week's methods on larger problems
+    goal: apply the week's methods to a larger problem, and report how far to trust the result
+    sessions:
+    - id: D5-CS1
+      folder: d5-cs1-heat
+      title: Heat in a plate, in parallel
+      timetable: 'Case study 1: heat in a plate, in parallel'
+      start: "09:00"
+      end: "11:00"
+      summary: Measure how a parallel Jacobi solver scales, explain its limit, and plan a cluster run.
+      achieve: Measure and explain the scaling of a parallel solver, and plan a larger run.
+      evidence: A one-page account with speed-up plots, an explanation and a plan.
+      outcomes:
+      - MLO1
+      - MLO3
+      prerequisite: Day 4
+      risk: 'Timings vary between machines: compare trends, not numbers'
+      teaching: Case study (groups of three)
+      assessment: Formative (group account)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Inclusion and wellbeing
+      - Employability
+      blocks:
+      - learning: 'Acquisition: brief'
+        do: Read the brief and the code
+        have: The problem and the plan, in your own words
+      - learning: 'Practice: implement'
+        do: Run the tests, serial and threaded
+        have: The tests pass on your machine
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Measure the threaded speed-up on two grid sizes
+        have: Two speed-up tables
+      - learning: 'Practice: implement'
+        do: Run the MPI solver on 1, 2 and 4 processes, and check its answer
+        have: The same checksum from each
+      - learning: 'Investigation: explore'
+        do: Compare your speed-ups with the example, and find the limit
+        have: An explanation, with an estimate
+      - learning: 'Collaboration: agree'
+        do: Agree as a group how you would run it on a cluster
+        have: A plan, with its reasons
+      - learning: 'Production: write up'
+        do: Write the one-page account
+        have: The account, with your plot
+    - id: D5-CS2
+      folder: d5-cs2-satellite
+      title: Locating a satellite
+      timetable: 'Case study 2: locating a satellite'
+      start: "11:15"
+      end: "13:15"
+      summary: Solve Kepler's equation for many orbits, and choose a root finder that never fails. *An
+        outline in this sample.*
+      status: outline
+      achieve: Choose and justify a robust root finder for a real problem.
+      evidence: A one-page account of the method and its evidence.
+      outcomes:
+      - MLO1
+      prerequisite: Day 1
+      risk: 'Groups may stop at one method: the brief asks for a map of failures'
+      teaching: Case study (groups of three)
+      assessment: Formative (group account)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Inclusion and wellbeing
+      - Employability
+      blocks:
+      - learning: 'Acquisition: brief'
+        do: Read the brief, and Kepler's equation
+        have: The problem as $f(E) = 0$
+      - blocks: 2
+        learning: 'Practice: implement'
+        do: Solve it with bisection and Newton's method for one orbit
+        have: Positions along the orbit
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Find the orbits where Newton's method fails from the usual start
+        have: A map of failures
+      - learning: 'Collaboration: agree'
+        do: Agree on a method that never fails
+        have: A justified choice
+      - blocks: 2
+        learning: 'Production: write up'
+        do: Write up the method and its evidence
+        have: A one-page account
+    - id: D5-CS3
+      folder: d5-cs3-sensors
+      title: A temperature profile from sensors
+      timetable: 'Case study 3: a temperature profile from sensors'
+      start: "14:15"
+      end: "16:15"
+      summary: Interpolate uneven sensor readings along a pipe, and estimate the error. *An outline in
+        this sample.*
+      status: outline
+      achieve: Choose an interpolant for real data, and estimate how far to trust it.
+      evidence: A one-page account of the profile and its uncertainty.
+      outcomes:
+      - MLO1
+      prerequisite: Day 2
+      risk: 'Overfitting with high-degree polynomials: the leave-one-out task exposes it'
+      teaching: Case study (groups of three)
+      assessment: Formative (group account)
+      themes:
+      - Digital skills
+      - Real-world problems
+      - Inclusion and wellbeing
+      - Employability
+      blocks:
+      - learning: 'Acquisition: brief'
+        do: Read the brief, and look at the data
+        have: A plot of the readings
+      - blocks: 2
+        learning: 'Practice: implement'
+        do: Interpolate with a polynomial and with a spline
+        have: Two profiles
+      - blocks: 2
+        learning: 'Investigation: explore'
+        do: Leave out each sensor in turn, and predict it
+        have: An error estimate for each method
+      - learning: 'Collaboration: agree'
+        do: Decide which profile to report
+        have: A shared recommendation
+      - blocks: 2
+        learning: 'Production: write up'
+        do: Write up the profile and its uncertainty
+        have: A one-page account
+  # The brief whose marking table must match the criteria above (plan.py check).
+  brief: assessment/brief.qmd
+  # Terms and symbols, each with the session that introduces it; plan.py checks
+  # that the term (or "appears", if given) is in that session's documents, and
+  # writes the glossary page's tables.
+  glossary:
+  - term: bracket
+    definition: an interval [a, b] where f(a) and f(b) have opposite signs, so that a continuous f has a root in it
+    introduced: D1-L1
+  - term: order of convergence
+    definition: the power p in e_{n+1} ≈ C e_n^p, which says how fast the error of an iteration falls
+    introduced: D1-L1
+    appears: converges with **order**
+  - term: stopping test
+    definition: the rule that ends an iteration, such as a small step or a small residual; each can be fooled
+    introduced: D1-L2
+  - term: residual
+    definition: how far an approximate answer is from satisfying its equation, such as f(x) or b − Ax
+    introduced: D1-L2
+  - term: partial pivoting
+    definition: in Gaussian elimination, swapping rows so that each pivot is the entry largest in absolute value on or below the diagonal
+    introduced: D3-L1
+  - term: condition number
+    definition: κ(A) = ‖A‖ ‖A⁻¹‖, a bound on how much the relative error in the answer can exceed the relative residual
+    introduced: D3-L1
+  - term: halo
+    definition: copies of the neighbouring workers' edge columns, which each worker keeps so that it can update its own edge
+    introduced: D4-L2
+  - term: speed-up
+    definition: the time a program takes on one worker, divided by its time on N workers
+    introduced: D4-L2
+  - term: Amdahl's law
+    definition: if a fraction f of a program runs in parallel, its speed-up on N workers is at most 1/((1 − f) + f/N)
+    introduced: D4-L2
+  notation:
+  - symbol: $x^*$
+    meaning: a root of f
+    introduced: D1-L1
+    appears: x^*
+  - symbol: $x_n$
+    meaning: the n-th iterate of a method
+    introduced: D1-L1
+    appears: x_n
+  - symbol: $e_n$
+    meaning: the error of the n-th iterate, $|x_n - x^*|$
+    introduced: D1-L1
+    appears: e_n
+  - symbol: $\varepsilon$
+    meaning: a tolerance
+    introduced: D1-L1
+    appears: \varepsilon
+  - symbol: $p$
+    meaning: the order of convergence
+    introduced: D1-L1
+    appears: converges with **order** $p$
+  - symbol: $\kappa(A)$
+    meaning: the condition number of a matrix $A$
+    introduced: D3-L1
+    appears: \kappa(A)
+  - symbol: $N$
+    meaning: the number of workers (threads or processes)
+    introduced: D4-L2
+    appears: $N$ workers
+  - symbol: $S(N)$
+    meaning: the speed-up on $N$ workers
+    introduced: D4-L2
+    appears: S(N)

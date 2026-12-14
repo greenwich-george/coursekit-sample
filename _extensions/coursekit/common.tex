@@ -1,0 +1,71 @@
+% Every style, PDF: the details LaTeX's defaults do differently from the other
+% formats, and the default colours, which are the plain style's. A style with
+% other colours redefines them in its own latex.tex (listed after this file).
+%
+% The colours: text, headings and title, links.
+\definecolor{ink}{HTML}{212529}
+\definecolor{heading}{HTML}{212529}
+\definecolor{link}{HTML}{0D6EFD}
+\AtBeginDocument{\color{ink}\hypersetup{linkcolor=link,urlcolor=link,citecolor=link}}
+\usepackage{sectsty}
+% Headings in the heading colour, at Word's sizes (20, 16, 14 pt), which the
+% web page's match too; LaTeX's own are much smaller
+\sectionfont{\fontsize{20}{24}\selectfont\color{heading}}
+\subsectionfont{\fontsize{16}{19}\selectfont\color{heading}}
+\subsubsectionfont{\fontsize{14}{17}\selectfont\color{heading}}
+% A heading is never left at the foot of a page: if less than about ten
+% lines are left, it starts a new page, as Word's "keep with next" does
+\usepackage{needspace}
+\pretocmd{\section}{\needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{7\baselineskip}}{}{}
+%
+% The title block: bold and centred, with a regular-weight subtitle, at Word's
+% sizes (22 and 13 pt), as in Word, PowerPoint and the website.
+\usepackage{titling}
+\usepackage{etoolbox}
+\setlength{\droptitle}{-2em}
+\pretitle{\begin{center}\fontsize{22}{26}\selectfont\bfseries\color{heading}}
+\posttitle{\par\end{center}}
+\preauthor{}\postauthor{}\predate{}\postdate{}
+\makeatletter
+% (Quarto adds the subtitle to the title; defined here first, so it is not bold)
+\providecommand{\subtitle}[1]{\apptocmd{\@title}{\par{\normalfont\fontsize{13}{16}\selectfont #1\par}}{}{}}
+% Heading numbers as Word writes them: "1. Heading", "1.1 Heading", with a
+% normal space (LaTeX's default is a wide gap)
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname\csname stop@#1\endcsname\ }
+\def\stop@section{.}
+\makeatother
+%
+% Nested bullets as Word's: "o", then a small square. LaTeX counts
+% only bulleted levels, so a bullet inside a numbered item is a first-level
+% bullet here.
+\renewcommand{\labelitemii}{$\circ$}
+\renewcommand{\labelitemiii}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+% Ragged right, without hyphenation, as Word, the web page and the slides
+% (LaTeX justifies by default)
+\AtBeginDocument{\raggedright}
+%
+% Maths: upright letters in maths (units, "d", "lim") and bold letters in
+% the maths font, as the web page, Word and PowerPoint do (unicode-math would
+% take the text font); \boldsymbol bold italic, as in the other formats
+% (Latin Modern Math has no bold version for it to switch to)
+\unimathsetup{mathrm=sym,mathbf=sym}
+\setoperatorfont\mathrm
+\AtBeginDocument{\renewcommand{\boldsymbol}{\symbfit}}
+%
+% Captions of figures (and tables): centred, a little smaller than the text,
+% as in Word and on the web
+\usepackage{caption}
+\captionsetup{font=small,justification=centering}
+%
+% Code: long lines wrap at a space, as in Word, rather than running into the
+% margin or off the slide
+\usepackage{fvextra}
+% (only if the document has code: Pandoc defines Highlighting only then)
+\ifdefined\Highlighting
+  \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines}
+\fi
+%
+% Exercises numbered 1, 2, ... through the document, as on the web and in Word
+% (Quarto numbers them within sections in LaTeX: "Exercise 9.1")
+\AtBeginDocument{\ifcsname c@exercise\endcsname\counterwithout{exercise}{section}\fi}

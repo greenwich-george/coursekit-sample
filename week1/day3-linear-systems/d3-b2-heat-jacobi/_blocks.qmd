@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D3-B2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 14:30 | Practice: set up | Discretise steady heat flow in a plate on a grid | The five-point equations |
+| Q2–Q3, 14:45–15:15 | Practice: implement | Write Jacobi for the grid in Python | A working solver |
+| Q4, 15:15 | Practice: implement | Test it on a plate whose temperature is known | A passing test |
+| Q5–Q6, 15:30–16:00 | Investigation: explore | Measure the iterations and time as the grid grows | A table, and the slowest step in your code |
+| Q7–Q8, 16:00–16:30 | Production: commit | Commit the solver: day 4 makes it fast | A commit with the solver and its test |

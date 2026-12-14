@@ -1,0 +1,7 @@
+<!-- What to set up before the week: written once, and included in the handbook
+     and the course introduction's slides. -->
+
+- Python 3.11 or newer, with NumPy, SciPy, Matplotlib and pytest;
+- Julia 1.10 or newer, for day 4 and the first case study;
+- Visual Studio Code, with its Python and Julia extensions;
+- Git, to keep your work and hand it in.

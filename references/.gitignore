@@ -1,0 +1,4 @@
+# Filed copies of the sources (PDFs, e-books): never in git (copyright).
+# This file sits here, not only in the course's top-level .gitignore,
+# because a course made with quarto use template gets no top-level dotfiles.
+*/files/

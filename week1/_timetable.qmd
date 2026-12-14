@@ -1,0 +1,18 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- The week's timetable, included by the week's page and the handbook. -->
+
+| Day | 09:00–09:30 | 09:30–10:30 | 10:45–12:45 | 13:45–14:45 | 15:00–17:00 |
+|---|---|---|---|---|---|
+| **1: Roots** | Introduction: the module and the week | Lecture: bisection and Newton's method | Lab: implement and test a root finder | Lecture: convergence and stopping | Lab: measure convergence |
+
+| Day | 09:00–10:00 | 10:15–12:15 | 13:15–14:15 | 14:30–16:30 |
+|---|---|---|---|---|
+| **2: Interpolation** | Lecture: polynomial interpolation | Lab: interpolate measured data | Lecture: splines | Lab: fit splines to sensor data |
+| **3: Linear systems** | Lecture: direct methods and conditioning | Lab: solve and check linear systems | Lecture: iterative methods | Lab: Jacobi for the heat equation |
+| **4: Performance** | Lecture: Julia for numerical computing | Lab: port the solver to Julia | Lecture: threads and MPI | Lab: a parallel Jacobi solver |
+
+| Day | 09:00–11:00 | 11:15–13:15 | 14:15–16:15 |
+|---|---|---|---|
+| **5: Case studies** | Case study 1: heat in a plate, in parallel | Case study 2: locating a satellite | Case study 3: a temperature profile from sensors |
+
+Lunch is from 12:15 (12:45 on day 1, 13:15 on day 5).

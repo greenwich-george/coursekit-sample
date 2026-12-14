@@ -1,0 +1,71 @@
+---
+title: "A temperature profile from sensors"
+subtitle: "Day 5, case study 3: outline"
+categories: [Case study]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d5-cs3-sensors-brief.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d5-cs3-sensors-brief.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d5-cs3-sensors-brief
+  coursekit-docx:
+    output-file: ex7001-d5-cs3-sensors-brief
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its brief is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Read the brief, and look at the data
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: brief · 14:15** · Read the brief, and look at the data
+:::
+
+*To write:* what students do, and what they will have: a plot of the readings.
+
+# Interpolate with a polynomial and with a spline
+
+::: {.block custom-style="Block marker"}
+**Q2–Q3 · Practice: implement · 14:30–15:00** · Interpolate with a polynomial and with a spline
+:::
+
+*To write:* what students do, and what they will have: two profiles.
+
+# Leave out each sensor in turn, and predict it
+
+::: {.block custom-style="Block marker"}
+**Q4–Q5 · Investigation: explore · 15:00–15:30** · Leave out each sensor in turn, and predict it
+:::
+
+*To write:* what students do, and what they will have: an error estimate for each method.
+
+# Decide which profile to report
+
+::: {.block custom-style="Block marker"}
+**Q6 · Collaboration: agree · 15:30** · Decide which profile to report
+:::
+
+*To write:* what students do, and what they will have: a shared recommendation.
+
+# Write up the profile and its uncertainty
+
+::: {.block custom-style="Block marker"}
+**Q7–Q8 · Production: write up · 15:45–16:15** · Write up the profile and its uncertainty
+:::
+
+*To write:* what students do, and what they will have: a one-page account.

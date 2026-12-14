@@ -1,0 +1,12 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D2-B1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 10:15 | Practice: set up | Load the data set and plot it | A plot of the data |
+| Q2, 10:30 | Practice: implement | Write a function that evaluates the interpolating polynomial | A working interpolation function |
+| Q3, 10:45 | Practice: implement | Test it on a polynomial it should reproduce exactly | A passing test |
+| Q4, 11:00 | Investigation: explore | Increase the number of equally spaced points, and watch the error | An error plot showing the Runge phenomenon |
+| Q5, 11:15 | Investigation: explore | Repeat with Chebyshev points | The same plot with Chebyshev points |
+| Q6, 11:30 | Collaboration: review | Explain the difference to a partner | A shared explanation |
+| Q7–Q8, 11:45–12:15 | Production: commit | Write a short paragraph with your plots, and commit them | A commit with the code, the plots and the paragraph |

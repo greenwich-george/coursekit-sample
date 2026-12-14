@@ -1,0 +1,29 @@
+---
+title: "Downloads"
+subtitle: "Every document in every format, and the whole course as one pack"
+categories: [Overview]
+format: coursekit-html
+---
+
+Every document of the course is built from one source as a web page, a
+PDF and a Word file, and every lecture's slides as web slides, a
+PDF and PowerPoint. Each page has its own downloads in its margin;
+this page has them all, and the whole course as one pack: for printing,
+reading offline, reviewing the module, or taking it over, without any of the
+tools that built them.
+
+{{< include _bundles.qmd >}}
+
+## The module's design
+
+The [module design](design/module-design.qmd) sets out how the module was
+planned: the sessions and what each is for, how the module's outcomes are
+taught and assessed, the learning design (each block's learning type, and the
+time each type takes), and the university's curriculum themes.
+
+## Every document, in every format
+
+Each row is one document, with a link to its web page and to each file you
+can download.
+
+{{< include _downloads.qmd >}}

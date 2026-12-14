@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you reuse this sample course, please cite it as below."
+title: "Numerical Methods (EX7001): a sample course made with coursekit"
+type: dataset
+authors:
+  - name: "greenwich-george"
+    website: "https://github.com/greenwich-george"
+version: 0.1.0
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/greenwich-george/coursekit-sample"
+url: "https://greenwich-george.github.io/coursekit-sample/"
+date-released: 2026-12-14

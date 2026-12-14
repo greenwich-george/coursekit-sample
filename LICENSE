@@ -1,0 +1,37 @@
+This repository holds an invented sample course made with coursekit. It is
+licensed in two parts.
+
+1. The course's written content (its pages, notes, slides, workbooks, briefs,
+   figures and plan), copyright (c) 2026 greenwich-george, is licensed under
+   the Creative Commons Attribution 4.0 International licence (CC BY 4.0): you
+   may share and adapt it, for any purpose, as long as you give appropriate
+   credit, link to the licence, and say whether you changed it. The licence's
+   full text is at https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Its code (the scripts, the labs' and case studies' code in materials/, and
+   the kit in _extensions/coursekit/) is licensed under the MIT licence, below.
+
+The quarto-live extension in _extensions/r-wasm/live/ is third-party software,
+under its own MIT licence, in that folder.
+
+MIT License
+
+Copyright (c) 2026 greenwich-george (https://github.com/greenwich-george)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

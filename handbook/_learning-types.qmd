@@ -1,0 +1,10 @@
+<!-- The six learning types: written once, as a list (which fits a slide in
+     every format), and included in the handbook, the week's page, the guide
+     and the course introduction's slides. -->
+
+- **Acquisition:** take in ideas: listen, read, watch
+- **Discussion:** put ideas into words, and respond to others
+- **Practice:** apply what you learned, with feedback
+- **Collaboration:** make something together with others
+- **Investigation** (or inquiry): explore and find out for yourself
+- **Production:** make something that shows what you learned

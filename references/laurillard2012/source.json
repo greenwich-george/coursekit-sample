@@ -1,0 +1,69 @@
+{
+  "key": "laurillard2012",
+  "kind": "book",
+  "title": "Teaching as a design science: Building pedagogical patterns for learning and technology",
+  "authors": [
+    "Laurillard, Diana"
+  ],
+  "year": 2012,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "publisher": "Routledge",
+  "isbn": "9780415803878",
+  "doi": "10.4324/9780203125083",
+  "url": "https://doi.org/10.4324/9780203125083",
+  "terms": null,
+  "access": "paywalled",
+  "free_url": null,
+  "verified": {
+    "date": "2026-12-14",
+    "against": "openlibrary",
+    "record": "9780415803878"
+  },
+  "files": [
+    {
+      "name": "laurillard2012_teaching-as-a-design-science.epub",
+      "role": "ebook",
+      "md5": "2275ff236e42bf83bb555089d507b6ad",
+      "bytes": 17118910,
+      "pages": null,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader: an EPUB without copy protection, of the cited 2012 edition (its copyright page: 'First published 2012 by Routledge'; e-book ISBN 9781136448195); it carries the print edition's page markers"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from openlibrary (9780415803878); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "Routledge book, cited in its 2012 print edition (ISBN 9780415803878); its e-book has the DOI 10.4324/9780203125083 (Crossref, issued 2013)"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "laurillard2012_teaching-as-a-design-science.epub"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claims checked",
+      "by": "agent, against the filed copy",
+      "note": "see notes.md"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "DOI added",
+      "by": "agent, against the filed copy and Crossref",
+      "note": "the book's copyright page lists ISBN 978-0-203-12508-3 (ebk) for this 2012 edition, the DOI's suffix; Crossref's 2013-06-19 is the e-book's online date, not a new edition. Year kept at 2012."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D3-L1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 09:00 | Acquisition: engage | Meet linear systems from circuits, structures and discretised equations | Three sources of large linear systems |
+| Q2, 09:15 | Acquisition: explain | Follow Gaussian elimination as an LU factorisation | The factors of a 3 × 3 matrix |
+| Q3, 09:30 | Practice: apply | Count the operations elimination needs | The cost, about 2n³/3 |
+| Q4, 09:45 | Acquisition: explain | Follow why a tiny residual can hide a large error: the condition number | The condition number, in your own words |

@@ -1,0 +1,115 @@
+---
+title: "Module design"
+subtitle: "Numerical Methods (EX7001): how the module was planned"
+categories: [Document]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-module-design.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-module-design.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-module-design
+  coursekit-docx:
+    output-file: ex7001-module-design
+---
+
+This document is for the module's reviewers and for whoever teaches it next.
+It sets out how the module was planned: what each session is for, how the
+module's outcomes are taught and assessed, how the learning is designed, and
+how the module meets the university's curriculum themes. The students' view
+of the same plan is on the course's website: each day's page shows its
+sessions block by block. *The module is invented: it is the sample that comes
+with coursekit.*
+
+# The module at a glance
+
+Numerical Methods (EX7001) is a 15-credit, level 7 module of the MSc Applied
+Computing, taught as one block week and assessed by a case study of the
+student's own. The [handbook](../handbook/handbook.qmd) gives its aims,
+outcomes and content.
+
+*The week's shape.* Days 1 to 4 each have two lectures (1 hour) and two labs
+(2 hours), and day 1 opens with a 30-minute introduction; day 5 has three
+case studies of two hours. The days build one
+narrative: find roots (day 1), fill in between data (day 2), solve linear
+systems (day 3), make the solver fast (day 4), and apply it all to larger
+problems (day 5). The [assessment](../assessment/brief.qmd) is a fourth case
+study, carried out alone.
+
+# Sessions
+
+Each session has one outcome, the evidence a student leaves with, and the
+module outcomes it develops; and the knowledge it assumes, and the risk most
+likely to spoil it.
+
+{{< include _codes.qmd >}}
+
+{{< include _session-map.qmd >}}
+
+# Outcomes: where they are taught and assessed
+
+Each outcome runs through many sessions, as a skill does, rather than
+belonging to one: MLO1 (understanding the methods) through most of the week,
+MLO2 (implementing and testing) through the labs, MLO3 (performance) through
+day 4 and the first case study. The assessment tests each through its own
+marking criteria.
+
+{{< include _outcomes-map.qmd >}}
+
+# The learning design
+
+Every session is planned in blocks of 15 minutes, each with one dominant
+learning type from the ABC learning design [@youngperovic2016; @laurillard2012]
+and a phase saying how students engage with it (for example engage, explain,
+apply, compare, explore, ask, write up). The blocks are on each day's page of the
+course's website, and at the start of each session's documents.
+
+The time each type takes, day by day, counted from the course's plan
+(`course.yml`) by `scripts/plan.py`:
+
+{{< include _abc-analysis.qmd >}}
+
+![How the week's time divides between the six learning types, day by day.](../week1/figures/week-mix){#fig-mix fig-alt="A stacked bar chart of minutes per learning type for each of the five days; Practice and Investigation take the largest shares."}
+
+*Reading it.* Practice and investigation take more than half the week, as
+fits a methods course taught through labs. Acquisition takes about a fifth of
+the week, but about half of each lecture: two blocks of four, and three in the
+two lectures that introduce a major method (Newton's method in D1-L1,
+conditioning in D3-L1). Each lecture still gives a block to practice or
+discussion, and the labs carry the practice. Discussion has no time on day 5, where the case
+studies' collaboration takes its place. Each day ends in production: committed
+code, or a written account.
+
+# Teaching types, assessment and curriculum themes
+
+For each session: how it is taught, whether it is assessed, and which of the
+university's curriculum themes it serves. *The themes here are generic
+examples; a real module uses its university's own.*
+
+{{< include _themes.qmd >}}
+
+# An example block plan
+
+The website shows students each block's learning type, what they do and what
+they will have. The plan behind it, for the lecturer, adds the topic, why the
+block is there, what to prepare, and what could go wrong. For day 1's first
+lecture:
+
+| Block | Topic | Why it is there | Prepare | Risk |
+|------|------------------|---------------------------|------------------|------------------|
+| Q1, engage | Root-finding problems | Motivates the day with problems students recognise | Four examples, from finance, orbits and physics | Students who know the topic switch off: ask for their own examples |
+| Q2, explain | Bisection and its error bound | The guaranteed method, which every other is measured against | The bound derived on the board | Algebra-heavy: keep to the bound, not its proof |
+| Q3, apply | Steps for a tolerance | Turns the bound into a prediction students can check | A worked example, $[1, 2]$ to $10^{-6}$ | Logarithms to base 2 trip some: give $\log_2 10 \approx 3.3$ |
+| Q4, compare | Newton's method and its failures | Sets up the lab: speed against safety | Three failure cases, ready to show | Running long: the failures can move to the lab |
+
+: The block plan for D1-L1, root finding. {#tbl-block-plan}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

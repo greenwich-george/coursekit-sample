@@ -1,0 +1,87 @@
+---
+title: "Interpolate measured data"
+subtitle: "Day 2, lab 1: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d2-b1-measured-data-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d2-b1-measured-data-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d2-b1-measured-data-workbook
+  coursekit-docx:
+    output-file: ex7001-d2-b1-measured-data-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Load the data set and plot it
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 10:15** · Load the data set and plot it
+:::
+
+*To write:* what students do, and what they will have: a plot of the data.
+
+# Write a function that evaluates the interpolating polynomial
+
+::: {.block custom-style="Block marker"}
+**Q2 · Practice: implement · 10:30** · Write a function that evaluates the interpolating polynomial
+:::
+
+*To write:* what students do, and what they will have: a working interpolation function.
+
+# Test it on a polynomial it should reproduce exactly
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: implement · 10:45** · Test it on a polynomial it should reproduce exactly
+:::
+
+*To write:* what students do, and what they will have: a passing test.
+
+# Increase the number of equally spaced points, and watch the error
+
+::: {.block custom-style="Block marker"}
+**Q4 · Investigation: explore · 11:00** · Increase the number of equally spaced points, and watch the error
+:::
+
+*To write:* what students do, and what they will have: an error plot showing the Runge phenomenon.
+
+# Repeat with Chebyshev points
+
+::: {.block custom-style="Block marker"}
+**Q5 · Investigation: explore · 11:15** · Repeat with Chebyshev points
+:::
+
+*To write:* what students do, and what they will have: the same plot with Chebyshev points.
+
+# Explain the difference to a partner
+
+::: {.block custom-style="Block marker"}
+**Q6 · Collaboration: review · 11:30** · Explain the difference to a partner
+:::
+
+*To write:* what students do, and what they will have: a shared explanation.
+
+# Write a short paragraph with your plots, and commit them
+
+::: {.block custom-style="Block marker"}
+**Q7–Q8 · Production: commit · 11:45–12:15** · Write a short paragraph with your plots, and commit them
+:::
+
+*To write:* what students do, and what they will have: a commit with the code, the plots and the paragraph.

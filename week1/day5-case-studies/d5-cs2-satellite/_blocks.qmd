@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D5-CS2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 11:15 | Acquisition: brief | Read the brief, and Kepler's equation | The problem as $f(E) = 0$ |
+| Q2–Q3, 11:30–12:00 | Practice: implement | Solve it with bisection and Newton's method for one orbit | Positions along the orbit |
+| Q4–Q5, 12:00–12:30 | Investigation: explore | Find the orbits where Newton's method fails from the usual start | A map of failures |
+| Q6, 12:30 | Collaboration: agree | Agree on a method that never fails | A justified choice |
+| Q7–Q8, 12:45–13:15 | Production: write up | Write up the method and its evidence | A one-page account |

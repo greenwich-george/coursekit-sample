@@ -1,0 +1,71 @@
+---
+title: "Locating a satellite"
+subtitle: "Day 5, case study 2: outline"
+categories: [Case study]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d5-cs2-satellite-brief.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d5-cs2-satellite-brief.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d5-cs2-satellite-brief
+  coursekit-docx:
+    output-file: ex7001-d5-cs2-satellite-brief
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its brief is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Read the brief, and Kepler's equation
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: brief · 11:15** · Read the brief, and Kepler's equation
+:::
+
+*To write:* what students do, and what they will have: the problem as $f(E) = 0$.
+
+# Solve it with bisection and Newton's method for one orbit
+
+::: {.block custom-style="Block marker"}
+**Q2–Q3 · Practice: implement · 11:30–12:00** · Solve it with bisection and Newton's method for one orbit
+:::
+
+*To write:* what students do, and what they will have: positions along the orbit.
+
+# Find the orbits where Newton's method fails from the usual start
+
+::: {.block custom-style="Block marker"}
+**Q4–Q5 · Investigation: explore · 12:00–12:30** · Find the orbits where Newton's method fails from the usual start
+:::
+
+*To write:* what students do, and what they will have: a map of failures.
+
+# Agree on a method that never fails
+
+::: {.block custom-style="Block marker"}
+**Q6 · Collaboration: agree · 12:30** · Agree on a method that never fails
+:::
+
+*To write:* what students do, and what they will have: a justified choice.
+
+# Write up the method and its evidence
+
+::: {.block custom-style="Block marker"}
+**Q7–Q8 · Production: write up · 12:45–13:15** · Write up the method and its evidence
+:::
+
+*To write:* what students do, and what they will have: a one-page account.

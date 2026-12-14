@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D2-L1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 09:00 | Acquisition: engage | See why we interpolate: tables, measurements and cheap models | An example of interpolation in your field |
+| Q2, 09:15 | Acquisition: explain | Build the Lagrange form of the interpolating polynomial | The Lagrange basis for three points |
+| Q3, 09:30 | Practice: apply | Interpolate three points by hand | A quadratic through three points |
+| Q4, 09:45 | Discussion: compare | Predict what happens with more equally spaced points | A prediction, to test in the lab |

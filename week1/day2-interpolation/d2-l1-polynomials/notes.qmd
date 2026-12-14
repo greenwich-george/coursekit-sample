@@ -1,0 +1,72 @@
+---
+title: "Polynomial interpolation"
+subtitle: "Day 2, lecture 1: outline"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d2-l1-polynomials-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d2-l1-polynomials-notes.docx
+    icon: file-earmark-word
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d2-l1-polynomials-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d2-l1-polynomials-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d2-l1-polynomials-notes
+  coursekit-docx:
+    output-file: ex7001-d2-l1-polynomials-notes
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its notes and slides are not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# See why we interpolate: tables, measurements and cheap models
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 09:00** · See why we interpolate: tables, measurements and cheap models
+:::
+
+*To write:* what students do, and what they will have: an example of interpolation in your field.
+
+# Build the Lagrange form of the interpolating polynomial
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 09:15** · Build the Lagrange form of the interpolating polynomial
+:::
+
+*To write:* what students do, and what they will have: the Lagrange basis for three points.
+
+# Interpolate three points by hand
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 09:30** · Interpolate three points by hand
+:::
+
+*To write:* what students do, and what they will have: a quadratic through three points.
+
+# Predict what happens with more equally spaced points
+
+::: {.block custom-style="Block marker"}
+**Q4 · Discussion: compare · 09:45** · Predict what happens with more equally spaced points
+:::
+
+*To write:* what students do, and what they will have: a prediction, to test in the lab.

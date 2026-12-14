@@ -1,0 +1,71 @@
+---
+title: "Fit splines to sensor data"
+subtitle: "Day 2, lab 2: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d2-b2-sensor-splines-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d2-b2-sensor-splines-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d2-b2-sensor-splines-workbook
+  coursekit-docx:
+    output-file: ex7001-d2-b2-sensor-splines-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Fit a cubic spline to the morning's data with SciPy
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 14:30** · Fit a cubic spline to the morning's data with SciPy
+:::
+
+*To write:* what students do, and what they will have: a spline through the data.
+
+# Compare the spline with the morning's polynomial
+
+::: {.block custom-style="Block marker"}
+**Q2–Q3 · Investigation: explore · 14:45–15:15** · Compare the spline with the morning's polynomial
+:::
+
+*To write:* what students do, and what they will have: a plot of both, and their errors.
+
+# Try the end conditions on data with a steep end
+
+::: {.block custom-style="Block marker"}
+**Q4 · Investigation: explore · 15:15** · Try the end conditions on data with a steep end
+:::
+
+*To write:* what students do, and what they will have: a plot showing where they differ.
+
+# Agree with a partner which fit to trust, and why
+
+::: {.block custom-style="Block marker"}
+**Q5 · Collaboration: review · 15:30** · Agree with a partner which fit to trust, and why
+:::
+
+*To write:* what students do, and what they will have: a shared recommendation.
+
+# Write up the comparison, and commit it
+
+::: {.block custom-style="Block marker"}
+**Q6–Q8 · Production: commit · 15:45–16:30** · Write up the comparison, and commit it
+:::
+
+*To write:* what students do, and what they will have: a commit with the code, the plots and the write-up.

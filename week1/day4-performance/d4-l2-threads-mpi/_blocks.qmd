@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D4-L2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 13:15 | Acquisition: engage | Meet threads (shared memory) and MPI (separate processes) | When to use which |
+| Q2, 13:30 | Acquisition: explain | Split the Jacobi grid between workers, with halo columns | A picture of the split and the halo exchange |
+| Q3, 13:45 | Practice: apply | Work out the speed-up Amdahl's law allows | A limit for a part-serial program |
+| Q4, 14:00 | Discussion: compare | What will stop your solver scaling? | Two bottlenecks, to look for in the lab |

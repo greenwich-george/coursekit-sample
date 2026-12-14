@@ -1,0 +1,13 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D1-B2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 15:00 | Practice: set up | Run the order estimate in the browser, on Newton's method | Newton's orders, measured |
+| Q2, 15:15 | Practice: implement | Write `orders(errors)` in your own file | A working, tested function |
+| Q3, 15:30 | Investigation: explore | Measure the orders of bisection, Newton and the secant method | A table of orders |
+| Q4, 15:45 | Investigation: explore | Run Newton's method on a double root, and watch the order | The order at a double root, explained |
+| Q5, 16:00 | Practice: implement | Write a combined stopping test | A tested `converged` function |
+| Q6, 16:15 | Investigation: explore | Compare the residual and the error near a flat root | A table showing where the residual misleads |
+| Q7, 16:30 | Collaboration: review | Agree with a partner which stopping test to trust, and when | A shared stopping rule |
+| Q8, 16:45 | Production: commit | Commit the code, the tests and a short note | A commit with all three |

@@ -1,0 +1,51 @@
+---
+title: "Numerical Methods"
+subtitle: "EX7001, MSc Applied Computing: one block week"
+categories: [Overview]
+format: coursekit-html
+---
+
+Numerical methods are how computers solve the equations that science and
+engineering cannot solve by hand: finding roots, filling in between data
+points, solving large linear systems, and doing all of it fast enough to
+matter. This module teaches them in one block week of lectures, labs and case
+studies, and in an assessed case study of your own.
+
+*This course is invented.* It is the worked example that comes with
+coursekit, and every name in it is made up. Read it, then replace it with
+your own.
+
+## Where to start
+
+If you are new to the module, these four steps will get you ready:
+
+1. Read the [handbook](handbook/handbook.qmd): the module, its outcomes, how
+   the week runs and how you are assessed.
+2. Look at [the week](week1/index.qmd): its days, timetable and how you will learn.
+3. Read [how to read these materials](guide/guide.qmd): ten minutes.
+4. Before day 1, set up Python and Julia as the handbook describes.
+
+## The week
+
+The week has five days, each with its own theme:
+
+{{< include _week.qmd >}}
+
+Then the [assessment](assessment/brief.qmd): a fourth case study, carried out
+on your own.
+
+*Moving around.* The sidebar holds the whole course in teaching order, and
+the foot of every page links the previous and next session. Each day's page
+lists its sessions block by block. Every page that is not an overview has its
+*Downloads* in the margin: PDF and Word, and for a lecture its slides (web,
+PDF and PowerPoint).
+
+*Code you can run here.* In the day 1 notes and labs, and two later lectures
+(D3-L1 and D4-L2), code boxes with a *Run
+Code* button run Python in your browser, with nothing to install: change the
+code and run it again.
+
+*Every file in one place.* The [downloads page](downloads.qmd) lists every
+document in every format, and has the whole course as one pack, for reviewers
+and whoever takes the module over. The [module design](design/module-design.qmd)
+says how the module was planned.

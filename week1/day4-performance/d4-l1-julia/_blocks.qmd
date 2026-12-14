@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D4-L1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 09:00 | Acquisition: engage | See where yesterday's Python solver spends its time | A reason to change language |
+| Q2, 09:15 | Acquisition: explain | Meet Julia: arrays, loops, functions and types | The Jacobi update, in Julia |
+| Q3, 09:30 | Practice: apply | Predict which of three loops is fastest, then time them | A timing, and a lesson on column order |
+| Q4, 09:45 | Discussion: compare | What makes code fast in Julia but slow in Python? | Three rules for fast Julia |

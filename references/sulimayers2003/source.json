@@ -1,0 +1,64 @@
+{
+  "key": "sulimayers2003",
+  "kind": "book",
+  "title": "An Introduction to Numerical Analysis",
+  "authors": [
+    "Süli, Endre",
+    "Mayers, David F."
+  ],
+  "year": 2003,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "publisher": "Cambridge University Press",
+  "isbn": "9780511801181",
+  "doi": "10.1017/cbo9780511801181",
+  "url": "https://doi.org/10.1017/cbo9780511801181",
+  "terms": "https://www.cambridge.org/core/terms",
+  "access": "paywalled",
+  "free_url": null,
+  "verified": {
+    "date": "2026-12-14",
+    "against": "crossref",
+    "record": "10.1017/cbo9780511801181"
+  },
+  "files": [
+    {
+      "name": "sulimayers2003_intro-numerical-analysis.pdf",
+      "role": "main",
+      "md5": "ec09f91bee5556ecbc4211a08fde3c1d",
+      "bytes": 9561313,
+      "pages": 440,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader (reading-list zip), identified from its title and copyright pages"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from crossref (10.1017/cbo9780511801181); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "Cambridge University Press book; e-book through Cambridge Core"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "sulimayers2003_intro-numerical-analysis.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claims checked",
+      "by": "agent, against the filed copy",
+      "note": "see notes.md"
+    }
+  ]
+}

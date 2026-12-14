@@ -1,0 +1,81 @@
+% Every style, Beamer: the details Beamer's defaults do differently from the
+% other slide formats, and the default colours, which are the plain style's. A
+% style with other colours redefines them in its own beamer.tex (listed after
+% this file).
+%
+% The colours: text, titles, accents (bullets and other structure), links.
+% Beamer looks a colour up by name only when it uses it, so a style's
+% beamer.tex, read after this file, still changes it.
+\definecolor{ink}{HTML}{212529}
+\definecolor{heading}{HTML}{212529}
+\definecolor{accent}{HTML}{517699}
+\definecolor{link}{HTML}{0D6EFD}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{title}{fg=heading}
+\setbeamercolor{frametitle}{fg=heading}
+\AtBeginDocument{\hypersetup{colorlinks,linkcolor=link,urlcolor=link}}
+%
+% Plain slides: no navigation symbols
+\setbeamertemplate{navigation symbols}{}
+% Lists as in the other formats: bullets and numbers in the text colour (not
+% the accent); a text bullet, then Word's "o" and a small square;
+% nested numbers "1." (not "2.1"); nested items not smaller; items spaced
+% as paragraphs, as on the HTML slides and in PowerPoint
+\setbeamercolor{item}{fg=ink}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{$\circ$}
+\setbeamertemplate{itemize subsubitem}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\normalsize}
+\AtBeginDocument{\renewcommand{\tightlist}{}}
+% Bold titles, a regular-weight subtitle
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries}
+\setbeamercolor{subtitle}{fg=ink}     % in the text colour, as on the other slides
+% The title lower on its slide, and each slide's title near the top, as in
+% PowerPoint
+\addtobeamertemplate{title page}{\vspace*{1.6cm}}{}
+\setbeamertemplate{frametitle}{\vspace*{0.4cm}\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par\vspace{0.1cm}}
+% A section starts with a slide of its own, its title alone and large, with
+% the style's logo as on every slide (\secname:
+% the plain name; \insertsectionhead is a link, which would take the link colour)
+\AtBeginSection[]{\begin{frame}[c]{\usebeamerfont{title}\usebeamercolor[fg]{title}\Huge\secname\par}\end{frame}}
+% Beamer defines \solution, which clashes with Quarto's theorem styles
+\let\solution\relax \let\endsolution\relax
+%
+% Maths: upright letters in maths (units, "d", "lim") and bold letters in
+% the maths font, as the web page, Word and PowerPoint do (unicode-math would
+% take the text font); \boldsymbol bold italic, as in the other formats
+% (Latin Modern Math has no bold version for it to switch to)
+\unimathsetup{mathrm=sym,mathbf=sym}
+\setoperatorfont\mathrm
+\AtBeginDocument{\renewcommand{\boldsymbol}{\symbfit}}
+%
+% Captions: a little smaller than the text, the label in the text colour
+\setbeamerfont{caption}{size=\small}
+\setbeamercolor{caption name}{fg=ink}
+%
+% Code: long lines wrap at a space, as in Word, rather than running into the
+% margin or off the slide
+\usepackage{fvextra}
+% (only if the document has code: Pandoc defines Highlighting only then)
+\ifdefined\Highlighting
+  \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines}
+\fi
+%
+% Exercises numbered 1, 2, ... as in the other formats (Quarto numbers them
+% within sections in LaTeX), their titles numbered and in the text colour
+\AtBeginDocument{\ifcsname c@exercise\endcsname\counterwithout{exercise}{section}\fi}
+\setbeamertemplate{theorems}[numbered]
+\setbeamercolor{block title}{fg=ink}
+\setbeamerfont{block title}{series=\bfseries}
+%
+% The reference list in the text colour (Beamer colours its entries as structure)
+\setbeamercolor{bibliography item}{fg=ink}
+\setbeamercolor{bibliography entry author}{fg=ink}
+\setbeamercolor{bibliography entry title}{fg=ink}
+\setbeamercolor{bibliography entry location}{fg=ink}
+\setbeamercolor{bibliography entry note}{fg=ink}

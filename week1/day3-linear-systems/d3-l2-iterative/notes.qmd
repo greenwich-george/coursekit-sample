@@ -1,0 +1,72 @@
+---
+title: "Iterative methods"
+subtitle: "Day 3, lecture 2: outline"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d3-l2-iterative-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d3-l2-iterative-notes.docx
+    icon: file-earmark-word
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d3-l2-iterative-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d3-l2-iterative-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d3-l2-iterative-notes
+  coursekit-docx:
+    output-file: ex7001-d3-l2-iterative-notes
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its notes and slides are not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# See why large sparse systems are solved iteratively
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 13:15** · See why large sparse systems are solved iteratively
+:::
+
+*To write:* what students do, and what they will have: a reason not to factorise.
+
+# Derive Jacobi iteration by splitting the matrix
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 13:30** · Derive Jacobi iteration by splitting the matrix
+:::
+
+*To write:* what students do, and what they will have: the Jacobi update.
+
+# Take two Jacobi steps by hand
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 13:45** · Take two Jacobi steps by hand
+:::
+
+*To write:* what students do, and what they will have: two iterates, and their residuals.
+
+# When does Jacobi converge, and how would you know?
+
+::: {.block custom-style="Block marker"}
+**Q4 · Discussion: compare · 14:00** · When does Jacobi converge, and how would you know?
+:::
+
+*To write:* what students do, and what they will have: a condition and a stopping test.

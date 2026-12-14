@@ -1,0 +1,6 @@
+<!-- The key to the session codes: written once, and included in the
+     handbook and the module design. -->
+
+*Session codes.* D1-L1 is day 1's first lecture: L a lecture, B a lab, CS a
+case study, IN the introduction. In a session's plan, Q1 is its first block of
+15 minutes, Q2 its second, and so on.

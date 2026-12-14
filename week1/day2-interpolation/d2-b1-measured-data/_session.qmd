@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 10:15 to 12:15. Interpolate a data set, estimate the error, and see the Runge phenomenon. *An outline in this sample.*
+
+By the end, you can implement and test polynomial interpolation, and compare equally spaced and Chebyshev points.
+
+You will leave with error plots for both kinds of point, and a paragraph, committed.

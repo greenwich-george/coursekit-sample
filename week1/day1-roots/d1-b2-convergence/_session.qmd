@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 15:00 to 17:00. Measure the orders of three methods, a double root, and stopping tests in Python.
+
+By the end, you can measure orders of convergence, and test stopping rules on hard cases.
+
+You will leave with a table of orders and a stopping rule, with code and tests, committed.

@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 10:15 to 12:15. Port day 3's Jacobi solver to Julia, test it and time it. *An outline in this sample.*
+
+By the end, you can port and test a solver in Julia, and measure its speed-up over Python.
+
+You will leave with a tested Julia solver and a timing table, committed.

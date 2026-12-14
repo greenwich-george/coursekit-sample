@@ -1,0 +1,32 @@
+---
+title: "Reading list"
+subtitle: "Every source the course cites, and how to reach it"
+categories: [Document]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-reading-list.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-reading-list.docx
+    icon: file-earmark-word
+nocite: "@*"
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-reading-list
+  coursekit-docx:
+    output-file: ex7001-reading-list
+---
+
+Every source cited in the course is listed here. Each was checked against
+its publisher's record before it was cited, and each claim made from it was
+checked against a copy. Each has a link to find and download it: *open*
+sources can be read free, and *paywalled* ones through the library.
+
+{{< include references/_reading-list.qmd >}}
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

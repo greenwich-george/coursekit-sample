@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D1-IN's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 09:00 | Acquisition: engage | Meet the module: what you will be able to do, and how the week runs | The week's plan, and the module's three outcomes |
+| Q2, 09:15 | Discussion: ask | Hear how you will learn and be assessed, check your set-up, and ask your questions | Your questions answered, and a set-up to finish before lab 1 |

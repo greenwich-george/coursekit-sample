@@ -1,0 +1,35 @@
+---
+title: "Iterative methods"
+subtitle: "Day 3, lecture 2"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d3-l2-iterative-slides
+  coursekit-pptx:
+    output-file: ex7001-d3-l2-iterative-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** see why large sparse systems are solved iteratively
+- **Q2 · Acquisition:** derive Jacobi iteration by splitting the matrix
+- **Q3 · Practice:** take two Jacobi steps by hand
+- **Q4 · Discussion:** when does Jacobi converge, and how would you know?
+
+Each block is 15 minutes; the notes give each in full.
+
+## See why large sparse systems are solved iteratively
+
+- *To write:* a reason not to factorise
+
+## Derive Jacobi iteration by splitting the matrix
+
+- *To write:* the Jacobi update
+
+## Take two Jacobi steps by hand
+
+- *To write:* two iterates, and their residuals
+
+## When does Jacobi converge, and how would you know?
+
+- *To write:* a condition and a stopping test

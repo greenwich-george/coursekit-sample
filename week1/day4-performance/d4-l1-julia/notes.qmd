@@ -1,0 +1,72 @@
+---
+title: "Julia for numerical computing"
+subtitle: "Day 4, lecture 1: outline"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d4-l1-julia-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d4-l1-julia-notes.docx
+    icon: file-earmark-word
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d4-l1-julia-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d4-l1-julia-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d4-l1-julia-notes
+  coursekit-docx:
+    output-file: ex7001-d4-l1-julia-notes
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its notes and slides are not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# See where yesterday's Python solver spends its time
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 09:00** · See where yesterday's Python solver spends its time
+:::
+
+*To write:* what students do, and what they will have: a reason to change language.
+
+# Meet Julia: arrays, loops, functions and types
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 09:15** · Meet Julia: arrays, loops, functions and types
+:::
+
+*To write:* what students do, and what they will have: the Jacobi update, in Julia.
+
+# Predict which of three loops is fastest, then time them
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 09:30** · Predict which of three loops is fastest, then time them
+:::
+
+*To write:* what students do, and what they will have: a timing, and a lesson on column order.
+
+# What makes code fast in Julia but slow in Python?
+
+::: {.block custom-style="Block marker"}
+**Q4 · Discussion: compare · 09:45** · What makes code fast in Julia but slow in Python?
+:::
+
+*To write:* what students do, and what they will have: three rules for fast Julia.

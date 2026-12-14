@@ -1,0 +1,69 @@
+---
+title: "Threads and MPI"
+subtitle: "Day 4, lecture 2"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d4-l2-threads-mpi-slides
+  coursekit-pptx:
+    output-file: ex7001-d4-l2-threads-mpi-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** threads and MPI, and when to use which
+- **Q2 · Acquisition:** splitting the grid, with halo columns
+- **Q3 · Practice:** the speed-up Amdahl's law allows
+- **Q4 · Discussion:** what will stop your solver scaling?
+
+Each block is 15 minutes; the notes give each in full.
+
+# Two ways to share the work
+
+## Threads or MPI?
+
+- Threads share one computer's memory
+  - share the loop: `Threads.@threads`
+  - simple, but one computer only
+- MPI processes each hold their own part
+  - share data by sending messages
+  - scale to a whole cluster
+
+# Splitting the grid
+
+## Each process, its columns and a halo
+
+:::: {.columns}
+::: {.column width="40%"}
+- Each process holds some columns
+- Its edges need its neighbours' columns
+- So it keeps copies, its **halo**, refreshed every sweep
+:::
+::: {.column width="60%"}
+![](figures/halo-slides){fig-alt="A grid in three coloured bands, one per process, with dashed boxes marking the middle band's halo columns."}
+:::
+::::
+
+# Amdahl's law
+
+## The serial part sets the limit
+
+$$
+S(N) = \frac{1}{(1 - f) + f/N}
+\qquad\to\qquad \frac{1}{1 - f}
+$$
+
+- $f = 0.95$: eight workers give about 5.9
+- no number of workers gives more than 20
+
+*Your turn:* a program is 90% parallel. What do four workers give?
+
+# What stops scaling
+
+## Beyond Amdahl
+
+- Memory bandwidth: the case study's 1.6 on eight threads
+- Communication: two columns per process, every sweep
+- Load imbalance: the slowest worker sets the pace
+
+*Discuss:* on your machine, which will bite first?

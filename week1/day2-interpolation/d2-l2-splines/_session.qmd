@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 13:15 to 14:15. Piecewise polynomials, cubic splines and their smoothness conditions. *An outline in this sample.*
+
+By the end, you can set up a cubic spline, and choose its end conditions.
+
+You will leave with the equations of a small spline.

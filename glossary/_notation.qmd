@@ -1,0 +1,12 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Symbol | Meaning | Unit | Introduced in |
+|---|---|---|---|
+| $x^*$ | a root of f | – | D1-L1, lecture 1 on day 1 |
+| $x_n$ | the n-th iterate of a method | – | D1-L1, lecture 1 on day 1 |
+| $e_n$ | the error of the n-th iterate, $|x_n - x^*|$ | – | D1-L1, lecture 1 on day 1 |
+| $\varepsilon$ | a tolerance | – | D1-L1, lecture 1 on day 1 |
+| $p$ | the order of convergence | – | D1-L1, lecture 1 on day 1 |
+| $\kappa(A)$ | the condition number of a matrix $A$ | – | D3-L1, lecture 1 on day 3 |
+| $N$ | the number of workers (threads or processes) | – | D4-L2, lecture 2 on day 4 |
+| $S(N)$ | the speed-up on $N$ workers | – | D4-L2, lecture 2 on day 4 |

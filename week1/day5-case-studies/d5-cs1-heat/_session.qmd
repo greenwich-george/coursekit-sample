@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 09:00 to 11:00. Measure how a parallel Jacobi solver scales, explain its limit, and plan a cluster run.
+
+By the end, you can measure and explain the scaling of a parallel solver, and plan a larger run.
+
+You will leave with a one-page account with speed-up plots, an explanation and a plan.

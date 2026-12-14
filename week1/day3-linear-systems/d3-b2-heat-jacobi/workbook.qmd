@@ -1,0 +1,71 @@
+---
+title: "Jacobi for the heat equation"
+subtitle: "Day 3, lab 2: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d3-b2-heat-jacobi-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d3-b2-heat-jacobi-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d3-b2-heat-jacobi-workbook
+  coursekit-docx:
+    output-file: ex7001-d3-b2-heat-jacobi-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Discretise steady heat flow in a plate on a grid
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 14:30** · Discretise steady heat flow in a plate on a grid
+:::
+
+*To write:* what students do, and what they will have: the five-point equations.
+
+# Write Jacobi for the grid in Python
+
+::: {.block custom-style="Block marker"}
+**Q2–Q3 · Practice: implement · 14:45–15:15** · Write Jacobi for the grid in Python
+:::
+
+*To write:* what students do, and what they will have: a working solver.
+
+# Test it on a plate whose temperature is known
+
+::: {.block custom-style="Block marker"}
+**Q4 · Practice: implement · 15:15** · Test it on a plate whose temperature is known
+:::
+
+*To write:* what students do, and what they will have: a passing test.
+
+# Measure the iterations and time as the grid grows
+
+::: {.block custom-style="Block marker"}
+**Q5–Q6 · Investigation: explore · 15:30–16:00** · Measure the iterations and time as the grid grows
+:::
+
+*To write:* what students do, and what they will have: a table, and the slowest step in your code.
+
+# Commit the solver: day 4 makes it fast
+
+::: {.block custom-style="Block marker"}
+**Q7–Q8 · Production: commit · 16:00–16:30** · Commit the solver: day 4 makes it fast
+:::
+
+*To write:* what students do, and what they will have: a commit with the solver and its test.

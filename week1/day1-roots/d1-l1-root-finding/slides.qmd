@@ -1,0 +1,125 @@
+---
+title: "Root finding: bisection and Newton's method"
+subtitle: "Day 1, lecture 1"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d1-l1-root-finding-slides
+  coursekit-pptx:
+    output-file: ex7001-d1-l1-root-finding-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** why solve f(x) = 0?
+- **Q2 · Acquisition:** bisection and its error bound
+- **Q3 · Practice:** how many steps for a tolerance?
+- **Q4 · Acquisition:** Newton's method, and when it fails
+
+Each block is 15 minutes; the notes give each in full.
+
+# Why solve f(x) = 0?
+
+## One equation, one unknown
+
+- A square root: $\sqrt{2}$ solves $x^2 - 2 = 0$
+- An interest rate: $P = A\bigl(1 - (1+r)^{-m}\bigr)/r$ has no formula for $r$
+- An orbit: Kepler's equation, $M = E - \epsilon \sin E$
+- A balance point: where $g(x) = h(x)$
+
+Each becomes: given $f$, find a **root** $x^*$ with $f(x^*) = 0$.
+
+## Your turn
+
+**Exercise: your own field.** Think of two problems in your own field that
+come down to finding a root. For each, what is $f$, and what is $x$?
+
+# Bisection
+
+## Halving a bracket
+
+If $f$ is continuous and $f(a)$, $f(b)$ have opposite signs, $[a, b]$ holds a
+root: it is a **bracket**.
+
+1. Evaluate $f$ at the midpoint
+2. Keep the half where the sign changes
+3. Repeat
+
+## The error bound
+
+$$
+|x_n - x^*| \le \frac{b - a}{2^{n+1}}
+$$
+
+- A guarantee, known before we start
+- Needs only the sign of $f$
+- But a sign change needs continuity: $1/x$ on $[-1, 1]$ has none
+
+# How many steps?
+
+## Steps for a tolerance
+
+$$
+n \ge \log_2 \frac{b - a}{\varepsilon} - 1
+$$
+
+On $[1, 2]$ with $\varepsilon = 10^{-6}$: $n = 19$.
+
+Each decimal digit costs $\log_2 10 \approx 3.3$ steps: slow, but
+predictable.
+
+## Your turn
+
+**Exercise: steps for a tolerance.** How many bisection steps on $[0, 1]$
+guarantee the root of $\cos x = x$ to within $10^{-8}$? How many does each
+extra digit cost?
+
+# Newton's method
+
+## Follow the tangent
+
+:::: {.columns}
+::: {.column width="50%"}
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
+
+Each step solves the tangent line at $x_n$.
+:::
+::: {.column width="50%"}
+![](figures/newton-tangents-slides){fig-alt="Three tangent lines of Newton's method on x squared minus 2, each landing closer to the root."}
+:::
+::::
+
+## How fast?
+
+Near a simple root, each error is about a constant times the square of the
+one before:
+
+$$
+e_{n+1} \approx \left|\frac{f''(x^*)}{2 f'(x^*)}\right| e_n^2
+$$
+
+The correct digits double at each step: four steps from $x_0 = 1$ give
+$\sqrt{2}$ to $10^{-12}$. Bisection needs 39.
+
+## When it fails
+
+- A flat tangent: $f'(x_n) = 0$
+- Cycling: $x^3 - 2x + 2$ from $x_0 = 0$ gives $0, 1, 0, 1, \dots$
+- Divergence: $\arctan x$ from $x_0 = 1.5$
+
+*Discuss:* which of these would bisection avoid, and what would it need
+from you instead?
+
+## The two methods
+
+| | Bisection | Newton's method |
+|---|---|---|
+| needs | a bracket | the derivative, and a close start |
+| order | 1 | 2 |
+| error | bounded in advance | estimated from the step |
+
+## In the lab
+
+- Write and test both, in Python: lab 1, next.

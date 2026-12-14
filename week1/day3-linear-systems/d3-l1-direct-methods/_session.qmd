@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 09:00 to 10:00. Gaussian elimination as an LU factorisation, its cost, and the condition number.
+
+By the end, you can factorise a matrix by elimination, count its cost, and explain how conditioning limits accuracy.
+
+You will leave with an LU factorisation by hand; the cost; the condition number in your own words.

@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D3-B1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 10:15 | Practice: set up | Solve systems with NumPy, and check the residual | A solver and a residual check |
+| Q2–Q3, 10:30–11:00 | Investigation: explore | Time the solver as the system grows | A plot of time against size, with its slope |
+| Q4–Q5, 11:00–11:30 | Investigation: explore | Solve with Hilbert matrices of growing size | A table of condition numbers and errors |
+| Q6, 11:30 | Collaboration: review | Explain to a partner why the error grew | A shared explanation |
+| Q7–Q8, 11:45–12:15 | Production: commit | Commit the code, the plots and a short note | A commit with all three |

@@ -1,0 +1,79 @@
+{
+  "key": "trefethen2019",
+  "kind": "book",
+  "title": "Approximation Theory and Approximation Practice, Extended Edition",
+  "authors": [
+    "Trefethen, Lloyd N."
+  ],
+  "year": 2019,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "isbn": "9781611975932",
+  "doi": "10.1137/1.9781611975949",
+  "url": "https://doi.org/10.1137/1.9781611975949",
+  "terms": null,
+  "access": "paywalled",
+  "free_url": null,
+  "verified": {
+    "date": "2026-12-14",
+    "against": "crossref",
+    "record": "10.1137/1.9781611975949"
+  },
+  "files": [
+    {
+      "name": "trefethen2019_atap-extended-edition.pdf",
+      "role": "main",
+      "md5": "026aed099bbb6b11ca09be4ad1ab621d",
+      "bytes": 7057855,
+      "pages": 359,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader (reading-list zip), identified from its title and copyright pages"
+    },
+    {
+      "name": "trefethen2019_atap-first-edition-author-version.pdf",
+      "role": "other-edition",
+      "md5": "18f6c0cf3a0b038383fae2402c1fa344",
+      "bytes": 3238601,
+      "pages": 375,
+      "download_url": null,
+      "retrieved": "2026-12-14",
+      "method": "provided by the course leader (reading-list zip), identified from its title and copyright pages; the first edition's text (author's version dated 2018-01-30), not the cited Extended Edition"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from crossref (10.1137/1.9781611975949); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "SIAM book"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "trefethen2019_atap-extended-edition.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "trefethen2019_atap-first-edition-author-version.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claims checked",
+      "by": "agent, against the filed copy",
+      "note": "see notes.md"
+    }
+  ]
+}

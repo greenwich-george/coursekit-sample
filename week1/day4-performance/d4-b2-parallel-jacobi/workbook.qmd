@@ -1,0 +1,71 @@
+---
+title: "A parallel Jacobi solver"
+subtitle: "Day 4, lab 2: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d4-b2-parallel-jacobi-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d4-b2-parallel-jacobi-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d4-b2-parallel-jacobi-workbook
+  coursekit-docx:
+    output-file: ex7001-d4-b2-parallel-jacobi-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Thread the Jacobi update with `Threads.@threads`
+
+::: {.block custom-style="Block marker"}
+**Q1–Q2 · Practice: set up · 14:30–15:00** · Thread the Jacobi update with `Threads.@threads`
+:::
+
+*To write:* what students do, and what they will have: a threaded solver.
+
+# Time it on 1, 2, 4 and 8 threads
+
+::: {.block custom-style="Block marker"}
+**Q3–Q4 · Investigation: explore · 15:00–15:30** · Time it on 1, 2, 4 and 8 threads
+:::
+
+*To write:* what students do, and what they will have: a speed-up table.
+
+# Run the MPI version with `mpiexecjl`, and check its answer
+
+::: {.block custom-style="Block marker"}
+**Q5–Q6 · Practice: implement · 15:30–16:00** · Run the MPI version with `mpiexecjl`, and check its answer
+:::
+
+*To write:* what students do, and what they will have: the same answer from 4 processes.
+
+# Compare speed-ups with a partner's machine
+
+::: {.block custom-style="Block marker"}
+**Q7 · Collaboration: review · 16:00** · Compare speed-ups with a partner's machine
+:::
+
+*To write:* what students do, and what they will have: an explanation of the difference.
+
+# Commit the timings for tomorrow's case study
+
+::: {.block custom-style="Block marker"}
+**Q8 · Production: commit · 16:15** · Commit the timings for tomorrow's case study
+:::
+
+*To write:* what students do, and what they will have: a commit with the tables.

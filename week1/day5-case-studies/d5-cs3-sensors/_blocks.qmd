@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D5-CS3's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 14:15 | Acquisition: brief | Read the brief, and look at the data | A plot of the readings |
+| Q2–Q3, 14:30–15:00 | Practice: implement | Interpolate with a polynomial and with a spline | Two profiles |
+| Q4–Q5, 15:00–15:30 | Investigation: explore | Leave out each sensor in turn, and predict it | An error estimate for each method |
+| Q6, 15:30 | Collaboration: agree | Decide which profile to report | A shared recommendation |
+| Q7–Q8, 15:45–16:15 | Production: write up | Write up the profile and its uncertainty | A one-page account |

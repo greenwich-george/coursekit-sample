@@ -1,0 +1,63 @@
+---
+# The course introduction: its notes are the handbook, and its main slides
+# include the handbook's own passages, so the two cannot drift.
+title: "The module and the week"
+subtitle: "Day 1, introduction"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d1-in-introduction-slides
+  coursekit-pptx:
+    output-file: ex7001-d1-in-introduction-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** the module and the week
+- **Q2 · Discussion:** how you learn, are assessed and set up; your questions
+
+Each block is 15 minutes; the handbook gives each in full.
+
+# The module and the week
+
+## What you will be able to do
+
+{{< include ../../../handbook/_module-outcomes.qmd >}}
+
+## The week
+
+- Day 1, roots: solve f(x) = 0
+- Day 2, interpolation: fill in between data points
+- Day 3, linear systems: solve Ax = b, directly and iteratively
+- Day 4, performance: Julia, threads and MPI
+- Day 5, case studies: the week's methods on larger problems
+
+Days 1 to 4 each have two lectures and two labs; day 5 has three case studies.
+
+# How it works
+
+## Six types of learning
+
+{{< include ../../../handbook/_learning-types.qmd >}}
+
+## Your materials
+
+- Lectures have notes and slides, labs have workbooks, case studies have briefs
+- Every document can be downloaded as a PDF or a Word file, and every lecture's slides too
+- The guide explains how to read them, in ten minutes
+
+## Assessment
+
+- One piece of coursework: a case study of your own, like day 5's
+- You choose a problem, apply the module's methods, check how far the
+  results can be trusted, and report on it
+- The assessment brief gives the task, the deadline and the marking
+
+## Before lab 1
+
+{{< include ../../../handbook/_setup.qmd >}}
+
+## Your turn
+
+**Exercise: your questions.** With a neighbour, agree on one question about
+the module, the week or the assessment, and ask it.

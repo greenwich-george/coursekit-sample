@@ -1,0 +1,6 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- The module's outcomes, included in the handbook and the course introduction's slides. -->
+
+- **MLO1:** explain how standard numerical methods work, and when they fail;
+- **MLO2:** implement and test numerical methods, and measure their accuracy;
+- **MLO3:** run a numerical solver in parallel, with threads or MPI, and measure its speed-up.

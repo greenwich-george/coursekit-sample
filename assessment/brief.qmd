@@ -1,0 +1,95 @@
+---
+title: "Assessment: a case study of your own"
+subtitle: "Numerical Methods (EX7001): coursework brief"
+categories: [Document]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-assessment-brief.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-assessment-brief.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-assessment-brief
+  coursekit-docx:
+    output-file: ex7001-assessment-brief
+---
+
+| | |
+|---|---|
+| Weight | 100% of the module |
+| Released | day 1 of the block week |
+| Hand in | {{< meta course.hand-in >}} |
+| Length | a report of at most 2500 words, plus your code |
+| Outcomes assessed | MLO1, MLO2, MLO3; and the programme's PLO2 (communication), through the report |
+
+# The task
+
+The module's assessment is a fourth case study, in the format of day 5's
+three, carried out on your own. You choose a problem that comes down to one
+of the module's methods: finding a root, interpolating data, or solving a
+linear system, at a size where performance matters. You then:
+
+1. state the problem and why it needs a numerical method;
+2. choose and justify a method, from the module or beyond it;
+3. implement and test it, in Python, Julia or both, with tests on cases
+   whose answer you know;
+4. establish how far to trust the results: convergence, error estimates
+   and their limits;
+5. measure its performance, and parallelise the costliest part with
+   threads or MPI, explaining the speed-up you get;
+6. report on all of this.
+
+Choose a problem from your own field if you can. If you cannot, extend one of
+day 5's case studies at a size where performance matters: a large non-square
+plate, the orbits of a whole constellation of satellites, or a dense grid of
+sensors with noisy readings. Agree your problem with the
+module team by the end of week 2 after the block: send one paragraph.
+
+# What to hand in
+
+A link to a git repository that holds:
+
+- your report, as a PDF, with the sections above;
+- your code and its tests, which must run with one command each, given
+  in the repository's README;
+- the scripts that made your figures and timings, with the data they
+  read.
+
+The report may be written in any tool. If you write it in Markdown with
+Quarto, as these materials are, you can start from any of this module's
+documents.
+
+# How it is marked
+
+The report and code are marked together, against @tbl-marking. Each criterion
+is marked in two steps: first the band whose description fits the work best,
+then a mark within that band, towards its top, middle or bottom, by how fully
+the work meets the description. The overall mark is the weighted sum of the
+criteria's marks.
+
+| Criterion (weight) | 70 and above | 60 to 69 | 50 to 59 | Below 50 |
+|---|---|---|---|---|
+| Problem and method (20%, MLO1) | A clear, well-motivated problem; the method's choice argued against alternatives | A clear problem; a sound method, briefly justified | The problem is stated; the method fits but is not justified | Unclear problem, or a method that does not fit it |
+| Implementation and tests (25%, MLO2) | Clean code; tests on known answers and edge cases, all passing | Working code; tests on known answers | Working code; few or weak tests | Code that does not run, or no tests |
+| Accuracy and trust (25%, MLO1, MLO2) | Convergence measured and explained; error estimates with their limits | Convergence measured; errors estimated | Some evidence of accuracy | No evidence that the results can be trusted |
+| Performance (20%, MLO3) | Speed-up measured with care, and explained with an estimate of the limit | Speed-up measured and partly explained | A parallel version that runs, timed | No parallel version, or no timings |
+| Report (10%, PLO2) | Concise, well structured; figures that make the case | Clear, with useful figures | Readable, with some gaps | Hard to follow |
+
+: The marking criteria, by band. {#tbl-marking}
+
+# Help, and the rules
+
+You are not on your own with this assessment, but the work must be yours.
+
+- Ask: the module team answers questions on the course's forum, so that
+  everyone sees the answers.
+- Your own work: the report and code must be yours. Cite every source,
+  including code you adapt.
+- AI tools may be used to explain, to suggest and to check, but say in
+  your report where and how you used them; you are responsible for every
+  line you hand in.
+- Late work and extensions follow the programme's regulations.

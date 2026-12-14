@@ -1,0 +1,122 @@
+# Numerical Methods, an invented sample course made with coursekit.
+#   quarto render     every document, into _site/
+#   quarto preview    the website, rebuilt as you edit
+# The look comes from the kit (_extensions/coursekit/) and the brand
+# (_brand.yml). The build needs Quarto, and LaTeX for the PDF and Beamer.
+project:
+  type: website
+  output-dir: _site
+  # Every .qmd file is rendered; a file or folder whose name starts with _ or .
+  # is left out (drafts, and the parts included in other documents), and so is
+  # references/, whose notes are records, not pages.
+  render:
+    - "**/*.qmd"
+    - "!references/"
+
+website:
+  title: "Numerical Methods"
+  page-navigation: true       # previous and next, in the sidebar's order
+  bread-crumbs: true          # Week 1 > Day 1 > Lecture 1
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: handbook/handbook.qmd
+        text: Handbook
+      - href: week1/index.qmd
+        text: Week 1
+      - href: assessment/brief.qmd
+        text: Assessment
+    right:
+      - href: downloads.qmd
+        text: Downloads
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - href: index.qmd
+        text: Home
+      - href: handbook/handbook.qmd
+        text: Handbook
+      - href: guide/guide.qmd
+        text: How to read these materials
+      - href: reading.qmd
+        text: Reading list
+      - href: glossary/glossary.qmd
+        text: Glossary and notation
+      # >>> sessions: written by scripts/plan.py from course.yml
+      - section: "Week 1"
+        href: week1/index.qmd
+        contents:
+          - section: "Day 1: Roots"
+            href: week1/day1-roots/index.qmd
+            contents:
+              - href: week1/day1-roots/d1-l1-root-finding/notes.qmd
+                text: "Lecture 1: Root finding: bisection and Newton's method"
+              - href: week1/day1-roots/d1-b1-root-finder/workbook.qmd
+                text: "Lab 1: Implement and test a root finder"
+              - href: week1/day1-roots/d1-l2-convergence/notes.qmd
+                text: "Lecture 2: Convergence and stopping"
+              - href: week1/day1-roots/d1-b2-convergence/workbook.qmd
+                text: "Lab 2: Measure convergence"
+          - section: "Day 2: Interpolation"
+            href: week1/day2-interpolation/index.qmd
+            contents:
+              - href: week1/day2-interpolation/d2-l1-polynomials/notes.qmd
+                text: "Lecture 1: Polynomial interpolation"
+              - href: week1/day2-interpolation/d2-b1-measured-data/workbook.qmd
+                text: "Lab 1: Interpolate measured data"
+              - href: week1/day2-interpolation/d2-l2-splines/notes.qmd
+                text: "Lecture 2: Splines"
+              - href: week1/day2-interpolation/d2-b2-sensor-splines/workbook.qmd
+                text: "Lab 2: Fit splines to sensor data"
+          - section: "Day 3: Linear systems"
+            href: week1/day3-linear-systems/index.qmd
+            contents:
+              - href: week1/day3-linear-systems/d3-l1-direct-methods/notes.qmd
+                text: "Lecture 1: Direct methods and conditioning"
+              - href: week1/day3-linear-systems/d3-b1-solve-check/workbook.qmd
+                text: "Lab 1: Solve and check linear systems"
+              - href: week1/day3-linear-systems/d3-l2-iterative/notes.qmd
+                text: "Lecture 2: Iterative methods"
+              - href: week1/day3-linear-systems/d3-b2-heat-jacobi/workbook.qmd
+                text: "Lab 2: Jacobi for the heat equation"
+          - section: "Day 4: Performance"
+            href: week1/day4-performance/index.qmd
+            contents:
+              - href: week1/day4-performance/d4-l1-julia/notes.qmd
+                text: "Lecture 1: Julia for numerical computing"
+              - href: week1/day4-performance/d4-b1-port-julia/workbook.qmd
+                text: "Lab 1: Port the solver to Julia"
+              - href: week1/day4-performance/d4-l2-threads-mpi/notes.qmd
+                text: "Lecture 2: Threads and MPI"
+              - href: week1/day4-performance/d4-b2-parallel-jacobi/workbook.qmd
+                text: "Lab 2: A parallel Jacobi solver"
+          - section: "Day 5: Case studies"
+            href: week1/day5-case-studies/index.qmd
+            contents:
+              - href: week1/day5-case-studies/d5-cs1-heat/brief.qmd
+                text: "Case study 1: Heat in a plate, in parallel"
+              - href: week1/day5-case-studies/d5-cs2-satellite/brief.qmd
+                text: "Case study 2: Locating a satellite"
+              - href: week1/day5-case-studies/d5-cs3-sensors/brief.qmd
+                text: "Case study 3: A temperature profile from sensors"
+      # <<< sessions
+      - href: assessment/brief.qmd
+        text: "Assessment: a case study of your own"
+      - href: downloads.qmd
+        text: Downloads
+      - href: design/module-design.qmd
+        text: "Module design: how it was planned"
+
+language:
+  other-links-title: "Downloads"   # the margin box of a page's PDF, Word and slides
+
+metadata-files: [course.yml]     # the course's plan: pages quote it as {{< meta course.... >}}
+
+bibliography: references.bib    # the reading list, cited as @key
+
+format:
+  coursekit-html:
+    format-links: false         # each page lists its downloads in its own
+                                # front matter (other-links), under "Downloads"

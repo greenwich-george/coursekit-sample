@@ -1,0 +1,130 @@
+# Check the course's code, build every document, publish the website to
+# GitHub Pages, and attach the downloads to each release.
+#   push to main:        check, build, publish the website
+#   pull request:        check, and build the website alone, kept as a preview
+#   publish a release:   the same, and attach a zip of the PDF, Word and
+#                        PowerPoint files to the release
+# The build needs only Quarto (and TinyTeX, which it installs for the PDFs);
+# Python and Julia are used by the checks, never by the build.
+# Every run keeps the built website as a download ("website"). It is
+# published to GitHub Pages only when the repository variable PAGES is
+# "true" (Settings > Secrets and variables > Actions > Variables), so the
+# same workflow runs in a private test repository without Pages.
+name: Check, build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:       # a quick run: the checks, and the website alone as a preview
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read      # each job asks for more only if it needs it
+
+concurrency:         # a newer push to a pull request replaces its older run
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python tests, and the learning design's checks
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q week1
+          python scripts/plan.py check
+          python scripts/check_blocks.py
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python scripts/references.py check            # offline: quick
+          else
+            python scripts/references.py check --online   # also asks the registries
+          fi
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"         # the version the case study was last checked with
+      - name: Julia tests, and MPI on 1 and 2 processes
+        working-directory: week1/day5-case-studies/d5-cs1-heat/materials
+        run: |
+          julia --project=. -e 'using Pkg; Pkg.instantiate()'
+          julia --project=. -t 2 test_heat.jl
+          for np in 1 2; do
+            julia --project=. -e "using MPI; run(\`\$(mpiexec()) -n $np \$(Base.julia_cmd()) --project=. heat_mpi.jl 200 500\`)" \
+              | grep -o 'checksum .*' > checksum-$np.txt
+          done
+          cat checksum-*.txt
+          diff checksum-1.txt checksum-2.txt   # the same answer, however it is split
+      - name: Shown outputs still match the code
+        run: python scripts/check_outputs.py
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to attach the pack to a release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9         # the version the course was last checked with
+          tinytex: true
+      - name: Build every document (on a pull request, the website alone)
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            quarto render --to coursekit-html
+          else
+            quarto render
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The course's code, and the review and handover pack
+        if: github.event_name != 'pull_request'
+        run: |
+          pip install -r requirements.txt
+          python scripts/make_pack.py
+      - name: Every page has its type's downloads, and no PDF or Office file links a source
+        if: github.event_name != 'pull_request'
+        run: python scripts/check_pages.py
+      - name: Keep the built website as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: _site
+          retention-days: 14
+      - if: vars.PAGES == 'true' && github.event_name != 'release' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Attach the downloads to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            _site/downloads/ex7001-review-and-handover-pack.zip --clobber
+
+  deploy:
+    needs: build
+    # not on a release or a pull request: GitHub's Pages environment accepts
+    # deployments from main only
+    if: vars.PAGES == 'true' && github.event_name != 'release' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:        # one deployment at a time, never cancelled half-way
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

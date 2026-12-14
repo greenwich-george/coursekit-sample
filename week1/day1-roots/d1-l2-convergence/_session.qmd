@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 13:45 to 14:45. Measuring the order of convergence, and stopping tests and how each can be fooled.
+
+By the end, you can estimate a method's order of convergence, and choose a stopping test that cannot be fooled.
+
+You will leave with order estimates from a table; a stopping rule, with reasons.

@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Outcome | Developed in | Assessed by (marking criteria) |
+|------------------|----------------------------|--------------------|
+| **MLO1:** explain how standard numerical methods work, and when they fail | D1-L1, D1-B1, D1-L2, D1-B2, D2-L1, D2-B1, D2-L2, D2-B2, D3-L1, D3-B1, D3-L2, D3-B2, D5-CS1, D5-CS2, D5-CS3 (15 sessions) | Problem and method; accuracy and trust |
+| **MLO2:** implement and test numerical methods, and measure their accuracy | D1-B1, D1-B2, D2-B1, D2-B2, D3-B1, D3-B2, D4-B1 (7 sessions) | Implementation and tests; accuracy and trust |
+| **MLO3:** run a numerical solver in parallel, with threads or MPI, and measure its speed-up | D4-L1, D4-B1, D4-L2, D4-B2, D5-CS1 (5 sessions) | Performance |

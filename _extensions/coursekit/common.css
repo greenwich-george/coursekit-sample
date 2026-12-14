@@ -1,0 +1,129 @@
+/* Every style, website: the details Quarto's website does differently from
+   the other formats. A style's own brand.yml sets its colours and logo. */
+
+/* the font: Calibri where the reader has it (Windows, Office), as in Word
+   and PowerPoint; otherwise Carlito (a free font that matches it), then any
+   sans-serif. Nothing is downloaded. */
+body, h1, h2, h3, h4, h5, h6,
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+}
+
+/* the title block centred, as in the PDF, Word and the slides */
+#title-block-header {
+  text-align: center;
+}
+#title-block-header h1.title {
+  font-size: 2em;                 /* Word's proportions: 22 pt title, */
+}
+#title-block-header p.subtitle {
+  font-size: 1.2em;               /* 13 pt subtitle, on 11 pt text */
+  font-weight: normal;            /* not light */
+}
+
+/* heading numbers in the heading's colour (Quarto greys them), and with a
+   stop after first-level numbers, as Word writes them: "1. Heading" */
+.header-section-number {
+  color: inherit;
+}
+h1 > .header-section-number::after {
+  content: ".";
+}
+
+/* no rule under second-level headings */
+h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* HTML slides: text the size of Beamer's. Reveal.js's body text is about 10%
+   smaller (40px, on a slide drawn at 90% for its margin), and so are section
+   slides' titles, which follow it. Slide titles and the title already match
+   Beamer's, so they keep their size in pixels (40px x 1.6 and x 2.5). */
+:root {
+  --r-main-font-size: 45px;
+  --r-heading2-size: calc(64em / 45);
+  --r-heading1-size: calc(100em / 45);
+}
+
+/* lists on HTML slides: one below another, as in Beamer and PowerPoint
+   (reveal.js sets them side by side); nested bullets as Word's and the web
+   page's, by depth: o, then a small square */
+.reveal ul, .reveal ol {
+  display: block;
+}
+.reveal :is(ul, ol) ul {
+  list-style-type: circle;
+}
+.reveal :is(ul, ol) :is(ul, ol) ul {
+  list-style-type: square;
+}
+
+/* captions of figures (and tables): centred, upright, a little smaller than
+   the text and in its colour, as in the PDF, Word and the slides */
+figcaption.quarto-float-caption,
+.reveal figcaption.quarto-float-caption {
+  text-align: center;
+  font-size: 0.9em;
+  font-style: normal;
+  color: inherit;
+}
+
+/* tables, as the PDF and Beamer draw them (booktabs): a rule above, one under
+   the header row and one below; no lines between rows; a regular-weight
+   header; a table with no set column widths only as wide as it needs, and
+   centred */
+table.table, .reveal table {
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+table.table > :not(caption) > * > *,
+.reveal table th, .reveal table td {
+  border-bottom-width: 0;
+  padding: 0.2em 0.6em;
+}
+table.table > thead > tr > th,
+.reveal table thead th {
+  border-bottom: 1px solid currentColor;
+  font-weight: normal;
+}
+table.table:not(:has(colgroup)) {
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* code on HTML slides: about the text's size, on the light grey of the notes
+   and Beamer, without a border, as in Beamer and PowerPoint */
+.reveal pre.sourceCode {
+  font-size: 0.85em;                /* reveal.js sets 0.55em */
+  background-color: #f1f3f5;
+}
+.reveal pre.sourceCode code {
+  background-color: transparent;
+}
+.reveal div.sourceCode {
+  border: none;
+}
+
+/* the reference list on HTML slides at the text's size, as in Beamer and
+   PowerPoint (Quarto marks its slide "smaller", which shrinks it to 0.7em) */
+.reveal .slides section.smaller:has(#refs) {
+  font-size: 1em;
+}
+.reveal .slides section.smaller:has(#refs) h2 {
+  font-size: var(--r-heading2-size);
+}
+
+/* A block marker: the start of one of a session's 15-minute blocks, with its
+   learning type and what students do (Word: the "Block marker" style) */
+.block {
+  font-size: 0.85em;
+  color: #555;
+  border-left: 3px solid var(--bs-primary, #517699);
+  padding: 0.1em 0 0.1em 0.6em;
+  margin: 0.2em 0 1em;
+}
+.block p {
+  margin: 0;
+}

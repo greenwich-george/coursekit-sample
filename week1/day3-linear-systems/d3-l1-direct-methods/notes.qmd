@@ -1,0 +1,339 @@
+---
+title: "Direct methods and conditioning"
+subtitle: "Day 3, lecture 1: notes"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d3-l1-direct-methods-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d3-l1-direct-methods-notes.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../../../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d3-l1-direct-methods-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d3-l1-direct-methods-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html:
+    ojs-engine: true            # Python run in the browser (quarto-live)
+    filters: [live]
+  coursekit-pdf:
+    output-file: ex7001-d3-l1-direct-methods-notes
+  coursekit-docx:
+    output-file: ex7001-d3-l1-direct-methods-notes
+---
+
+These notes follow the lecture, block by block, with more detail and
+exercises. Solutions are at the end.
+
+{{< include _blocks.qmd >}}
+
+# Where linear systems come from
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 09:00** · Meet linear systems from circuits, structures and discretised equations
+:::
+
+Most of scientific computing ends in a system of linear equations, often a
+very large one:
+
+- Circuits. Kirchhoff's laws give one equation per node:
+  - the unknowns are the voltages at the nodes;
+  - each equation balances the currents in and out.
+- Structures. A frame in equilibrium gives one equation per joint and
+  direction; the unknowns are the forces in the members.
+- Discretised equations. Day 3's second lab, and day 4, solve the heat
+  equation on a grid: one equation for each grid point, coupling it to its
+  four neighbours.
+  - A grid of $100 \times 100$ points gives $10\,000$ unknowns.
+  - In 3D, a grid of $100^3$ gives a million.
+
+## The example system
+
+All three come to the same form: a matrix $A$ of known coefficients, a vector
+$\boldsymbol{b}$ of known values, and a vector $\boldsymbol{x}$ of unknowns, with
+$A\boldsymbol{x} = \boldsymbol{b}$. A small example, used throughout:
+
+$$
+\begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+=
+\begin{pmatrix} 4 \\ 10 \\ 24 \end{pmatrix}.
+$$ {#eq-example}
+
+::: {#exr-check-example}
+## Check the example
+
+Write @eq-example as three equations, and check that
+$\boldsymbol{x} = (1, 1, 1)$ solves them.
+:::
+
+# Gaussian elimination as an LU factorisation
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 09:15** · Follow Gaussian elimination as an LU factorisation
+:::
+
+Gaussian elimination solves $A\boldsymbol{x} = \boldsymbol{b}$ by subtracting
+multiples of one row from the rows below it, until the matrix is upper
+triangular. In four steps:
+
+1. Take the first row as the **pivot row**, and its first entry as the
+   **pivot**.
+2. From each row below, subtract the multiple of the pivot row that makes its
+   first entry zero. The multiple is that entry divided by the pivot.
+3. Repeat with the next row and column, until the matrix is upper triangular.
+
+That leaves a triangular system, which is solved from the bottom up:
+
+4. Back substitution: the last equation gives the last unknown; each
+   equation above it then has one new unknown.
+
+## Elimination on the example
+
+For @eq-example, the multipliers are $\ell_{21} = 4/2 = 2$ and
+$\ell_{31} = 8/2 = 4$ for the first column, then $\ell_{32} = 3/1 = 3$ for
+the second:
+
+$$
+\begin{aligned}
+R_2 &\leftarrow R_2 - 2R_1 &&\Rightarrow (0,\ 1,\ 1), \\
+R_3 &\leftarrow R_3 - 4R_1 &&\Rightarrow (0,\ 3,\ 5), \\
+R_3 &\leftarrow R_3 - 3R_2 &&\Rightarrow (0,\ 0,\ 2).
+\end{aligned}
+$$
+
+The multipliers are not thrown away. Kept in a lower triangular matrix $L$,
+with ones on its diagonal, they record how $A$ was reduced to the upper
+triangular $U$, and $A = LU$:
+
+$$
+\begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}
+=
+\begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}
+\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}.
+$$
+
+::: {.callout-note title="Key equation: solving with an LU factorisation"}
+$$
+A = LU, \qquad L\boldsymbol{y} = \boldsymbol{b}, \qquad U\boldsymbol{x} = \boldsymbol{y}.
+$$ {#eq-lu}
+
+Factorise once; then each right-hand side costs only a forward and a back
+substitution.
+:::
+
+For the example, forward substitution gives $\boldsymbol{y} = (4, 2, 2)$, and
+back substitution $\boldsymbol{x} = (1, 1, 1)$.
+
+### Why pivot?
+
+Elimination divides by each pivot, so a zero pivot stops it, and a tiny one
+ruins it.
+
+::: {.callout-warning title="Pitfall: a tiny pivot"}
+For $\begin{pmatrix} 10^{-20} & 1 \\ 1 & 1 \end{pmatrix} \boldsymbol{x} =
+\begin{pmatrix} 1 \\ 2 \end{pmatrix}$, whose solution is very close to
+$(1, 1)$, elimination without row swaps computes $\boldsymbol{x} = (0, 1)$ in
+double precision: the multiplier $10^{20}$ swamps every other number. Swapping
+the two rows first gives $(1, 1)$. **Partial pivoting** always takes as the
+pivot the entry largest in absolute value, among those on or below the
+diagonal in the current column; library solvers do it for you
+[@sulimayers2003; @trefethenbau1997].
+:::
+
+::: {#exr-lu-by-hand}
+## LU by hand
+
+Factorise $A = \begin{pmatrix} 2 & 1 \\ 6 & 8 \end{pmatrix}$ as $LU$, and
+use @eq-lu to solve $A\boldsymbol{x} = (3, 14)$.
+:::
+
+# The cost of elimination
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 09:30** · Count the operations elimination needs
+:::
+
+At step $k$ of elimination, each of the $n - k$ rows below the pivot is
+updated in its $n - k$ remaining columns, with one multiplication and one
+subtraction each. Counting those floating-point operations:
+
+$$
+\begin{aligned}
+W(n) &= \sum_{k=1}^{n-1} 2\,(n-k)^2
+      = 2 \sum_{j=1}^{n-1} j^2 \\
+     &= \frac{(n-1)\,n\,(2n-1)}{3}
+      \approx \frac{2}{3}\, n^3 .
+\end{aligned}
+$$ {#eq-cost}
+
+::: {.callout-note title="Key equation: the cost of elimination"}
+Elimination costs about $\frac{2}{3} n^3$ operations; each forward or back
+substitution about $n^2$.
+:::
+
+At $10^{10}$ operations a second, about what one modern processor core
+manages:
+
+| $n$ | operations, $\approx \frac{2}{3} n^3$ | time |
+|---:|---:|---:|
+| $10^3$ | $6.7 \times 10^{8}$ | 0.07 s |
+| $10^4$ | $6.7 \times 10^{11}$ | 67 s |
+| $10^5$ | $6.7 \times 10^{14}$ | about 19 hours |
+
+A grid of $100 \times 100$ points is already $n = 10^4$: dense elimination
+would take about a minute. But a grid's matrix is sparse, almost all zeros,
+and day 3's second lecture exploits that.
+
+::: {#exr-cost}
+## Counting the cost
+
+a. How many operations does elimination take for $n = 2000$, and how long at
+   $10^{10}$ a second?
+b. If $n$ doubles, how much longer does elimination take?
+c. Once $A = LU$ is known, what does solving for a second right-hand side
+   cost, for $n = 2000$?
+:::
+
+# Conditioning: when a small residual hides a large error
+
+::: {.block custom-style="Block marker"}
+**Q4 · Acquisition: explain · 09:45** · Follow why a tiny residual can hide a large error: the condition number
+:::
+
+A computed solution $\hat{\boldsymbol{x}}$ can be checked by its **residual**,
+$\boldsymbol{r} = \boldsymbol{b} - A\hat{\boldsymbol{x}}$, which needs no knowledge of
+the true $\boldsymbol{x}$. But a small residual does not promise a small error.
+How far it can mislead depends on the matrix's **condition number**,
+$\kappa(A) = \lVert A \rVert \, \lVert A^{-1} \rVert$:
+
+::: {.callout-note title="Key equation: the error and the residual"}
+$$
+\frac{\lVert \hat{\boldsymbol{x}} - \boldsymbol{x} \rVert}{\lVert \boldsymbol{x} \rVert}
+\le \kappa(A)\, \frac{\lVert \boldsymbol{r} \rVert}{\lVert \boldsymbol{b} \rVert}.
+$$ {#eq-condition}
+:::
+
+The Hilbert matrices, with entries $h_{ij} = 1/(i + j - 1)$, are a famous
+test. `materials/hilbert.py` solves $H\boldsymbol{x} = \boldsymbol{b}$ with the answer
+known, $\boldsymbol{x} = (1, \dots, 1)$, for growing $n$, and prints:
+
+```{.text include="materials/hilbert.out"}
+```
+
+The residual stays at rounding level, while the error grows with the
+condition number: about one digit lost for each factor of ten in $\kappa$.
+@eq-condition is a bound, often pessimistic, but its warning is real.
+
+::: {.content-visible when-format="html"}
+*Try it.* Change `n` and run it again: the code runs here, in your browser.
+
+```{.python .pyodide}
+import numpy as np
+from scipy.linalg import hilbert
+
+n = 8
+H = hilbert(n)
+x_true = np.ones(n)
+x = np.linalg.solve(H, H @ x_true)
+print("condition number:", f"{np.linalg.cond(H):.1e}")
+print("error:           ", f"{np.linalg.norm(x - x_true) / np.sqrt(n):.1e}")
+```
+:::
+
+Three things to take from this:
+
+- Check the residual, always: a large one means a wrong answer.
+
+- Do not trust a small one alone. If $\kappa(A)$ is large, the error can
+  be large too.
+
+  Estimate the condition number when it matters: `numpy.linalg.cond` does.
+
+- Ill-conditioning belongs to the problem, not to the method. No solver
+  recovers digits that the data cannot determine.
+
+::: {.callout-tip title="Going further (optional): where Hilbert matrices come from"}
+Fitting a polynomial $c_1 + c_2 x + \dots + c_n x^{n-1}$ to a function on
+$[0, 1]$ by least squares leads to a matrix with entries
+
+$$
+h_{ij} = \int_0^1 x^{i-1}\, x^{j-1}\, \mathrm{d}x = \frac{1}{i + j - 1},
+$$
+
+the Hilbert matrix. The monomials $1, x, x^2, \dots$ look more and more alike
+on $[0, 1]$, so the fit's equations are nearly dependent. For the same reason,
+interpolation should never be done in the monomial basis, but in the
+Chebyshev basis, at Chebyshev points, as on day 2 [@trefethen2019, chapters
+3 and 5].
+:::
+
+::: {#exr-residual}
+## A tiny residual, a large error
+
+For $n = 10$, the residual is below $10^{-15}$ but the error is about
+$10^{-4}$ (the table's last row). Explain, using @eq-condition, why this is no contradiction. Then
+discuss with your neighbour: if this were your result, what would you report?
+:::
+
+::: {.callout-important title="Checkpoint: before the lab"}
+You can factorise a small matrix as $LU$ and solve with it, say why
+pivoting matters, estimate the cost of elimination, and explain why a small
+residual can hide a large error. In the lab you solve, check and time linear
+systems in Python.
+:::
+
+# Solutions {.unnumbered}
+
+::: {.solution}
+*@exr-check-example.* The equations are $2x_1 + x_2 + x_3 = 4$,
+$4x_1 + 3x_2 + 3x_3 = 10$ and $8x_1 + 7x_2 + 9x_3 = 24$. With
+$\boldsymbol{x} = (1, 1, 1)$ the left-hand sides are $4$, $10$ and $24$.
+:::
+
+::: {.solution}
+*@exr-lu-by-hand.* The multiplier is $\ell_{21} = 6/2 = 3$, so
+
+$$
+L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}, \qquad
+U = \begin{pmatrix} 2 & 1 \\ 0 & 5 \end{pmatrix}.
+$$
+
+Forward substitution: $y_1 = 3$, $y_2 = 14 - 3 \times 3 = 5$. Back
+substitution: $x_2 = 5/5 = 1$, $x_1 = (3 - 1)/2 = 1$.
+:::
+
+::: {.solution}
+*@exr-cost.*
+
+a. $\frac{2}{3} \times 2000^3 \approx 5.3 \times 10^{9}$ operations: about
+   half a second.
+b. Eight times longer, since the cost grows as $n^3$.
+c. Two triangular solves, about $2n^2 = 8 \times 10^{6}$ operations: under a
+   millisecond. Factorising once pays when there are many right-hand sides.
+:::
+
+::: {.solution}
+*@exr-residual.* @eq-condition allows a relative error up to
+$\kappa(A)$ times the relative residual: $1.6 \times 10^{13} \times 10^{-15}
+\approx 10^{-2}$. The measured $10^{-4}$ is within it. The solver did its job:
+it found an $\hat{\boldsymbol{x}}$ that satisfies the equations to rounding
+level; the equations themselves barely determine $\boldsymbol{x}$. Report the
+solution with its condition number, and only the digits it supports: about
+four here.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,71 @@
+---
+title: "Solve and check linear systems"
+subtitle: "Day 3, lab 1: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d3-b1-solve-check-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d3-b1-solve-check-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d3-b1-solve-check-workbook
+  coursekit-docx:
+    output-file: ex7001-d3-b1-solve-check-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Solve systems with NumPy, and check the residual
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 10:15** · Solve systems with NumPy, and check the residual
+:::
+
+*To write:* what students do, and what they will have: a solver and a residual check.
+
+# Time the solver as the system grows
+
+::: {.block custom-style="Block marker"}
+**Q2–Q3 · Investigation: explore · 10:30–11:00** · Time the solver as the system grows
+:::
+
+*To write:* what students do, and what they will have: a plot of time against size, with its slope.
+
+# Solve with Hilbert matrices of growing size
+
+::: {.block custom-style="Block marker"}
+**Q4–Q5 · Investigation: explore · 11:00–11:30** · Solve with Hilbert matrices of growing size
+:::
+
+*To write:* what students do, and what they will have: a table of condition numbers and errors.
+
+# Explain to a partner why the error grew
+
+::: {.block custom-style="Block marker"}
+**Q6 · Collaboration: review · 11:30** · Explain to a partner why the error grew
+:::
+
+*To write:* what students do, and what they will have: a shared explanation.
+
+# Commit the code, the plots and a short note
+
+::: {.block custom-style="Block marker"}
+**Q7–Q8 · Production: commit · 11:45–12:15** · Commit the code, the plots and a short note
+:::
+
+*To write:* what students do, and what they will have: a commit with all three.

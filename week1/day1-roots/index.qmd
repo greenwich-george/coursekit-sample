@@ -1,0 +1,54 @@
+---
+title: "Day 1: Roots"
+subtitle: "Solve f(x) = 0"
+categories: [Overview]
+format: coursekit-html
+---
+
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+By the end of the day, you can find the roots of nonlinear equations reliably, and know how accurate they are.
+
+{{< include ../figures/_day1-mix.qmd >}}
+
+Each session below is planned in blocks of 15 minutes: what you do in each, its learning type and how you engage (after the colon), and what you will have at the end of it.
+
+## Introduction: the module and the week
+
+**09:00–09:30** · [Notes: the handbook](../../handbook/handbook.qmd) · [Slides](d1-in-introduction/slides.qmd)
+
+What you will be able to do, how the week runs, how you will learn and be assessed, and what to set up before lab 1.
+
+{{< include d1-in-introduction/_blocks.qmd >}}
+
+## Lecture 1: Root finding: bisection and Newton's method
+
+**09:30–10:30** · [Notes](d1-l1-root-finding/notes.qmd) · [Slides](d1-l1-root-finding/slides.qmd) · *runs Python in your browser*
+
+Bracketing and bisection, its error bound, and Newton's method.
+
+{{< include d1-l1-root-finding/_blocks.qmd >}}
+
+## Lab 1: Implement and test a root finder
+
+**10:45–12:45** · [Workbook](d1-b1-root-finder/workbook.qmd) · *runs Python in your browser*
+
+Write bisection and Newton's method in Python, test them, and compare their convergence.
+
+{{< include d1-b1-root-finder/_blocks.qmd >}}
+
+## Lecture 2: Convergence and stopping
+
+**13:45–14:45** · [Notes](d1-l2-convergence/notes.qmd) · [Slides](d1-l2-convergence/slides.qmd) · *runs Python in your browser*
+
+Measuring the order of convergence, and stopping tests and how each can be fooled.
+
+{{< include d1-l2-convergence/_blocks.qmd >}}
+
+## Lab 2: Measure convergence
+
+**15:00–17:00** · [Workbook](d1-b2-convergence/workbook.qmd) · *runs Python in your browser*
+
+Measure the orders of three methods, a double root, and stopping tests in Python.
+
+{{< include d1-b2-convergence/_blocks.qmd >}}

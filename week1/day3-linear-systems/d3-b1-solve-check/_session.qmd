@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 10:15 to 12:15. Solve systems with NumPy, check residuals, time the solver, and meet ill-conditioning. *An outline in this sample.*
+
+By the end, you can solve, check and time linear systems, and relate errors to the condition number.
+
+You will leave with timing and error tables, and a note, committed.

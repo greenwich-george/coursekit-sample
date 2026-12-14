@@ -1,0 +1,34 @@
+# The course's brand: the colours and fonts of the website and HTML slides.
+# Change the colours to your own; the Word, PowerPoint and LaTeX look come
+# from the kit (_extensions/coursekit/), or from a style (see the coursekit
+# repository's styles/README.md).
+meta:
+  name: Plain
+color:
+  palette:
+    ink: "#212529"
+    blue-grey: "#517699"
+    blue: "#0D6EFD"
+  foreground: ink
+  background: "#FFFFFF"
+  primary: blue-grey
+typography:
+  # Calibri, from the reader's own computer (Windows and Office have it), as
+  # in Word and PowerPoint: nothing is downloaded. LaTeX uses Carlito, which
+  # matches it letter for letter.
+  fonts:
+    - family: Calibri
+      source: system
+    - family: Consolas          # code, as Word and PowerPoint
+      source: system
+  base: Calibri
+  headings:
+    family: Calibri
+    weight: 700
+    color: ink
+  monospace: Consolas
+  monospace-inline:             # inline code in the text colour and size, on the
+    color: ink                  # web's light grey background, which marks it on screen
+    size: 1em
+  link:
+    color: blue

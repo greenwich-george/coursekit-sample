@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- The programme's outcomes, included in the handbook. -->
+
+- **PLO1:** work effectively, alone and in teams, on complex technical problems;
+- **PLO2:** communicate technical work clearly to specialist and general audiences;
+- **PLO3:** select and apply numerical methods, and analyse their accuracy and cost;
+- **PLO4:** design, implement and test reliable scientific software.

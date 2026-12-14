@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D1-L1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 09:30 | Acquisition: engage | Meet problems that come down to finding a root | Two root-finding problems from your own field |
+| Q2, 09:45 | Acquisition: explain | Follow the bisection method and its error bound | The error bound, in your notes |
+| Q3, 10:00 | Practice: apply | Work out how many bisection steps reach a given tolerance | A step count, checked with a neighbour |
+| Q4, 10:15 | Acquisition: explain | Follow Newton's method, compare it with bisection, and find where it fails | Two cases where Newton's method fails |

@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D4-B2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1–Q2, 14:30–15:00 | Practice: set up | Thread the Jacobi update with `Threads.@threads` | A threaded solver |
+| Q3–Q4, 15:00–15:30 | Investigation: explore | Time it on 1, 2, 4 and 8 threads | A speed-up table |
+| Q5–Q6, 15:30–16:00 | Practice: implement | Run the MPI version with `mpiexecjl`, and check its answer | The same answer from 4 processes |
+| Q7, 16:00 | Collaboration: review | Compare speed-ups with a partner's machine | An explanation of the difference |
+| Q8, 16:15 | Production: commit | Commit the timings for tomorrow's case study | A commit with the tables |

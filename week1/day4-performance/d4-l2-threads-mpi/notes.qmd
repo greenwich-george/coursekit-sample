@@ -1,0 +1,215 @@
+---
+title: "Threads and MPI"
+subtitle: "Day 4, lecture 2: notes"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d4-l2-threads-mpi-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d4-l2-threads-mpi-notes.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../../../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d4-l2-threads-mpi-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d4-l2-threads-mpi-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html:
+    ojs-engine: true            # Python run in the browser (quarto-live)
+    filters: [live]
+  coursekit-pdf:
+    output-file: ex7001-d4-l2-threads-mpi-notes
+  coursekit-docx:
+    output-file: ex7001-d4-l2-threads-mpi-notes
+---
+
+This morning you ported the Jacobi solver to Julia. This lecture shows how to
+share its work between several workers, and how much faster that can make
+it. The Julia shown here is from the case study's files, which you run
+yourself: Julia does not run in the browser. Solutions are at the end.
+
+{{< include _blocks.qmd >}}
+
+# Two ways to share the work
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 13:15** · Meet threads (shared memory) and MPI (separate processes)
+:::
+
+A Jacobi sweep updates every grid point from its neighbours' old values, so
+the points can be updated in any order, and by different workers at once.
+There are two ways to have several workers:
+
+| | Threads | MPI processes |
+|---|---|---|
+| Memory | shared: every thread sees the whole grid | separate: each process holds its own part |
+| Sharing data | by reading it | by sending messages |
+| Runs on | one computer, its cores | one computer or many, linked by a network |
+| In Julia | `Threads.@threads` | the MPI.jl package |
+
+Julia offers both. It was designed to make numerical computing easy and
+fast, parallel computing included [@bezanson2017, sec. 5.4]. Threads are
+simpler, but limited to one computer. MPI scales to a cluster of
+thousands of cores, at the cost of moving data explicitly. Julia's manual
+explains threads at <https://docs.julialang.org/en/v1/manual/multi-threading/>,
+and MPI.jl is documented at <https://juliaparallel.org/MPI.jl/stable/>.
+
+## Threads: sharing the loop
+
+With threads, the loop over the grid's columns is shared out, each thread
+taking a range of them. From `heat.jl` in the case study:
+
+```{.julia include="../../day5-case-studies/d5-cs1-heat/materials/heat.jl" snippet="sweep-threaded"}
+```
+
+Each thread writes its own columns of `new`, and its own entries of `changes`,
+so no two threads ever write to the same place.
+
+# Splitting the grid for MPI
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 13:30** · Split the Jacobi grid between workers, with halo columns
+:::
+
+With MPI, each process holds only its own columns. But updating its first
+and last columns needs the neighbouring columns, which belong to the
+neighbouring processes. So each process also keeps a copy of those
+neighbours' edge columns, its **halo** (@fig-halo), and refreshes it at the
+start of every sweep by exchanging messages.
+
+![The grid split by columns between three processes. Process 1 also keeps a halo: copies of process 0's last column and process 2's first, refreshed every sweep.](figures/halo){#fig-halo width="85%" fig-alt="A grid of dots in three coloured bands, one per process; dashed boxes mark the column on each side of the middle band that it copies from its neighbours."}
+
+Julia stores arrays column by column, so a column is one contiguous block of
+memory, cheap to send. The split and the exchange, from `heat_mpi.jl`:
+
+```{.julia include="../../day5-case-studies/d5-cs1-heat/materials/heat_mpi.jl" snippet="split"}
+```
+
+```{.julia include="../../day5-case-studies/d5-cs1-heat/materials/heat_mpi.jl" snippet="halo"}
+```
+
+On Linux and macOS it runs with MPI.jl's launcher; on Windows, with
+Microsoft MPI's:
+
+```bash
+$ mpiexecjl --project=. -n 4 julia heat_mpi.jl 2000 100
+```
+
+```powershell
+$ mpiexec -n 4 julia --project=. heat_mpi.jl 2000 100
+```
+
+::: {.callout-warning title="Pitfall: a forgotten halo"}
+If the halo is not refreshed, each process updates its edge columns from old
+values. The solver still runs, and still converges, to the wrong answer. The
+case study's checksum, which must be the same for any number of processes,
+is the test that catches it.
+:::
+
+# Speed-up, and Amdahl's law
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 13:45** · Work out the speed-up Amdahl's law allows
+:::
+
+The **speed-up** on $N$ workers is the time on one divided by the time on
+$N$. Ideally it is $N$. But part of every program is serial: setting up,
+exchanging halos, writing results. If a fraction $f$ of the work can be
+shared and $1 - f$ cannot:
+
+::: {.callout-note title="Key equation: Amdahl's law"}
+$$
+S(N) = \frac{1}{(1 - f) + f/N},
+\qquad
+\lim_{N \to \infty} S(N) = \frac{1}{1 - f}.
+$$ {#eq-amdahl}
+:::
+
+With $f = 0.95$, eight workers give $S(8) \approx 5.9$, and no number of
+workers gives more than 20. The serial part, however small, sets the limit.
+
+::: {.content-visible when-format="html"}
+*Try it.* Change `f` and run it again, in your browser:
+
+```{.python .pyodide}
+f = 0.95
+for n in [1, 2, 4, 8, 16, 64, 1024]:
+    print(f"{n:5d} workers: speed-up {1 / ((1 - f) + f / n):5.2f}")
+```
+:::
+
+::: {#exr-amdahl}
+## Amdahl's law
+
+a. A program is 90% parallel. What speed-up do four workers give?
+b. What is the most any number of workers can give it?
+c. What fraction $f$ must be parallel for eight workers to give a speed-up of
+   six?
+:::
+
+# What stops a solver scaling
+
+::: {.block custom-style="Block marker"}
+**Q4 · Discussion: compare · 14:00** · What will stop your solver scaling?
+:::
+
+Amdahl's law counts only serial work. Real solvers meet other limits too:
+
+- Memory bandwidth. A Jacobi sweep does little arithmetic for each value
+  it reads, so it waits on memory, which the cores of one computer share. The
+  case study measured a speed-up of only about 1.6 on eight threads.
+- Communication. Each MPI process exchanges two columns every sweep; on a
+  small grid, that costs more than the work it shares.
+- Load imbalance. If one worker has more columns than the others, the
+  rest wait for it.
+
+::: {#exr-bottleneck}
+## Find the bottleneck
+
+On the case study's laptop, a sweep of the $2000 \times 2000$ grid took about
+2.3 ms on eight threads. Each sweep reads and writes about 16 bytes per
+point. Estimate the rate at which memory was read and written, and compare it
+with a laptop's memory bandwidth, about 30 to 50 GB/s. Then discuss: would
+more cores help?
+:::
+
+::: {.callout-important title="Checkpoint: before the lab"}
+You can say when to use threads and when MPI, sketch a grid split between
+processes with its halo, use Amdahl's law to bound a speed-up, and name what
+else limits it. In the lab you thread the solver, run it with MPI, and
+measure both.
+:::
+
+# Solutions {.unnumbered}
+
+::: {.solution}
+*@exr-amdahl.*
+
+a. $S(4) = 1/(0.1 + 0.9/4) = 1/0.325 \approx 3.1$.
+b. $1/(1 - 0.9) = 10$.
+c. From $1/((1 - f) + f/8) = 6$: $(1 - f) + f/8 = 1/6$, so
+   $\frac{7}{8} f = \frac{5}{6}$ and $f = 20/21 \approx 0.952$: more than
+   95% of the work must be parallel.
+:::
+
+::: {.solution}
+*@exr-bottleneck.* $2000 \times 2000 \times 16$ bytes is 64 MB per sweep;
+in 2.3 ms that is about 28 GB/s, close to what a laptop's memory delivers.
+The cores are waiting for memory, so more cores would not help: fewer bytes
+per point would, by blocking the loops so that values are reused while they
+are in the cache.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

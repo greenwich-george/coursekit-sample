@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 14:30 to 16:30. Thread the Jacobi update, run the MPI version, and measure both. *An outline in this sample.*
+
+By the end, you can run a solver with threads and MPI, check its answer, and measure the speed-up.
+
+You will leave with speed-up tables, committed for the case study.

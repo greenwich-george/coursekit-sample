@@ -1,0 +1,10 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D2-B2's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 14:30 | Practice: set up | Fit a cubic spline to the morning's data with SciPy | A spline through the data |
+| Q2–Q3, 14:45–15:15 | Investigation: explore | Compare the spline with the morning's polynomial | A plot of both, and their errors |
+| Q4, 15:15 | Investigation: explore | Try the end conditions on data with a steep end | A plot showing where they differ |
+| Q5, 15:30 | Collaboration: review | Agree with a partner which fit to trust, and why | A shared recommendation |
+| Q6–Q8, 15:45–16:30 | Production: commit | Write up the comparison, and commit it | A commit with the code, the plots and the write-up |

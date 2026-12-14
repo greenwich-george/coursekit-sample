@@ -1,0 +1,277 @@
+---
+title: "Implement and test a root finder"
+subtitle: "Day 1, lab 1: workbook"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d1-b1-root-finder-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d1-b1-root-finder-workbook.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../../../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+format:
+  coursekit-html:
+    ojs-engine: true            # Python run in the browser (quarto-live)
+    filters: [live]
+  coursekit-pdf:
+    output-file: ex7001-d1-b1-root-finder-workbook
+  coursekit-docx:
+    output-file: ex7001-d1-b1-root-finder-workbook
+---
+
+In this lab you turn this morning's two methods, bisection and Newton's
+method, into Python functions. You test them on a problem whose answer you
+know, measure how fast each one converges, and leave with a tested file and a
+convergence plot, committed to your repository. Each exercise is followed by
+its solution: try it first, then compare.
+
+{{< include _blocks.qmd >}}
+
+# Run the lab's files
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 10:45** · Open the lab's files in VS Code, and run the tests
+:::
+
+The course's code is one download, *Code and data* in this page's
+Downloads; unzip it into your repository for the module (see the handbook's
+*Before you start*). This lab's folder in it,
+`week1/day1-roots/d1-b1-root-finder/materials/`, holds the finished code:
+`roots.py` (the two methods) and `test_roots.py` (their tests). The solutions
+below show parts of them. Your own work goes in a new file, `my_roots.py`, in
+the same folder: build it up as you work through the blocks, and look at
+`roots.py` only to compare once you have tried.
+
+Open the folder in VS Code, then run the tests from a terminal in it:
+
+```bash
+$ pytest
+......                                                         [100%]
+6 passed
+```
+
+::: {#exr-run-tests}
+## Run the tests
+
+Run the tests as above. If `pytest` is not found, which Python environment is
+VS Code using? Choose the course's environment with *Python: Select
+Interpreter*, and try again.
+:::
+
+::: {.solution}
+Six dots and "6 passed" mean every test ran and passed. "No module named
+pytest" means the environment lacks the course's packages: install them with
+`pip install -r requirements.txt` from the top of the unzipped code.
+:::
+
+::: {.content-visible when-format="html"}
+*Try it first in the browser.* The code below runs here, on this page.
+The first cell, `bisect` from `materials/roots.py`, loads when the page
+opens; in the second, press *Run Code*, change the tolerance, and run it
+again.
+
+```{.python .pyodide include="materials/roots.py" snippet="with-bisect" autorun="true"}
+```
+
+```{.python .pyodide}
+midpoints = bisect(lambda x: x**2 - 2, 1.0, 2.0, 0.1)
+print(midpoints)
+```
+:::
+
+# Write bisect(f, a, b, tol)
+
+::: {.block custom-style="Block marker"}
+**Q2 · Practice: implement · 11:00** · Write `bisect(f, a, b, tol)`
+:::
+
+Bisection is the algorithm in section 2 of [lecture 1's
+notes](../d1-l1-root-finding/notes.qmd). As a function, it takes $f$, the
+ends $a$ and $b$ of a bracket, and a tolerance $\varepsilon$, and stops at
+the first midpoint $x_n$ whose error bound, $(b - a)/2^{n+1}$, is no more
+than $\varepsilon$. It returns the list of all its midpoints, not only the
+last one, so that you can study how they converge.
+
+::: {#exr-write-bisect}
+## Write bisect
+
+In `my_roots.py`, write `bisect(f, a, b, tol)`. It should:
+
+- raise a `ValueError` if $f(a)$ and $f(b)$ have the same sign;
+- return the midpoints $x_0, x_1, \dots, x_n$ as a list, stopping when
+  $(b - a)/2 \le \varepsilon$ for the current bracket.
+
+Call it as `bisect(f, 1.0, 2.0, 0.1)`, and compare the result with your hand
+calculation in lecture 1 ("Bisect by hand").
+:::
+
+::: {.solution}
+This is one answer, from `materials/roots.py`:
+
+```{.python include="materials/roots.py" snippet="bisect"}
+```
+
+The call returns `[1.5, 1.25, 1.375, 1.4375]`: the first three midpoints
+match the hand calculation, and the fourth, $x_3$, is the first whose bound,
+$1/2^4 = 0.0625$, is within $0.1$. Three details are worth copying:
+
+- It compares signs (`np.sign`) rather than testing `f(a) * f(x) < 0`. The
+  product of two very small values can round to zero, and lose the sign.
+- It keeps `fa`, the value at the left end, so that each step evaluates $f$
+  only once.
+- It also stops when the midpoint equals an end, which happens when no
+  floating-point number lies between them. Without that test, a tolerance
+  below the spacing of the numbers would loop for ever.
+:::
+
+# Test bisection on a known root
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: implement · 11:15** · Test bisection on a known root
+:::
+
+A function that runs without an error can still be wrong. Test it on a
+problem whose answer you know. A **unit test** is a small function that
+checks one piece of code against a known answer. For pytest, it is a
+function whose name starts with `test_`, in a file whose name starts with
+`test_`, and it uses `assert` to state what must be true.
+
+::: {#exr-test-bisect}
+## Test bisect
+
+Write three tests for your `bisect`, in a file `test_my_roots.py`:
+
+1. it finds $\sqrt{2}$ to within $10^{-10}$;
+2. on $[1, 2]$ with $\varepsilon = 10^{-6}$, it takes the number of halvings
+   that lecture 1 predicts, $\lceil \log_2 10^6 - 1 \rceil = 19$;
+3. it raises a `ValueError` on $[2, 3]$, where $f$ does not change sign.
+:::
+
+::: {.solution}
+From `materials/test_roots.py`:
+
+```{.python include="materials/test_roots.py" snippet="test-bisect"}
+```
+
+`pytest.raises` checks that the code inside it raises the error named.
+:::
+
+# Steps against tolerance
+
+::: {.block custom-style="Block marker"}
+**Q4 · Investigation: explore · 11:30** · Count bisection steps for several tolerances, and compare with the bound
+:::
+
+::: {#exr-steps-table}
+## Steps against tolerance
+
+For the tolerances $10^{-2}, 10^{-4}, \dots, 10^{-12}$ on $[1, 2]$, count
+the halvings your `bisect` takes (the number of midpoints, less one), and
+print them beside the prediction $\log_2(1/\varepsilon) - 1$. Does each
+count equal the prediction rounded up?
+:::
+
+::: {.solution}
+It does, every time. `materials/steps_table.py` prints:
+
+```{.text include="materials/steps_table.out"}
+```
+
+The cost of bisection is known before it starts.
+:::
+
+# Write newton(f, df, x0, tol)
+
+::: {.block custom-style="Block marker"}
+**Q5 · Practice: implement · 11:45** · Write `newton(f, df, x0, tol)`, with a limit on the number of steps
+:::
+
+::: {#exr-write-newton}
+## Write newton
+
+Write `newton(f, df, x0, tol, max_steps=50)`. It returns the iterates
+$x_0, \dots, x_n$, stopping when a step is no larger than `tol`. It raises a
+`ZeroDivisionError` if $f'(x_n) = 0$, and a `RuntimeError` after `max_steps`
+steps without converging. Test it on $\sqrt{2}$. *Stretch,* if you have
+time: test a flat tangent at $x_0 = 0$, and the cycle of $x^3 - 2x + 2$ from
+$x_0 = 0$.
+:::
+
+::: {.solution}
+From `materials/roots.py`:
+
+```{.python include="materials/roots.py" snippet="newton"}
+```
+
+and its tests, from `materials/test_roots.py`:
+
+```{.python include="materials/test_roots.py" snippet="test-newton"}
+```
+
+The limit on the steps is what turns a cycle, which would loop for ever, into
+an error you can test for.
+:::
+
+# Compare the two methods
+
+::: {.block custom-style="Block marker"}
+**Q6 · Investigation: explore · 12:00** · Plot the error of both methods against the step number
+:::
+
+::: {#exr-compare}
+## Compare the two methods
+
+Plot the error $|x_n - \sqrt{2}|$ of both methods against the step $n$, on a
+logarithmic scale, with the bisection bound. Write one sentence on what the
+plot shows.
+:::
+
+::: {.solution}
+@fig-convergence is drawn by `figures/convergence.py`. Bisection's error
+zigzags below its bound, which falls by a factor of 2 a step: a straight
+line on this scale, so linear convergence. Newton's error falls faster and
+faster, the curve bending down as the correct digits double: quadratic
+convergence. It reaches the limit of double precision in 6 steps, where
+bisection needs 39 steps to reach $10^{-12}$.
+
+![The error against the step, for bisection and Newton's method on $x^2 - 2$, with the bisection bound $1/2^{n+1}$ (dashed).](figures/convergence){#fig-convergence width="75%" fig-alt="Error against step on a log scale: bisection's error zigzags down along a straight dashed bound over 39 steps; Newton's error drops steeply to about 1e-16 within 6 steps."}
+:::
+
+# Review a partner's tests, and commit
+
+::: {.block custom-style="Block marker"}
+**Q7 · Collaboration: review · 12:15** · Swap tests with a partner, and add a case they missed
+:::
+
+::: {#exr-partner}
+## A case they missed
+
+Swap test files with a partner. Add one test to theirs that checks something
+their tests do not: a bracket given the other way round, $[2, 1]$, for
+example, or a root at an end of the bracket. Does their code pass it?
+:::
+
+::: {.block custom-style="Block marker"}
+**Q8 · Production: commit · 12:30** · Commit the finished file, its tests and its plot
+:::
+
+Then commit your finished work:
+
+```bash
+$ git add my_roots.py test_my_roots.py convergence.png
+$ git commit -m "Bisection and Newton's method, with tests"
+```
+
+::: {.solution}
+A bracket given the other way round works with the code above, since only
+the signs at the ends matter: `bisect(f, 2.0, 1.0, 1e-6)` still finds
+$\sqrt{2}$. A root exactly at an end, as for $f(x) = x - 1$ on $[1, 2]$, is
+accepted too, because `np.sign(0)` is 0; the code then closes in on that end
+and returns $1.000001$ after 20 midpoints, an answer it had at the start. A
+good test to add, and an improvement to make: return the end at once when
+$f$ is zero there.
+:::

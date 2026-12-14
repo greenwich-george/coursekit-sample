@@ -1,0 +1,81 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+## Day 1: Roots
+
+| Session | What students achieve | Evidence | MLOs |
+|---------|------------------------------------------|----------------------------|-------|
+| **D1-IN**, 09:00 | **Introduction: the module and the week** (lecture, 30 minutes). Know what the module asks of you: its outcomes, the week, how you learn and are assessed, and what to set up. | Questions asked and answered; a set-up to finish before lab 1. | none |
+| **D1-L1**, 09:30 | **Root finding: bisection and Newton's method** (lecture). Explain bisection and Newton's method, and predict how many bisection steps a tolerance needs. | A step count for a tolerance; two cases where Newton's method fails. | MLO1 |
+| **D1-B1**, 10:45 | **Implement and test a root finder** (lab). Implement and test bisection and Newton's method, and measure their convergence. | A tested root-finding module and a convergence plot, committed. | MLO1, MLO2 |
+| **D1-L2**, 13:45 | **Convergence and stopping** (lecture). Estimate a method's order of convergence, and choose a stopping test that cannot be fooled. | Order estimates from a table; a stopping rule, with reasons. | MLO1 |
+| **D1-B2**, 15:00 | **Measure convergence** (lab). Measure orders of convergence, and test stopping rules on hard cases. | A table of orders and a stopping rule, with code and tests, committed. | MLO1, MLO2 |
+
+| Session | Prerequisite | Risk, and how it is handled |
+|----------|---------------------------|----------------------------------|
+| D1-IN | The handbook, read beforehand if possible | Too much at once: the handbook holds the detail, and the slides only the essentials |
+| D1-L1 | Calculus: continuity, derivatives, Taylor series | Students who have met Newton's method may coast: the failures section is the new part |
+| D1-B1 | Lecture 1; Python and pytest set up | Set-up problems: a prepared environment, and the browser warm-up as a fallback |
+| D1-L2 | Lecture 1 | The floating-point limit can feel abstract: tie it to the lab's measurements |
+| D1-B2 | Lab 1's code | Students who did not finish lab 1 use its finished code |
+
+## Day 2: Interpolation
+
+| Session | What students achieve | Evidence | MLOs |
+|---------|------------------------------------------|----------------------------|-------|
+| **D2-L1**, 09:00 | **Polynomial interpolation** (lecture). Build an interpolating polynomial, and explain why equally spaced points can fail. | A quadratic through three points; a prediction to test in the lab. | MLO1 |
+| **D2-B1**, 10:15 | **Interpolate measured data** (lab). Implement and test polynomial interpolation, and compare equally spaced and Chebyshev points. | Error plots for both kinds of point, and a paragraph, committed. | MLO1, MLO2 |
+| **D2-L2**, 13:15 | **Splines** (lecture). Set up a cubic spline, and choose its end conditions. | The equations of a small spline. | MLO1 |
+| **D2-B2**, 14:30 | **Fit splines to sensor data** (lab). Fit splines with SciPy, and recommend a fit with evidence. | Plots and a short write-up, committed. | MLO1, MLO2 |
+
+| Session | Prerequisite | Risk, and how it is handled |
+|----------|---------------------------|----------------------------------|
+| D2-L1 | Day 1 | The error formula can overwhelm: show the Runge plot before the formula |
+| D2-B1 | Lecture 1 | The data set must load first time: provide it with the lab's files |
+| D2-L2 | Lecture 1 | Spline algebra is long: count unknowns and conditions, not every equation |
+| D2-B2 | Lab 1 | SciPy's spline interfaces differ by version: pin the course's version |
+
+## Day 3: Linear systems
+
+| Session | What students achieve | Evidence | MLOs |
+|---------|------------------------------------------|----------------------------|-------|
+| **D3-L1**, 09:00 | **Direct methods and conditioning** (lecture). Factorise a matrix by elimination, count its cost, and explain how conditioning limits accuracy. | An LU factorisation by hand; the cost; the condition number in your own words. | MLO1 |
+| **D3-B1**, 10:15 | **Solve and check linear systems** (lab). Solve, check and time linear systems, and relate errors to the condition number. | Timing and error tables, and a note, committed. | MLO1, MLO2 |
+| **D3-L2**, 13:15 | **Iterative methods** (lecture). Derive Jacobi iteration and state when it converges. | Two Jacobi steps by hand. | MLO1 |
+| **D3-B2**, 14:30 | **Jacobi for the heat equation** (lab). Implement and test a Jacobi solver for the heat equation. | A tested solver, committed: day 4 makes it fast. | MLO1, MLO2 |
+
+| Session | Prerequisite | Risk, and how it is handled |
+|----------|---------------------------|----------------------------------|
+| D3-L1 | Matrices and vectors | The cost count can drag: keep it to the leading term |
+| D3-B1 | Lecture 1 | Timings on shared lab machines vary: compare slopes, not times |
+| D3-L2 | Lecture 1 | Convergence theory is deep: keep to the diagonally dominant case |
+| D3-B2 | Lecture 2 | Indexing errors at the boundary: test on a plate whose answer is known |
+
+## Day 4: Performance
+
+| Session | What students achieve | Evidence | MLOs |
+|---------|------------------------------------------|----------------------------|-------|
+| **D4-L1**, 09:00 | **Julia for numerical computing** (lecture). Explain what makes numerical code fast in Julia. | Three rules for fast Julia. | MLO3 |
+| **D4-B1**, 10:15 | **Port the solver to Julia** (lab). Port and test a solver in Julia, and measure its speed-up over Python. | A tested Julia solver and a timing table, committed. | MLO2, MLO3 |
+| **D4-L2**, 13:15 | **Threads and MPI** (lecture). Split a grid between threads or processes, and predict the speed-up Amdahl's law allows. | A sketch of the split and its halo; a speed-up limit. | MLO3 |
+| **D4-B2**, 14:30 | **A parallel Jacobi solver** (lab). Run a solver with threads and MPI, check its answer, and measure the speed-up. | Speed-up tables, committed for the case study. | MLO3 |
+
+| Session | Prerequisite | Risk, and how it is handled |
+|----------|---------------------------|----------------------------------|
+| D4-L1 | Day 3's solver | Students who have not installed Julia lose the session: set it up the week before |
+| D4-B1 | Lecture 1 | Julia installation: set up before the day |
+| D4-L2 | Lab 1's Julia solver | MPI on students' own machines: the lab gives a fallback of threads only |
+| D4-B2 | Lecture 2 | MPI installation on Windows |
+
+## Day 5: Case studies
+
+| Session | What students achieve | Evidence | MLOs |
+|---------|------------------------------------------|----------------------------|-------|
+| **D5-CS1**, 09:00 | **Heat in a plate, in parallel** (case study). Measure and explain the scaling of a parallel solver, and plan a larger run. | A one-page account with speed-up plots, an explanation and a plan. | MLO1, MLO3 |
+| **D5-CS2**, 11:15 | **Locating a satellite** (case study). Choose and justify a robust root finder for a real problem. | A one-page account of the method and its evidence. | MLO1 |
+| **D5-CS3**, 14:15 | **A temperature profile from sensors** (case study). Choose an interpolant for real data, and estimate how far to trust it. | A one-page account of the profile and its uncertainty. | MLO1 |
+
+| Session | Prerequisite | Risk, and how it is handled |
+|----------|---------------------------|----------------------------------|
+| D5-CS1 | Day 4 | Timings vary between machines: compare trends, not numbers |
+| D5-CS2 | Day 1 | Groups may stop at one method: the brief asks for a map of failures |
+| D5-CS3 | Day 2 | Overfitting with high-degree polynomials: the leave-one-out task exposes it |

@@ -1,0 +1,145 @@
+---
+title: "Module handbook"
+subtitle: "Numerical Methods (EX7001), MSc Applied Computing"
+categories: [Document]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-handbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-handbook.docx
+    icon: file-earmark-word
+  - text: "Code and data (zip)"
+    href: ../downloads/ex7001-code.zip
+    icon: file-earmark-zip
+  - text: "Introduction slides"
+    href: ../week1/day1-roots/d1-in-introduction/slides.html
+    icon: easel
+  - text: "Introduction slides: PDF"
+    href: ../week1/day1-roots/d1-in-introduction/ex7001-d1-in-introduction-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Introduction slides: PowerPoint"
+    href: ../week1/day1-roots/d1-in-introduction/ex7001-d1-in-introduction-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-handbook
+  coursekit-docx:
+    output-file: ex7001-handbook
+---
+
+# The programme
+
+The MSc Applied Computing trains you to solve real problems with computers:
+to model them mathematically, to compute their solutions reliably, and to
+check that the answers can be trusted. It takes one year full time. Each
+module is taught as a block of lectures and labs, followed by guided and
+independent study.
+
+*This programme and this module are invented: they are the worked example
+that comes with coursekit.*
+
+*Programme learning outcomes.* On completing the programme, you will be
+able to:
+
+{{< include _programme-outcomes.qmd >}}
+
+# This module
+
+The module's essentials, at a glance:
+
+| | |
+|---|---|
+| Module | {{< meta course.title >}} ({{< meta course.code >}}) |
+| Level, credits | {{< meta course.level >}}, {{< meta course.credits >}} credits |
+| When | {{< meta course.when >}} |
+| Team | {{< meta course.team >}} |
+| Programme outcomes | PLO3 and PLO4 |
+
+*Aims.* To introduce the numerical methods behind everyday scientific
+computing, the habits that make their results trustworthy (knowing how
+accurate an answer is, and testing the code that produces it), and the tools
+that make them fast.
+
+*Module learning outcomes.* On completing the module, you will be able to:
+
+{{< include _module-outcomes.qmd >}}
+
+Each outcome is developed through several sessions, and assessed by the assessment's marking criteria.
+
+{{< include ../design/_codes.qmd >}}
+
+{{< include ../design/_outcomes-map.qmd >}}
+
+*Content.* Nonlinear equations: bisection and Newton's method, their
+convergence and failures. Interpolation: polynomials, their error, and
+splines. Linear systems: direct and iterative methods, and conditioning.
+Performance: Julia, threads and MPI. Testing numerical code.
+
+# The week
+
+The module is taught in one block week, to this timetable:
+
+{{< include ../week1/_timetable.qmd >}}
+
+Each session is planned in blocks of 15 minutes. Its agenda, at the start of
+its notes or workbook, says what you do in each block and what you will have
+at the end of it.
+
+# How you will learn
+
+Each block has one main type of learning, from the six of the ABC learning
+design [@youngperovic2016], which builds on @laurillard2012:
+
+{{< include _learning-types.qmd >}}
+
+@fig-learning-types shows how the week's time divides between them. Lectures
+mix taking in ideas with short exercises and discussion; labs are mostly
+practice and investigation; each lab and case study ends with something you
+produce.
+
+![How the week's time divides between the six learning types, by day: the minutes of every block of every session.](../week1/figures/week-mix){#fig-learning-types fig-alt="A stacked bar chart of minutes per learning type for each of the five days. Days 1 to 4 are mostly Practice and Investigation, with some Acquisition and Discussion in the lectures; day 5 is mostly Practice, Investigation and Production."}
+
+# Before you start
+
+You need a laptop with:
+
+{{< include _setup.qmd >}}
+
+*The course's code.* The labs' and case studies' code, tests and data are
+one download, *Code and data*, in the Downloads of this handbook and of each
+page that uses it. Each lab's workbook says which folder in it to open.
+
+*Your repository.* Keep your work for the module in one Git repository of
+your own: make it before day 1 (`git init`), unzip the course's code into it,
+and commit as you go. Each lab ends with a commit.
+
+*Check your set-up before day 1.* In the unzipped code, run
+`pip install -r requirements.txt`, then `pytest` in lab 1's folder,
+`week1/day1-roots/d1-b1-root-finder/materials/`: its six tests should pass.
+If they do not, tell the module team before the week, so the first lab is
+not spent on set-up.
+
+Some pages also run short pieces of Python in the browser, with nothing to
+install; the full labs need your own set-up.
+
+# Assessment
+
+The module is assessed by one piece of coursework: a case study of your own,
+in the format of day 5's three case studies. You choose a problem, apply the
+module's methods to it, check how far the results can be trusted, and report
+on it. The [assessment brief](../assessment/brief.qmd) gives the task, what
+to hand in, when, and how it is marked.
+
+# Reading
+
+The lectures cite their sources. The two textbooks for the module are
+@sulimayers2003, for the methods and their analysis, and @trefethen2019, for
+interpolation and approximation.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

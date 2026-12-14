@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 09:00 to 10:00. Why Julia is fast: types, compilation and multiple dispatch. *An outline in this sample.*
+
+By the end, you can explain what makes numerical code fast in Julia.
+
+You will leave with three rules for fast Julia.

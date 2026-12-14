@@ -1,0 +1,35 @@
+---
+title: "Splines"
+subtitle: "Day 2, lecture 2"
+format:
+  coursekit-revealjs: default
+  coursekit-beamer:
+    output-file: ex7001-d2-l2-splines-slides
+  coursekit-pptx:
+    output-file: ex7001-d2-l2-splines-slides
+---
+
+## This session
+
+- **Q1 · Acquisition:** see why one high-degree polynomial is the wrong tool
+- **Q2 · Acquisition:** build a cubic spline from its smoothness conditions
+- **Q3 · Practice:** count the unknowns and conditions for a small spline
+- **Q4 · Discussion:** compare natural and clamped end conditions
+
+Each block is 15 minutes; the notes give each in full.
+
+## See why one high-degree polynomial is the wrong tool
+
+- *To write:* a reason to work piece by piece
+
+## Build a cubic spline from its smoothness conditions
+
+- *To write:* the equations for a cubic spline
+
+## Count the unknowns and conditions for a small spline
+
+- *To write:* a balanced count, with the two end conditions
+
+## Compare natural and clamped end conditions
+
+- *To write:* a choice of end condition, with a reason

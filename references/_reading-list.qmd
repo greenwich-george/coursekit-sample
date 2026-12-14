@@ -1,0 +1,10 @@
+<!-- Written by scripts/references.py: do not edit. -->
+
+| Source | Access | Cited in |
+|----------------------------|---------|-----------------|
+| [@bezanson2017]: [10.1137/141000671](https://doi.org/10.1137/141000671); [free copy](https://arxiv.org/abs/1411.1607) | paywalled | 1 document |
+| [@laurillard2012]: [10.4324/9780203125083](https://doi.org/10.4324/9780203125083) | paywalled | 2 documents |
+| [@sulimayers2003]: [10.1017/cbo9780511801181](https://doi.org/10.1017/cbo9780511801181) | paywalled | 4 documents |
+| [@trefethen2019]: [10.1137/1.9781611975949](https://doi.org/10.1137/1.9781611975949) | paywalled | 2 documents |
+| [@trefethenbau1997]: [10.1137/1.9780898719574](https://doi.org/10.1137/1.9780898719574) | paywalled | 1 document |
+| [@youngperovic2016]: [10.1016/j.sbspro.2016.07.058](https://doi.org/10.1016/j.sbspro.2016.07.058); [free copy](https://www.sciencedirect.com/science/article/pii/S1877042816309843) | open | 4 documents |

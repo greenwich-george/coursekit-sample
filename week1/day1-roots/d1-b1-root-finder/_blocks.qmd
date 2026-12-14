@@ -1,0 +1,13 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+<!-- D1-B1's blocks of 15 minutes, included in its documents and its day's page. -->
+
+| Block | Learning | What you do | What you will have |
+|---------|-----------------|------------------------------------|--------------------------|
+| Q1, 10:45 | Practice: set up | Open the lab's files in VS Code, and run the tests | The tests pass |
+| Q2, 11:00 | Practice: implement | Write `bisect(f, a, b, tol)` | A working `bisect` function |
+| Q3, 11:15 | Practice: implement | Test bisection on a known root | Three passing tests |
+| Q4, 11:30 | Investigation: explore | Count bisection steps for several tolerances, and compare with the bound | A table of tolerances and step counts |
+| Q5, 11:45 | Practice: implement | Write `newton(f, df, x0, tol)`, with a limit on the number of steps | A working, tested `newton` function |
+| Q6, 12:00 | Investigation: explore | Plot the error of both methods against the step number | A convergence plot, with a sentence on what it shows |
+| Q7, 12:15 | Collaboration: review | Swap tests with a partner, and add a case they missed | One new test in each other's file |
+| Q8, 12:30 | Production: commit | Commit the finished file, its tests and its plot | A commit with the code, the tests and the plot |

@@ -1,0 +1,71 @@
+---
+title: "Port the solver to Julia"
+subtitle: "Day 4, lab 1: outline"
+categories: [Lab]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d4-b1-port-julia-workbook.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d4-b1-port-julia-workbook.docx
+    icon: file-earmark-word
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d4-b1-port-julia-workbook
+  coursekit-docx:
+    output-file: ex7001-d4-b1-port-julia-workbook
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its workbook is not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# Install the course's Julia environment, and run its test
+
+::: {.block custom-style="Block marker"}
+**Q1 · Practice: set up · 10:15** · Install the course's Julia environment, and run its test
+:::
+
+*To write:* what students do, and what they will have: a passing test.
+
+# Port day 3's Jacobi solver to Julia
+
+::: {.block custom-style="Block marker"}
+**Q2–Q4 · Practice: implement · 10:30–11:15** · Port day 3's Jacobi solver to Julia
+:::
+
+*To write:* what students do, and what they will have: a working Julia solver.
+
+# Test it against the Python solver's answer
+
+::: {.block custom-style="Block marker"}
+**Q5 · Practice: implement · 11:15** · Test it against the Python solver's answer
+:::
+
+*To write:* what students do, and what they will have: a passing comparison.
+
+# Time both solvers on the same grids
+
+::: {.block custom-style="Block marker"}
+**Q6–Q7 · Investigation: explore · 11:30–12:00** · Time both solvers on the same grids
+:::
+
+*To write:* what students do, and what they will have: a table of times and the speed-up.
+
+# Commit the solver and the table
+
+::: {.block custom-style="Block marker"}
+**Q8 · Production: commit · 12:00** · Commit the solver and the table
+:::
+
+*To write:* what students do, and what they will have: a commit with both.

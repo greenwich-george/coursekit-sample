@@ -1,0 +1,9 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Day | Theme | The day's question | By the end of the day, you can |
+|---|---|---|---|
+| 1 | [Roots](day1-roots/index.qmd) | Solve f(x) = 0 | find the roots of nonlinear equations reliably, and know how accurate they are |
+| 2 | [Interpolation](day2-interpolation/index.qmd) | Fill in between data points | build interpolating polynomials and splines, and estimate their error |
+| 3 | [Linear systems](day3-linear-systems/index.qmd) | Solve Ax = b, directly and iteratively | solve linear systems directly and iteratively, and judge how far to trust the answer |
+| 4 | [Performance](day4-performance/index.qmd) | Julia, threads and MPI | run a numerical solver in parallel in Julia, and measure its speed-up |
+| 5 | [Case studies](day5-case-studies/index.qmd) | The week's methods on larger problems | apply the week's methods to a larger problem, and report how far to trust the result |

@@ -1,0 +1,72 @@
+---
+title: "Splines"
+subtitle: "Day 2, lecture 2: outline"
+categories: [Lecture]
+number-sections: true
+other-links:
+  - text: "PDF"
+    href: ex7001-d2-l2-splines-notes.pdf
+    icon: file-earmark-pdf
+  - text: "Word"
+    href: ex7001-d2-l2-splines-notes.docx
+    icon: file-earmark-word
+  - text: "Slides"
+    href: slides.html
+    icon: easel
+  - text: "Slides: PDF"
+    href: ex7001-d2-l2-splines-slides.pdf
+    icon: file-earmark-pdf
+  - text: "Slides: PowerPoint"
+    href: ex7001-d2-l2-splines-slides.pptx
+    icon: file-earmark-ppt
+format:
+  coursekit-html: default
+  coursekit-pdf:
+    output-file: ex7001-d2-l2-splines-notes
+  coursekit-docx:
+    output-file: ex7001-d2-l2-splines-notes
+---
+
+::: {.callout-note title="An outline"}
+This session is planned, not yet written: its plan is complete, but its notes and slides are not.
+:::
+
+{{< include _session.qmd >}}
+
+# This session
+
+The session's plan, in blocks of 15 minutes:
+
+{{< include _blocks.qmd >}}
+
+# See why one high-degree polynomial is the wrong tool
+
+::: {.block custom-style="Block marker"}
+**Q1 · Acquisition: engage · 13:15** · See why one high-degree polynomial is the wrong tool
+:::
+
+*To write:* what students do, and what they will have: a reason to work piece by piece.
+
+# Build a cubic spline from its smoothness conditions
+
+::: {.block custom-style="Block marker"}
+**Q2 · Acquisition: explain · 13:30** · Build a cubic spline from its smoothness conditions
+:::
+
+*To write:* what students do, and what they will have: the equations for a cubic spline.
+
+# Count the unknowns and conditions for a small spline
+
+::: {.block custom-style="Block marker"}
+**Q3 · Practice: apply · 13:45** · Count the unknowns and conditions for a small spline
+:::
+
+*To write:* what students do, and what they will have: a balanced count, with the two end conditions.
+
+# Compare natural and clamped end conditions
+
+::: {.block custom-style="Block marker"}
+**Q4 · Discussion: compare · 14:00** · Compare natural and clamped end conditions
+:::
+
+*To write:* what students do, and what they will have: a choice of end condition, with a reason.

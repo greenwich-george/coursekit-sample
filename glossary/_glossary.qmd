@@ -1,0 +1,13 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+| Term | Meaning | Introduced in |
+|---|---|---|
+| **Amdahl's law** | if a fraction f of a program runs in parallel, its speed-up on N workers is at most 1/((1 − f) + f/N) | D4-L2, lecture 2 on day 4 |
+| **bracket** | an interval [a, b] where f(a) and f(b) have opposite signs, so that a continuous f has a root in it | D1-L1, lecture 1 on day 1 |
+| **condition number** | κ(A) = ‖A‖ ‖A⁻¹‖, a bound on how much the relative error in the answer can exceed the relative residual | D3-L1, lecture 1 on day 3 |
+| **halo** | copies of the neighbouring workers' edge columns, which each worker keeps so that it can update its own edge | D4-L2, lecture 2 on day 4 |
+| **order of convergence** | the power p in e_{n+1} ≈ C e_n^p, which says how fast the error of an iteration falls | D1-L1, lecture 1 on day 1 |
+| **partial pivoting** | in Gaussian elimination, swapping rows so that each pivot is the entry largest in absolute value on or below the diagonal | D3-L1, lecture 1 on day 3 |
+| **residual** | how far an approximate answer is from satisfying its equation, such as f(x) or b − Ax | D1-L2, lecture 2 on day 1 |
+| **speed-up** | the time a program takes on one worker, divided by its time on N workers | D4-L2, lecture 2 on day 4 |
+| **stopping test** | the rule that ends an iteration, such as a small step or a small residual; each can be fooled | D1-L2, lecture 2 on day 1 |

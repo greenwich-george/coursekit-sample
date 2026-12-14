@@ -1,0 +1,7 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+From 14:15 to 16:15. Interpolate uneven sensor readings along a pipe, and estimate the error. *An outline in this sample.*
+
+By the end, you can choose an interpolant for real data, and estimate how far to trust it.
+
+You will leave with a one-page account of the profile and its uncertainty.

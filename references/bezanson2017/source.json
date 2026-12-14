@@ -1,0 +1,60 @@
+{
+  "key": "bezanson2017",
+  "kind": "article",
+  "title": "Julia: A Fresh Approach to Numerical Computing",
+  "authors": [
+    "Bezanson, Jeff",
+    "Edelman, Alan",
+    "Karpinski, Stefan",
+    "Shah, Viral B."
+  ],
+  "year": 2017,
+  "container": "SIAM Review",
+  "volume": "59",
+  "issue": "1",
+  "pages": "65-98",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "isbn": null,
+  "doi": "10.1137/141000671",
+  "url": "https://doi.org/10.1137/141000671",
+  "terms": null,
+  "access": "paywalled",
+  "free_url": "https://arxiv.org/abs/1411.1607",
+  "verified": {
+    "date": "2026-12-14",
+    "against": "crossref",
+    "record": "10.1137/141000671"
+  },
+  "files": [
+    {
+      "name": "bezanson2017_julia-fresh-approach_arxiv-1411.1607.pdf",
+      "role": "preprint",
+      "md5": "53dbd9689ef60348d57d17f767d00095",
+      "bytes": 2872174,
+      "pages": 37,
+      "download_url": "https://arxiv.org/pdf/1411.1607",
+      "retrieved": "2026-12-14",
+      "method": "downloaded"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-14",
+      "event": "added",
+      "by": "scripts/references.py add",
+      "note": "record from crossref (10.1137/141000671); generic client name, no personal details"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "filed",
+      "by": "scripts/references.py file",
+      "note": "bezanson2017_julia-fresh-approach_arxiv-1411.1607.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "access recorded",
+      "by": "hand",
+      "note": "SIAM Review is paywalled; the authors' arXiv version (v4) is open, and is the copy filed"
+    }
+  ]
+}

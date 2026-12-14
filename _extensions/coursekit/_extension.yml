@@ -1,0 +1,85 @@
+# coursekit: course materials written once in Markdown, built by Quarto into
+# six consistent formats. A document asks for the formats it needs:
+#   notes, workbooks, briefs:  coursekit-html, coursekit-pdf, coursekit-docx
+#   slides:                    coursekit-revealjs, coursekit-beamer, coursekit-pptx
+# Everything here is settings and templates, plus four small Lua filters; the
+# build needs only Quarto (and LaTeX for the PDF and Beamer).
+#
+# The colours and fonts of the web page and HTML slides come from the course's
+# own brand (_brand.yml), not from here, so that a course or a university can
+# set its own. A style (a university's templates, colours and logo) is set by
+# the course, over these defaults: see the course's styles/README.md.
+title: coursekit
+author: coursekit contributors
+version: 0.1.0
+quarto-required: ">=1.11.0"   # tested with 1.11.9
+contributes:
+  formats:
+    common:
+      filters:
+        - include-code.lua        # code from real files
+        - slides-check.lua        # slides only: warn about what breaks a slide
+        - print-links.lua         # outside the web, links to the course's pages become text
+        - path: table-cells.lua   # a cell holding one paragraph is set as plain text, like the rest;
+          at: post-quarto         # after Quarto has filled in {{< meta >}} values
+    html:
+      toc: true
+      css: common.css             # font fallback, title, heading numbers
+    revealjs:
+      css: common.css
+      slide-number: false         # Beamer and PowerPoint show none
+      # the menu button and progress bar stay: useful, if the others lack them
+      auto-stretch: false         # figures at the width asked for, as in Beamer and PowerPoint
+      code-line-numbers: false    # Beamer and PowerPoint number no lines
+      width: 1280                 # 16:9, as Beamer and PowerPoint
+      height: 720
+      slide-level: 2
+      callout-appearance: simple
+    pdf:
+      default-image-extension: pdf  # figures as vector PDF (the others take PNG)
+      fig-pos: H                  # figures stay where written, as in Word and on the web
+      pdf-engine: xelatex         # for the Carlito font
+      documentclass: article
+      papersize: a4
+      geometry: margin=25mm
+      fontsize: 11pt              # as in Word
+      mainfont: Carlito           # matches Calibri, which Word and PowerPoint use;
+      mainfontoptions: &carlito   # loaded by file name, as every LaTeX finds it
+        - Extension=.ttf
+        - UprightFont=*-Regular
+        - BoldFont=*-Bold
+        - ItalicFont=*-Italic
+        - BoldItalicFont=*-BoldItalic
+      sansfont: Carlito
+      sansfontoptions: *carlito
+      monofont: Inconsolatazi4    # Inconsolata, the free stand-in for Consolas,
+      monofontoptions: &inconsolata  # which Word, PowerPoint and the web use
+        - Extension=.otf
+        - UprightFont=*-Regular
+        - BoldFont=*-Bold
+      colorlinks: true
+      include-in-header:          # a style adds its own after this
+        - common.tex              # colours, title, heading numbers
+    beamer:
+      default-image-extension: pdf
+      pdf-engine: xelatex
+      aspectratio: 169
+      fontsize: 14pt              # Beamer's page is small: this matches the others
+      classoption: [t, onlytextwidth]  # text at the top; columns within the text width
+      mainfont: Carlito
+      mainfontoptions: *carlito
+      sansfont: Carlito
+      sansfontoptions: *carlito
+      monofont: Inconsolatazi4
+      monofontoptions: *inconsolata
+      colorlinks: true            # else Quarto hides links' colour
+      slide-level: 2
+      callout-appearance: simple
+      include-in-header:          # a style adds its own after this
+        - common-beamer.tex       # colours, titles, bullets
+    docx:
+      reference-doc: reference.docx
+    pptx:
+      reference-doc: reference.pptx
+      monofont: Consolas          # code, as Word and the web
+      slide-level: 2

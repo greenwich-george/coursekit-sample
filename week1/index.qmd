@@ -1,0 +1,34 @@
+---
+title: "Week 1"
+subtitle: "Session by session"
+categories: [Overview]
+format: coursekit-html
+---
+
+The week has five days. Days 1 to 4 each have two lectures and two labs, and day 1
+opens with an introduction to the module; day 5
+is for three case studies, which bring the week's methods together on larger
+problems. Each day has its own page, with every session in it, block by block.
+
+{{< include _days.qmd >}}
+
+## The timetable
+
+Every session's times, day by day:
+
+{{< include _timetable.qmd >}}
+
+## How you will learn
+
+Every session is planned in blocks of 15 minutes. Each block has one main type
+of learning, from the six of the ABC learning design [@youngperovic2016], and a
+word saying how you engage with it, for example: you *engage* with a new problem, *explain*,
+*apply*, *compare*, *explore*, *review*, *commit* your work.
+
+{{< include ../handbook/_learning-types.qmd >}}
+
+The week's time divides between them like this: mostly practice and
+investigation, as befits a methods course, with each day ending in something
+you produce.
+
+![How the week's time divides between the six learning types, day by day.](figures/week-mix){#fig-week-mix fig-alt="A stacked bar chart of minutes per learning type for each of the five days, each day 360 minutes (390 on day 1, with the introduction); Practice and Investigation take the largest shares."}

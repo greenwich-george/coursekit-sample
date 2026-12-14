@@ -1,0 +1,3 @@
+<!-- Written by scripts/plan.py from course.yml: do not edit. -->
+
+![](../figures/day1-mix){fig-alt="How day 1's 390 minutes divide between the learning types: Acquisition 90 minutes, Discussion 30 minutes, Practice 135 minutes, Collaboration 30 minutes, Investigation 75 minutes, Production 30 minutes."}

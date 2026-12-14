@@ -1,0 +1,16 @@
+# Built by quarto render
+/_site/
+/.quarto/
+*_files/
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+**/*.quarto_ipynb
+
+# Julia: each machine resolves its own versions from Project.toml
+Manifest.toml
+
+# Copies of sources (PDFs and others): never in git (copyright); see references/README.md
+/references/*/files/
