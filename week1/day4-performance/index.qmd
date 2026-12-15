@@ -13,7 +13,7 @@ By the end of the day, you can run a numerical solver in parallel in Julia, and 
 
 Each session below is planned in blocks of 15 minutes: what you do in each, its learning type and how you engage (after the colon), and what you will have at the end of it.
 
-## Lecture 1: Julia for numerical computing
+# Lecture 1: Julia for numerical computing
 
 **09:00–10:00** · [Notes](d4-l1-julia/notes.qmd) · [Slides](d4-l1-julia/slides.qmd) · *outline*
 
@@ -21,7 +21,7 @@ Why Julia is fast: types, compilation and multiple dispatch. *An outline in this
 
 {{< include d4-l1-julia/_blocks.qmd >}}
 
-## Lab 1: Port the solver to Julia
+# Lab 1: Port the solver to Julia
 
 **10:15–12:15** · [Workbook](d4-b1-port-julia/workbook.qmd) · *outline*
 
@@ -29,7 +29,7 @@ Port day 3's Jacobi solver to Julia, test it and time it. *An outline in this sa
 
 {{< include d4-b1-port-julia/_blocks.qmd >}}
 
-## Lecture 2: Threads and MPI
+# Lecture 2: Threads and MPI
 
 **13:15–14:15** · [Notes](d4-l2-threads-mpi/notes.qmd) · [Slides](d4-l2-threads-mpi/slides.qmd) · *runs Python in your browser*
 
@@ -37,7 +37,7 @@ Shared memory with threads, distributed memory with MPI, and how speed-up is mea
 
 {{< include d4-l2-threads-mpi/_blocks.qmd >}}
 
-## Lab 2: A parallel Jacobi solver
+# Lab 2: A parallel Jacobi solver
 
 **14:30–16:30** · [Workbook](d4-b2-parallel-jacobi/workbook.qmd) · *outline*
 

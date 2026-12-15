@@ -26,7 +26,7 @@ sources can be read free, and *paywalled* ones through the library.
 
 {{< include references/_reading-list.qmd >}}
 
-## References {.unnumbered}
+# References {.unnumbered}
 
 ::: {#refs}
 :::

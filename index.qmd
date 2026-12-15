@@ -15,7 +15,7 @@ studies, and in an assessed case study of your own.
 coursekit, and every name in it is made up. Read it, then replace it with
 your own.
 
-## Where to start
+# Where to start
 
 If you are new to the module, these four steps will get you ready:
 
@@ -25,7 +25,7 @@ If you are new to the module, these four steps will get you ready:
 3. Read [how to read these materials](guide/guide.qmd): ten minutes.
 4. Before day 1, set up Python and Julia as the handbook describes.
 
-## The week
+# The week
 
 The week has five days, each with its own theme:
 

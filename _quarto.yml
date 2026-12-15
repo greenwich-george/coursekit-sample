@@ -17,22 +17,12 @@ website:
   title: "Numerical Methods"
   page-navigation: true       # previous and next, in the sidebar's order
   bread-crumbs: true          # Week 1 > Day 1 > Lecture 1
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - href: handbook/handbook.qmd
-        text: Handbook
-      - href: week1/index.qmd
-        text: Week 1
-      - href: assessment/brief.qmd
-        text: Assessment
-    right:
-      - href: downloads.qmd
-        text: Downloads
+  # The course is read like a book, with no top bar: the sidebar is its table of
+  # contents, with the course's title (a link to the home page) and the search at
+  # its top; on a phone it folds into one row with the breadcrumbs.
   sidebar:
     style: docked
-    search: true
+    search: true              # the course's only search: there is no top bar
     contents:
       - href: index.qmd
         text: Home
@@ -52,9 +42,9 @@ website:
             href: week1/day1-roots/index.qmd
             contents:
               - href: week1/day1-roots/d1-l1-root-finding/notes.qmd
-                text: "Lecture 1: Root finding: bisection and Newton's method"
+                text: "Lecture 1: Root finding"
               - href: week1/day1-roots/d1-b1-root-finder/workbook.qmd
-                text: "Lab 1: Implement and test a root finder"
+                text: "Lab 1: A root finder"
               - href: week1/day1-roots/d1-l2-convergence/notes.qmd
                 text: "Lecture 2: Convergence and stopping"
               - href: week1/day1-roots/d1-b2-convergence/workbook.qmd
@@ -74,7 +64,7 @@ website:
             href: week1/day3-linear-systems/index.qmd
             contents:
               - href: week1/day3-linear-systems/d3-l1-direct-methods/notes.qmd
-                text: "Lecture 1: Direct methods and conditioning"
+                text: "Lecture 1: Direct methods"
               - href: week1/day3-linear-systems/d3-b1-solve-check/workbook.qmd
                 text: "Lab 1: Solve and check linear systems"
               - href: week1/day3-linear-systems/d3-l2-iterative/notes.qmd
@@ -100,7 +90,7 @@ website:
               - href: week1/day5-case-studies/d5-cs2-satellite/brief.qmd
                 text: "Case study 2: Locating a satellite"
               - href: week1/day5-case-studies/d5-cs3-sensors/brief.qmd
-                text: "Case study 3: A temperature profile from sensors"
+                text: "Case study 3: A temperature profile"
       # <<< sessions
       - href: assessment/brief.qmd
         text: "Assessment: a case study of your own"

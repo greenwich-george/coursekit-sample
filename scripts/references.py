@@ -363,6 +363,35 @@ def claims(key):
 
 
 REQUIRED = ["key", "kind", "title", "authors", "year", "access", "verified", "files", "history"]
+# what each kind of source needs for a reader to find it (and a style to print it);
+# an article's volume and pages are compared with the registry online instead, since
+# a conference paper often has no volume and some journals number articles, not pages
+KIND_NEEDS = {
+    "article": ["container"],
+    "book": ["publisher"],
+    "chapter": ["container", "publisher", "pages"],
+}
+NAMES = {
+    "container": "journal or book",
+    "volume": "volume",
+    "pages": "pages",
+    "publisher": "publisher",
+}
+# the fields compared with the registry by check --online
+COMPARED = ["title", "year", "authors", "container", "volume", "issue", "pages", "publisher"]
+
+
+def same_value(field, a, b):
+    """A record's value and the registry's, alike once case, punctuation and dash
+    style are set aside; authors by their family names."""
+
+    def norm(v):
+        v = str(v).casefold().replace("&", "and")
+        return re.sub(r"[\W_]+", " ", v).strip()
+
+    if field == "authors":
+        return [norm(x).split(" ")[0] for x in a or []] == [norm(x).split(" ")[0] for x in b or []]
+    return norm(a) == norm(b)
 
 
 def cmd_check(args):
@@ -376,6 +405,13 @@ def cmd_check(args):
         ]
         if missing:
             problems.append(f"{key}: missing {', '.join(missing)}")
+        lacking = [NAMES[f] for f in KIND_NEEDS.get(r.get("kind"), []) if not r.get(f)]
+        if lacking:
+            problems.append(
+                f"{key}: an {r['kind']} needs its {', '.join(lacking)}"
+                if r["kind"] == "article"
+                else f"{key}: a {r['kind']} needs its {', '.join(lacking)}"
+            )
         if not (r.get("doi") or r.get("url")):  # an ISBN alone gives the reader nothing to follow
             problems.append(f"{key}: no DOI or URL: every source needs a link to find it online")
         if not (r.get("verified") or {}).get("date"):
@@ -419,10 +455,16 @@ def cmd_check(args):
                 if bad:
                     problems.append(f"{key}: {bad}")
             if fresh:
-                for field in ("title", "year"):
-                    if str(fresh[field]).lower() != str(r[field]).lower():
+                # every field the registry has, except one the record corrects on purpose
+                # (differs_from_registry: {"field": "why"}, e.g. a title the publisher misspells)
+                excused = r.get("differs_from_registry") or {}
+                for field in COMPARED:
+                    if fresh.get(field) in (None, "", []) or field in excused:
+                        continue
+                    if not same_value(field, r.get(field), fresh[field]):
                         problems.append(
-                            f"{key}: the registry's {field} is {fresh[field]!r}, the record's {r[field]!r}"
+                            f"{key}: the registry's {field} is {fresh[field]!r}, "
+                            f"the record's {r.get(field)!r}"
                         )
     for key, docs in sorted(uses().items()):
         if key not in recs:

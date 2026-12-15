@@ -13,7 +13,7 @@ By the end of the day, you can build interpolating polynomials and splines, and 
 
 Each session below is planned in blocks of 15 minutes: what you do in each, its learning type and how you engage (after the colon), and what you will have at the end of it.
 
-## Lecture 1: Polynomial interpolation
+# Lecture 1: Polynomial interpolation
 
 **09:00–10:00** · [Notes](d2-l1-polynomials/notes.qmd) · [Slides](d2-l1-polynomials/slides.qmd) · *outline*
 
@@ -21,7 +21,7 @@ Lagrange polynomials, the interpolation error, and why equally spaced points can
 
 {{< include d2-l1-polynomials/_blocks.qmd >}}
 
-## Lab 1: Interpolate measured data
+# Lab 1: Interpolate measured data
 
 **10:15–12:15** · [Workbook](d2-b1-measured-data/workbook.qmd) · *outline*
 
@@ -29,7 +29,7 @@ Interpolate a data set, estimate the error, and see the Runge phenomenon. *An ou
 
 {{< include d2-b1-measured-data/_blocks.qmd >}}
 
-## Lecture 2: Splines
+# Lecture 2: Splines
 
 **13:15–14:15** · [Notes](d2-l2-splines/notes.qmd) · [Slides](d2-l2-splines/slides.qmd) · *outline*
 
@@ -37,7 +37,7 @@ Piecewise polynomials, cubic splines and their smoothness conditions. *An outlin
 
 {{< include d2-l2-splines/_blocks.qmd >}}
 
-## Lab 2: Fit splines to sensor data
+# Lab 2: Fit splines to sensor data
 
 **14:30–16:30** · [Workbook](d2-b2-sensor-splines/workbook.qmd) · *outline*
 

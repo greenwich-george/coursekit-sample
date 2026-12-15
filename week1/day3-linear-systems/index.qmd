@@ -13,7 +13,7 @@ By the end of the day, you can solve linear systems directly and iteratively, an
 
 Each session below is planned in blocks of 15 minutes: what you do in each, its learning type and how you engage (after the colon), and what you will have at the end of it.
 
-## Lecture 1: Direct methods and conditioning
+# Lecture 1: Direct methods and conditioning
 
 **09:00–10:00** · [Notes](d3-l1-direct-methods/notes.qmd) · [Slides](d3-l1-direct-methods/slides.qmd) · *runs Python in your browser*
 
@@ -21,7 +21,7 @@ Gaussian elimination as an LU factorisation, its cost, and the condition number.
 
 {{< include d3-l1-direct-methods/_blocks.qmd >}}
 
-## Lab 1: Solve and check linear systems
+# Lab 1: Solve and check linear systems
 
 **10:15–12:15** · [Workbook](d3-b1-solve-check/workbook.qmd) · *outline*
 
@@ -29,7 +29,7 @@ Solve systems with NumPy, check residuals, time the solver, and meet ill-conditi
 
 {{< include d3-b1-solve-check/_blocks.qmd >}}
 
-## Lecture 2: Iterative methods
+# Lecture 2: Iterative methods
 
 **13:15–14:15** · [Notes](d3-l2-iterative/notes.qmd) · [Slides](d3-l2-iterative/slides.qmd) · *outline*
 
@@ -37,7 +37,7 @@ Jacobi iteration, its convergence, and the residual as a stopping test. *An outl
 
 {{< include d3-l2-iterative/_blocks.qmd >}}
 
-## Lab 2: Jacobi for the heat equation
+# Lab 2: Jacobi for the heat equation
 
 **14:30–16:30** · [Workbook](d3-b2-heat-jacobi/workbook.qmd) · *outline*
 

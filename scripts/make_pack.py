@@ -31,6 +31,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
 COURSE = yaml.safe_load((ROOT / "course.yml").read_text(encoding="utf-8"))["course"]
 CODE_NAME = COURSE["code"].lower()
+KIT_VERSION = next(  # the kit's folder is _extensions/coursekit/, or under its owner's name
+    (
+        yaml.safe_load(f.read_text(encoding="utf-8")).get("version", "?")
+        for f in sorted(ROOT.glob("_extensions/**/coursekit/_extension.yml"))
+    ),
+    "?",
+)
 FIGURE_SOURCES = {".py", ".jl", ".r", ".R", ".csv", ".txt", ".json"}
 
 
@@ -62,6 +69,17 @@ README = "\n".join(
         "",
         "The course's website shows the same documents; the Word and PowerPoint",
         "files can be edited and taught from without the tools that built them.",
+        "",
+        "Two handovers. This pack is the teaching handover: the documents as they",
+        "are, to read, teach from and adapt. Its files are exports, so a change made",
+        "in them doesn't reach the course itself. The course's source is its",
+        "repository: the Markdown documents, the plan (course.yml), the code, the",
+        "kit and its version, the Python requirements, and the build and check",
+        "instructions in getting-started.md (or the README). That repository, at a",
+        "tagged release, is the maintenance handover: change the course there, and",
+        "rebuild.",
+        "",
+        f"Built with coursekit {KIT_VERSION}.",
         "",
     ]
 )

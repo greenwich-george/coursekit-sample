@@ -109,14 +109,146 @@ def label(s):
     return f"{name} {n.group(1)}" if n and not s["id"].endswith("-IN") else name
 
 
-def heading(s):
-    """The session's heading: its label and title."""
-    title = s["title"]
+def heading(s, short=False):
+    """The session's heading: its label and title. short: its short title, if it has
+    one, for the sidebar (and so the breadcrumbs), where a long title crowds a phone."""
+    title = (s.get("short") if short else None) or s["title"]
     return f"{label(s)}: {title[0].lower() + title[1:] if s['id'].endswith('-IN') else title}"
 
 
+# The plan's contract: each part's fields, required or optional, and their kinds.
+# load() checks it first, so a mistake in course.yml is reported plainly, not as a
+# crash later on. Fields not listed (hand-in, when, team...) are free to add.
+TEXT, NUMBER, LIST, TIME = "text", "a number", "a list", 'a time, "HH:MM"'
+CONTRACT = {
+    "course": (
+        {"code": TEXT, "title": TEXT, "outcomes": LIST, "criteria": LIST, "days": LIST},
+        {
+            "programme-outcomes": LIST,
+            "themes": LIST,
+            "documents": LIST,
+            "glossary": LIST,
+            "notation": LIST,
+        },
+    ),
+    "outcome": ({"id": TEXT, "text": TEXT}, {}),
+    "criterion": ({"name": TEXT, "weight": NUMBER, "outcomes": LIST}, {}),
+    "document": ({"title": TEXT, "page": TEXT, "file": TEXT}, {}),
+    "day": (
+        {
+            "day": NUMBER,
+            "title": TEXT,
+            "folder": TEXT,
+            "question": TEXT,
+            "goal": TEXT,
+            "sessions": LIST,
+        },
+        {},
+    ),
+    "session": (
+        {
+            "id": TEXT,
+            "folder": TEXT,
+            "title": TEXT,
+            "start": TIME,
+            "end": TIME,
+            "timetable": TEXT,
+            "summary": TEXT,
+            "achieve": TEXT,
+            "evidence": TEXT,
+            "blocks": LIST,
+        },
+        # optional; prerequisite, risk, teaching and assessment are for a module design
+        # page only (shown there as a dash if missing)
+        {
+            "short": TEXT,  # a short title, for the sidebar and the breadcrumbs
+            "outcomes": LIST,
+            "themes": LIST,
+            "status": TEXT,
+            "notes": TEXT,
+            "prerequisite": TEXT,
+            "risk": TEXT,
+            "teaching": TEXT,
+            "assessment": TEXT,
+        },
+    ),
+    "block": ({"learning": TEXT, "do": TEXT, "have": TEXT}, {"blocks": NUMBER}),
+    "glossary entry": ({"term": TEXT, "definition": TEXT, "introduced": TEXT}, {}),
+    "notation entry": ({"symbol": TEXT, "meaning": TEXT, "introduced": TEXT}, {}),
+}
+
+
+def kind_problem(value, want):
+    """Why a value is not of the kind the contract wants, or None."""
+    if want == TEXT and not isinstance(value, (str, int, float)):
+        return "should be text"
+    if want == NUMBER and (isinstance(value, bool) or not isinstance(value, (int, float))):
+        return "should be a number"
+    if want == LIST and not isinstance(value, list):
+        return "should be a list (lines starting with -)"
+    if want == TIME and not (
+        isinstance(value, int) or (isinstance(value, str) and re.fullmatch(r"\d\d?:\d\d", value))
+    ):
+        return 'should be a time in quotes, such as "09:30"'
+    return None
+
+
+def contract_problems(data):
+    """Every way course.yml breaks the contract, each with where it is."""
+    out = []
+
+    def check(item, part, where):
+        if not isinstance(item, dict):
+            out.append(f"{where}: should be a set of fields (name: value), not {item!r}")
+            return False
+        required, optional = CONTRACT[part]
+        for field, want in required.items():
+            if item.get(field) in (None, ""):
+                out.append(f"{where}: missing {field!r} ({want})")
+            elif why := kind_problem(item[field], want):
+                out.append(f"{where}: {field!r} {why}")
+        for field, want in optional.items():
+            if item.get(field) not in (None, "") and (why := kind_problem(item[field], want)):
+                out.append(f"{where}: {field!r} {why}")
+        return True
+
+    if not check(data, "course", "course"):
+        return out
+    for key, part in (
+        ("outcomes", "outcome"),
+        ("programme-outcomes", "outcome"),
+        ("criteria", "criterion"),
+        ("documents", "document"),
+        ("glossary", "glossary entry"),
+        ("notation", "notation entry"),
+    ):
+        for i, item in enumerate(data.get(key) or [], 1):
+            check(item, part, f"{key}, entry {i}")
+    for i, day in enumerate(data.get("days") or [], 1):
+        where = f"days, entry {i}" + (f" (day {day.get('day')})" if isinstance(day, dict) else "")
+        if not check(day, "day", where):
+            continue
+        for j, s in enumerate(day.get("sessions") or [], 1):
+            sw = f"{where}, session {s.get('id', j) if isinstance(s, dict) else j}"
+            if not check(s, "session", sw):
+                continue
+            for k, b in enumerate(s.get("blocks") or [], 1):
+                if check(b, "block", f"{sw}, block {k}") and ":" not in str(b.get("learning", ":")):
+                    out.append(
+                        f'{sw}, block {k}: learning should be "Type: phase", '
+                        f'such as "Practice: apply"'
+                    )
+    return out
+
+
 def load():
-    data = yaml.safe_load(PLAN.read_text(encoding="utf-8"))["course"]
+    raw = yaml.safe_load(PLAN.read_text(encoding="utf-8"))
+    data = raw.get("course") if isinstance(raw, dict) else None
+    if data is None:
+        return {}, ["course.yml: everything goes under one top-level key, course:"]
+    broken = contract_problems(data)
+    if broken:  # nothing else can be trusted to read the plan
+        return data, broken
     problems = []
     outcome_ids = {o["id"] for o in data["outcomes"]} | {
         o["id"] for o in data.get("programme-outcomes", [])
@@ -268,7 +400,7 @@ def day_page(data, day):
         if s.get("browser"):
             links.append("*runs Python in your browser*")
         out += [
-            f"## {heading(s)}",
+            f"# {heading(s)}",
             "",
             " · ".join(links),
             "",
@@ -343,7 +475,10 @@ def session_map(data):
             "| Session | Prerequisite | Risk, and how it is handled |",
             "|----------|---------------------------|----------------------------------|",
         ]
-        out += [f"| {s['id']} | {s['prerequisite']} | {s['risk']} |" for s in day["sessions"]]
+        out += [
+            f"| {s['id']} | {s.get('prerequisite') or '–'} | {s.get('risk') or '–'} |"
+            for s in day["sessions"]
+        ]
         out.append("")
     return "\n".join(out)
 
@@ -380,7 +515,9 @@ def themes_table(data):
     for s in sessions(data):
         marks = ["Yes" if t in s.get("themes", []) else "" for t in names]
         out.append(
-            f"| {s['id']} | {s['teaching']} | {s['assessment']} | " + " | ".join(marks) + " |"
+            f"| {s['id']} | {s.get('teaching') or '–'} | {s.get('assessment') or '–'} | "
+            + " | ".join(marks)
+            + " |"
         )
     return "\n".join(out) + "\n"
 
@@ -486,7 +623,7 @@ def bundles(data):
     out = [GENERATED, ""]
     if has_code:
         out += [
-            "## The course's code",
+            "# The course's code",
             "",
             f"[Download the code](downloads/{code}-code.zip): the labs' and case studies' code, tests and",
             "data, in the course's own folders, with the Python packages they need",
@@ -494,7 +631,7 @@ def bundles(data):
             "",
         ]
     out += [
-        "## The whole course as one pack",
+        "# The whole course as one pack",
         "",
         f"[Download the pack](downloads/{code}-review-and-handover-pack.zip): every document as Word,",
         "PowerPoint and PDF, in folders that follow the course, with the module's own",
@@ -534,7 +671,7 @@ def sidebar(data, text):
                 doc = kind(s)[3][0]
                 lines += [
                     f"        - href: {day['folder']}/{s['folder']}/{doc}.qmd",
-                    f'          text: "{heading(s)}"',
+                    f'          text: "{heading(s, short=True)}"',
                 ]
     lines.append(END)
     return text[:i] + ("\n" + indent).join(lines) + text[j + len(END) :]
@@ -954,12 +1091,15 @@ def runs(blocks, kind_name):
 # ------------------------------------------------------------------- Excel
 
 WORKBOOK = ROOT / "course-plan.xlsx"
+# charts without the time they were made, so a run that changes nothing changes no file
+STAMPLESS = {"pdf": {"CreationDate": None}, "png": {"Software": None}}
 MODULE_KEYS = ["code", "title", "programme", "level", "credits", "when", "team", "hand-in", "brief"]
 SESSION_KEYS = [
     "day",
     "id",
     "folder",
     "title",
+    "short",
     "timetable",
     "start",
     "end",
@@ -1315,7 +1455,7 @@ def charts(by_day):
         ax.axis("off")
         fig.tight_layout(pad=0.2)
         for ext in ("png", "pdf"):
-            fig.savefig(FIGURES / f"day{d}-mix.{ext}", dpi=200)
+            fig.savefig(FIGURES / f"day{d}-mix.{ext}", dpi=200, metadata=STAMPLESS[ext])
         plt.close(fig)
     days = sorted(by_day)
     fig, ax = plt.subplots(figsize=(7, 3.4))
@@ -1329,7 +1469,7 @@ def charts(by_day):
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGURES / f"week-mix.{ext}", dpi=200)
+        fig.savefig(FIGURES / f"week-mix.{ext}", dpi=200, metadata=STAMPLESS[ext])
     plt.close(fig)
 
 
@@ -1397,6 +1537,17 @@ def main() -> int:
             )
         for p in more:
             print("PROBLEM:", p)
+        # quarto use template leaves out a course's dotfiles: the starter keeps copies
+        for kept, target, restore in (
+            ("gitignore", ".gitignore", "cp scripts/repo/gitignore .gitignore"),
+            (
+                "publish.yml",
+                ".github/workflows/publish.yml",
+                "mkdir -p .github/workflows && cp scripts/repo/publish.yml .github/workflows/",
+            ),
+        ):
+            if (ROOT / "scripts" / "repo" / kept).exists() and not (ROOT / target).exists():
+                print(f"note: no {target} (quarto use template leaves it out): {restore}")
         n, d, total = sum(left.values()), len(left), len(sessions(data))
         print(
             f"Status: {total} sessions planned, {total - len(outlines)} written in full, "

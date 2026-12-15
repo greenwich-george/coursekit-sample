@@ -12,13 +12,13 @@ problems. Each day has its own page, with every session in it, block by block.
 
 {{< include _days.qmd >}}
 
-## The timetable
+# The timetable
 
 Every session's times, day by day:
 
 {{< include _timetable.qmd >}}
 
-## How you will learn
+# How you will learn
 
 Every session is planned in blocks of 15 minutes. Each block has one main type
 of learning, from the six of the ABC learning design [@youngperovic2016], and a

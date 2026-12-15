@@ -5,10 +5,10 @@ type: dataset
 authors:
   - name: "greenwich-george"
     website: "https://github.com/greenwich-george"
-version: 0.1.0
+version: 0.2.0
 license:
   - CC-BY-4.0
   - MIT
 repository-code: "https://github.com/greenwich-george/coursekit-sample"
 url: "https://greenwich-george.github.io/coursekit-sample/"
-date-released: 2026-12-14
+date-released: 2026-12-15

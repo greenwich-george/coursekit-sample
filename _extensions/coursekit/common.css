@@ -22,15 +22,17 @@ body, h1, h2, h3, h4, h5, h6,
 }
 
 /* heading numbers in the heading's colour (Quarto greys them), and with a
-   stop after first-level numbers, as Word writes them: "1. Heading" */
+   stop after first-level numbers, as Word writes them: "1. Heading" (on the
+   web a first-level section is an h2: the kit shifts headings below the title) */
 .header-section-number {
   color: inherit;
 }
-h1 > .header-section-number::after {
+h2 > .header-section-number::after {
   content: ".";
 }
 
-/* no rule under second-level headings */
+/* no rule under h2: on the web that is a page's first-level section (the kit
+   shifts headings one level below the title), and on HTML slides a slide's title */
 h2 {
   border-bottom: none;
   padding-bottom: 0;
@@ -126,4 +128,36 @@ table.table:not(:has(colgroup)) {
 }
 .block p {
   margin: 0;
+}
+
+/* Phones (below Bootstrap's "md", 768 px): a wide table or a long equation scrolls
+   sideways in its own box, instead of making the whole page wider than the
+   screen (which a phone then shows cut off at the right). Desktop is unchanged. */
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+    width: max-content;         /* a narrow table keeps its own width, centred */
+    max-width: 100%;
+  }
+  main .math.display {
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  /* the breadcrumbs show only where you are, the current page; the whole path
+     stays in the sidebar, and on a desktop */
+  .quarto-secondary-nav .breadcrumb-item:not(:last-child) {
+    display: none;
+  }
+  .quarto-secondary-nav .breadcrumb-item:last-child::before {
+    content: none;              /* the divider belonged to the hidden crumbs */
+  }
+}
+
+/* References: a web address (a DOI link) has no spaces, so it may break anywhere;
+   on a phone it would otherwise run off the screen. Where it fits, as on a
+   desktop, nothing changes. */
+.csl-entry a {
+  overflow-wrap: anywhere;
 }

@@ -1,12 +1,12 @@
 <!-- Written by scripts/plan.py from course.yml: do not edit. -->
 
-## The course's code
+# The course's code
 
 [Download the code](downloads/ex7001-code.zip): the labs' and case studies' code, tests and
 data, in the course's own folders, with the Python packages they need
 (`requirements.txt`). Each page that uses it says which folder to open.
 
-## The whole course as one pack
+# The whole course as one pack
 
 [Download the pack](downloads/ex7001-review-and-handover-pack.zip): every document as Word,
 PowerPoint and PDF, in folders that follow the course, with the module's own

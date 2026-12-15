@@ -37,13 +37,12 @@ The course has five kinds of document, each with its own job:
 | Handbook | the module: its outcomes, the week, how you learn, how you are assessed |
 
 The web version is the one to work from: it links everything, it can be
-searched, and it runs Python. Under each page's title, a label says what it
-is: an *Overview*, which helps you find your way, or a *Document*, *Lecture*,
-*Lab* or *Case study*. Each of those has its *Downloads* in the margin: a PDF
-to print or read offline, a Word file, a lecture's slides (as web slides, PDF
-and PowerPoint), and the course's code where the page uses it. The content is
-the same in every format. The [downloads page](../downloads.qmd) lists every
-file in one place.
+searched, and it runs Python. A page with files to download lists them under
+*Downloads* in the right margin: a PDF to print or read offline, a Word file,
+a lecture's slides (as web slides, PDF and PowerPoint), and the course's code
+where the page uses it. The content is the same in every format. The
+[downloads page](../downloads.qmd) lists every file in one place: on a phone,
+which shows no margin, that is where to find them.
 
 # Moving around
 

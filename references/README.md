@@ -67,6 +67,7 @@ added if two clash.
 | `verified` | the date, the registry (`crossref`, `openlibrary`) and the identifier it was checked by |
 | `files[]` | each copy: `name`, `role` (`main`, `preprint`, `si`), `md5`, `bytes`, `pages`, `download_url`, `retrieved`, `method` |
 | `history[]` | dated events: added, filed, access recorded, corrected |
+| `differs_from_registry` | optional: a field the record corrects on purpose, and why (`{"title": "the publisher's record misspells it"}`); `check --online` then leaves it alone |
 
 ## The helper and the check
 
@@ -91,13 +92,15 @@ $ python scripts/references.py check --online
   the records. Run it after any change, and commit what it writes.
 - `check` fails on a citation without a record, a citing document
   without its row in `notes.md`, a record missing its details or its
-  verification, a record with no filed copy, a claim not marked as checked
+  verification, a source missing what its kind needs (an article its journal;
+  a book its publisher; a chapter its book, publisher and pages), a record with no filed copy, a claim not marked as checked
   against the copy, a copy whose md5 does not match, or a `references.bib`
   that the records would not give. It lists, without failing, the copies that
   are recorded but not on this machine: normal in a fresh copy, since copies
   stay out of git; their md5 can't be compared until they are fetched again.
-  `--online` also asks the registries again, compares the title and year,
-  and follows each link. CI runs the check.
+  `--online` also asks the registries again, compares every field they have
+  (title, year, authors, journal, volume, issue, pages, publisher; case,
+  punctuation and dash style aside), and follows each link. CI runs the check.
 
 What the check proves, and what it doesn't: it proves the records are
 complete and consistent, that every claim was *recorded* as checked by a

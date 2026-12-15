@@ -13,7 +13,7 @@ By the end of the day, you can apply the week's methods to a larger problem, and
 
 Each session below is planned in blocks of 15 minutes: what you do in each, its learning type and how you engage (after the colon), and what you will have at the end of it.
 
-## Case study 1: Heat in a plate, in parallel
+# Case study 1: Heat in a plate, in parallel
 
 **09:00–11:00** · [Brief](d5-cs1-heat/brief.qmd)
 
@@ -21,7 +21,7 @@ Measure how a parallel Jacobi solver scales, explain its limit, and plan a clust
 
 {{< include d5-cs1-heat/_blocks.qmd >}}
 
-## Case study 2: Locating a satellite
+# Case study 2: Locating a satellite
 
 **11:15–13:15** · [Brief](d5-cs2-satellite/brief.qmd) · *outline*
 
@@ -29,7 +29,7 @@ Solve Kepler's equation for many orbits, and choose a root finder that never fai
 
 {{< include d5-cs2-satellite/_blocks.qmd >}}
 
-## Case study 3: A temperature profile from sensors
+# Case study 3: A temperature profile from sensors
 
 **14:15–16:15** · [Brief](d5-cs3-sensors/brief.qmd) · *outline*
 

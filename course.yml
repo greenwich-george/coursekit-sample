@@ -116,6 +116,7 @@ course:
     - id: D1-L1
       folder: d1-l1-root-finding
       title: 'Root finding: bisection and Newton''s method'
+      short: Root finding
       timetable: 'Lecture: bisection and Newton''s method'
       start: "09:30"
       end: "10:30"
@@ -150,6 +151,7 @@ course:
     - id: D1-B1
       folder: d1-b1-root-finder
       title: Implement and test a root finder
+      short: A root finder
       timetable: 'Lab: implement and test a root finder'
       start: "10:45"
       end: "12:45"
@@ -433,6 +435,7 @@ course:
     - id: D3-L1
       folder: d3-l1-direct-methods
       title: Direct methods and conditioning
+      short: Direct methods
       timetable: 'Lecture: direct methods and conditioning'
       start: "09:00"
       end: "10:00"
@@ -820,6 +823,7 @@ course:
     - id: D5-CS3
       folder: d5-cs3-sensors
       title: A temperature profile from sensors
+      short: A temperature profile
       timetable: 'Case study 3: a temperature profile from sensors'
       start: "14:15"
       end: "16:15"
